@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" width="1280" height="480" role="img" aria-labelledby="banner-title banner-desc">
+  <title id="banner-title">frankenrepo</title>
+  <desc id="banner-desc">Patch, the frankenrepo mascot, waves next to the name frankenrepo and the line "Agents do the work. Humans sign for it." Below, five linked tiles show the life of a change: open, work, evidence, review, and a dashed last tile, you sign.</desc>
+  <defs>
+    <linearGradient id="banner-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E1230"/>
+      <stop offset="0.55" stop-color="#1A1C48"/>
+      <stop offset="1" stop-color="#2C1F5E"/>
+    </linearGradient>
+    <radialGradient id="banner-glow">
+      <stop offset="0" stop-color="#6D5BFF" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#6D5BFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="banner-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity="0.045"/>
+    </pattern>
+    <clipPath id="banner-card"><rect width="1280" height="480" rx="28"/></clipPath>
+  </defs>
+  <style>
+    .banner-twinkle { animation: banner-twinkle 3.2s ease-in-out infinite; }
+    @keyframes banner-twinkle { 0%, 100% { opacity: 0.85; } 50% { opacity: 0.2; } }
+    .banner-ants { animation: banner-ants 1.4s linear infinite; }
+    @keyframes banner-ants { to { stroke-dashoffset: -32; } }
+    @media (prefers-reduced-motion: reduce) { .banner-twinkle, .banner-ants { animation: none; } }
+  </style>
+  <g clip-path="url(#banner-card)">
+    <rect width="1280" height="480" fill="url(#banner-bg)"/>
+    <rect width="1280" height="480" fill="url(#banner-grid)"/>
+    <circle cx="300" cy="250" r="270" fill="url(#banner-glow)"/>
+    <g transform="translate(520 64) scale(1)"><path class="banner-twinkle" style="animation-delay:0.00s" d="M0,-9 C1,-2 2,-1 9,0 C2,1 1,2 0,9 C-1,2 -2,1 -9,0 C-2,-1 -1,-2 0,-9 Z" fill="#FFFFFF"/></g>
+    <g transform="translate(1212 72) scale(0.8)"><path class="banner-twinkle" style="animation-delay:0.45s" d="M0,-9 C1,-2 2,-1 9,0 C2,1 1,2 0,9 C-1,2 -2,1 -9,0 C-2,-1 -1,-2 0,-9 Z" fill="#FFFFFF"/></g>
+    <g transform="translate(1146 176) scale(0.55)"><path class="banner-twinkle" style="animation-delay:0.90s" d="M0,-9 C1,-2 2,-1 9,0 C2,1 1,2 0,9 C-1,2 -2,1 -9,0 C-2,-1 -1,-2 0,-9 Z" fill="#FFFFFF"/></g>
+    <g transform="translate(470 420) scale(0.7)"><path class="banner-twinkle" style="animation-delay:1.35s" d="M0,-9 C1,-2 2,-1 9,0 C2,1 1,2 0,9 C-1,2 -2,1 -9,0 C-2,-1 -1,-2 0,-9 Z" fill="#FFFFFF"/></g>
+    <g transform="translate(1232 424) scale(0.9)"><path class="banner-twinkle" style="animation-delay:1.80s" d="M0,-9 C1,-2 2,-1 9,0 C2,1 1,2 0,9 C-1,2 -2,1 -9,0 C-2,-1 -1,-2 0,-9 Z" fill="#FFFFFF"/></g>
+    <g transform="translate(86 86) scale(0.7)"><path class="banner-twinkle" style="animation-delay:2.25s" d="M0,-9 C1,-2 2,-1 9,0 C2,1 1,2 0,9 C-1,2 -2,1 -9,0 C-2,-1 -1,-2 0,-9 Z" fill="#FFFFFF"/></g>
+    <g transform="translate(70 392) scale(0.55)"><path class="banner-twinkle" style="animation-delay:2.70s" d="M0,-9 C1,-2 2,-1 9,0 C2,1 1,2 0,9 C-1,2 -2,1 -9,0 C-2,-1 -1,-2 0,-9 Z" fill="#FFFFFF"/></g>
+    <g transform="translate(650 448) scale(0.5)"><path class="banner-twinkle" style="animation-delay:3.15s" d="M0,-9 C1,-2 2,-1 9,0 C2,1 1,2 0,9 C-1,2 -2,1 -9,0 C-2,-1 -1,-2 0,-9 Z" fill="#FFFFFF"/></g>
+    <g transform="translate(960 60) scale(0.6)"><path class="banner-twinkle" style="animation-delay:3.60s" d="M0,-9 C1,-2 2,-1 9,0 C2,1 1,2 0,9 C-1,2 -2,1 -9,0 C-2,-1 -1,-2 0,-9 Z" fill="#FFFFFF"/></g>
+  </g>
+  <svg x="104" y="46" width="381.84000000000003" height="401.82000000000005" viewBox="-22 -12 344 362">
+<defs>
+    <clipPath id="patch-body"><path d="M160,46 C226,46 266,92 268,160 C270,214 268,262 248,286 C232,304 200,310 160,310 C120,310 88,304 72,286 C52,262 50,214 52,160 C54,92 94,46 160,46 Z"/></clipPath>
+    <clipPath id="patch-top"><path d="M0,206 L40,206 C100,214 150,196 200,200 C240,203 270,194 300,190 L320,190 L320,0 L0,0 Z"/></clipPath>
+    <clipPath id="patch-bottom"><path d="M0,206 L40,206 C100,214 150,196 200,200 C240,203 270,194 300,190 L320,190 L320,360 L0,360 Z"/></clipPath>
+    <clipPath id="patch-mouth"><path d="M138,176 L182,176 C180,199 140,199 138,176 Z"/></clipPath>
+    <radialGradient id="patch-glow">
+      <stop offset="0" stop-color="#FFE680" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#FFE680" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="patch-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0B0E24" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <style>
+    .patch-bob { animation: patch-bob 3.6s ease-in-out infinite alternate; }
+    @keyframes patch-bob { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+    .patch-eye { transform-box: fill-box; transform-origin: center; animation: patch-blink 6s infinite; }
+    @keyframes patch-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+    .patch-wave { transform-box: fill-box; transform-origin: 100% 100%; animation: patch-wave 4.5s ease-in-out infinite; }
+    @keyframes patch-wave { 0%, 55%, 100% { transform: rotate(0deg); } 10%, 30% { transform: rotate(-14deg); } 20% { transform: rotate(6deg); } 40% { transform: rotate(4deg); } }
+    .patch-spark { transform-box: fill-box; transform-origin: center; animation: patch-spark 1.8s ease-in-out infinite; }
+    @keyframes patch-spark { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.86); opacity: 0.75; } }
+    @media (prefers-reduced-motion: reduce) { .patch-bob, .patch-eye, .patch-wave, .patch-spark { animation: none; } }
+  </style>
+
+  <ellipse cx="160" cy="336" rx="78" ry="9" fill="#0B0E24" opacity="0.18"/>
+
+  <g class="patch-bob">
+    <!-- The sticker edge: a white silhouette with a soft shadow, so Patch reads on light and dark pages. -->
+    <g filter="url(#patch-shadow)" fill="#FFFFFF" stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M160,46 C226,46 266,92 268,160 C270,214 268,262 248,286 C232,304 200,310 160,310 C120,310 88,304 72,286 C52,262 50,214 52,160 C54,92 94,46 160,46 Z" stroke-width="18"/>
+      <ellipse cx="124" cy="312" rx="34" ry="23" stroke="none"/>
+      <ellipse cx="196" cy="312" rx="34" ry="23" stroke="none"/>
+      <path d="M262,222 Q288,248 258,268" fill="none" stroke-width="47"/>
+      <circle cx="258" cy="266" r="25" stroke="none"/>
+      <g transform="rotate(-8 206 258)">
+        <rect x="151" y="193" width="112" height="132" rx="20" stroke="none"/>
+        <rect x="178" y="185" width="58" height="38" rx="12" stroke="none"/>
+      </g>
+      <path d="M166,4 L148,27 L159,27 L153,42 L172,17 L161,17 Z" stroke-width="12"/>
+    </g>
+
+    <!-- The waving arm sits behind the body, so its shoulder is hidden. -->
+    <g class="patch-wave">
+      <g filter="url(#patch-shadow)" fill="#FFFFFF" stroke="#FFFFFF" stroke-linecap="round">
+        <path d="M62,220 Q30,200 28,160" fill="none" stroke-width="47"/>
+        <circle cx="28" cy="152" r="26" stroke="none"/>
+      </g>
+      <path d="M62,220 Q30,200 28,160" fill="none" stroke="#1F2340" stroke-width="31" stroke-linecap="round"/>
+      <path d="M62,220 Q30,200 28,160" fill="none" stroke="#B4A7FF" stroke-width="21" stroke-linecap="round"/>
+      <circle cx="28" cy="152" r="15.5" fill="#B4A7FF" stroke="#1F2340" stroke-width="5"/>
+    </g>
+
+    <ellipse cx="124" cy="312" rx="24" ry="13" fill="#8F80F2" stroke="#1F2340" stroke-width="5"/>
+    <ellipse cx="196" cy="312" rx="24" ry="13" fill="#F27D6E" stroke="#1F2340" stroke-width="5"/>
+
+    <path d="M262,222 Q288,248 258,268" fill="none" stroke="#1F2340" stroke-width="31" stroke-linecap="round"/>
+    <path d="M262,222 Q288,248 258,268" fill="none" stroke="#FF9A8B" stroke-width="21" stroke-linecap="round"/>
+
+    <!-- The body: four patches, one for each part of the repo, joined by stitched seams. -->
+    <g clip-path="url(#patch-body)">
+      <rect x="0" y="0" width="320" height="360" fill="#7FDDBE"/>
+      <path d="M214,20 C220,80 226,140 232,230 L320,230 L320,20 Z" fill="#FFD166" clip-path="url(#patch-top)"/>
+      <rect x="0" y="0" width="320" height="360" fill="#B4A7FF" clip-path="url(#patch-bottom)"/>
+      <path d="M150,180 C146,240 152,280 148,340 L320,340 L320,180 Z" fill="#FF9A8B" clip-path="url(#patch-bottom)"/>
+      <g fill="none" stroke="#1F2340" stroke-linecap="round">
+        <path d="M40,206 C100,214 150,196 200,200 C240,203 270,194 300,190" stroke-width="2.6"/>
+        <path d="M40,206 C100,214 150,196 200,200 C240,203 270,194 300,190" stroke-width="11" stroke-dasharray="2.6 8.5" stroke-linecap="butt"/>
+        <g clip-path="url(#patch-top)">
+          <path d="M214,20 C220,80 226,140 232,230" stroke-width="3"/>
+          <path d="M214,20 C220,80 226,140 232,230" stroke-width="11" stroke-dasharray="2.6 8.5" stroke-linecap="butt"/>
+        </g>
+        <g clip-path="url(#patch-bottom)">
+          <path d="M150,180 C146,240 152,280 148,340" stroke-width="3"/>
+          <path d="M150,180 C146,240 152,280 148,340" stroke-width="11" stroke-dasharray="2.6 8.5" stroke-linecap="butt"/>
+        </g>
+      </g>
+    </g>
+    <path d="M160,46 C226,46 266,92 268,160 C270,214 268,262 248,286 C232,304 200,310 160,310 C120,310 88,304 72,286 C52,262 50,214 52,160 C54,92 94,46 160,46 Z" fill="none" stroke="#1F2340" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- The face. -->
+    <g fill="none" stroke="#1F2340" stroke-width="5" stroke-linecap="round">
+      <path d="M104,100 Q122,90 140,99"/>
+      <path d="M180,97 Q197,88 214,96"/>
+    </g>
+    <g class="patch-eye">
+      <ellipse cx="124" cy="136" rx="25" ry="27" fill="#FFFFFF" stroke="#1F2340" stroke-width="5"/>
+      <circle cx="130" cy="142" r="12.5" fill="#1F2340"/>
+      <circle cx="134" cy="136" r="4.5" fill="#FFFFFF"/>
+      <circle cx="126" cy="148" r="2" fill="#FFFFFF"/>
+    </g>
+    <g class="patch-eye">
+      <ellipse cx="196" cy="134" rx="23" ry="25" fill="#FFFFFF" stroke="#1F2340" stroke-width="5"/>
+      <circle cx="201" cy="140" r="11.5" fill="#1F2340"/>
+      <circle cx="205" cy="134" r="4.2" fill="#FFFFFF"/>
+      <circle cx="197" cy="146" r="1.8" fill="#FFFFFF"/>
+    </g>
+    <ellipse cx="102" cy="172" rx="13" ry="8" fill="#FF8FA8" opacity="0.6"/>
+    <ellipse cx="214" cy="172" rx="12" ry="8" fill="#FF8FA8" opacity="0.6"/>
+    <path d="M138,176 L182,176 C180,199 140,199 138,176 Z" fill="#1F2340" stroke="#1F2340" stroke-width="3" stroke-linejoin="round"/>
+    <g clip-path="url(#patch-mouth)">
+      <ellipse cx="160" cy="194" rx="12" ry="7" fill="#FF7A93"/>
+      <rect x="145" y="175" width="9" height="7" rx="2" fill="#FFFFFF"/>
+    </g>
+
+    <!-- The clipboard: three checked items and an empty signature line. The signature is a human's. -->
+    <g transform="rotate(-8 206 258)">
+      <rect x="162" y="204" width="90" height="110" rx="11" fill="#E2A869" stroke="#1F2340" stroke-width="5"/>
+      <rect x="171" y="219" width="72" height="86" rx="4" fill="#FFFDF7"/>
+      <rect x="189" y="196" width="36" height="17" rx="5" fill="#B8C0D2" stroke="#1F2340" stroke-width="4"/>
+      <rect x="201" y="200" width="12" height="5" rx="2.5" fill="#1F2340"/>
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="179" y="224" width="12" height="12" rx="2.5" fill="#FFFFFF" stroke="#1F2340" stroke-width="2.5"/>
+        <path d="M181.5,230 l3.5,3.8 l7.5,-9" fill="none" stroke="#13A47F" stroke-width="3"/>
+        <rect x="179" y="244" width="12" height="12" rx="2.5" fill="#FFFFFF" stroke="#1F2340" stroke-width="2.5"/>
+        <path d="M181.5,250 l3.5,3.8 l7.5,-9" fill="none" stroke="#13A47F" stroke-width="3"/>
+        <rect x="179" y="264" width="12" height="12" rx="2.5" fill="#FFFFFF" stroke="#1F2340" stroke-width="2.5"/>
+        <path d="M181.5,270 l3.5,3.8 l7.5,-9" fill="none" stroke="#13A47F" stroke-width="3"/>
+        <path d="M179,286 l6,6 M185,286 l-6,6" fill="none" stroke="#1F2340" stroke-width="2.2"/>
+        <path d="M190,293 L235,293" fill="none" stroke="#1F2340" stroke-width="2" stroke-dasharray="3 3"/>
+      </g>
+      <rect x="197" y="227.5" width="36" height="5" rx="2.5" fill="#CBD0E2"/>
+      <rect x="197" y="247.5" width="30" height="5" rx="2.5" fill="#CBD0E2"/>
+      <rect x="197" y="267.5" width="34" height="5" rx="2.5" fill="#CBD0E2"/>
+    </g>
+    <circle cx="258" cy="266" r="14" fill="#FF9A8B" stroke="#1F2340" stroke-width="5"/>
+
+    <!-- The spark. -->
+    <g class="patch-spark">
+      <circle cx="160" cy="23" r="26" fill="url(#patch-glow)"/>
+      <path d="M166,4 L148,27 L159,27 L153,42 L172,17 L161,17 Z" fill="#FFD84D" stroke="#1F2340" stroke-width="3.5" stroke-linejoin="round"/>
+      <g fill="none" stroke="#FFC233" stroke-width="3" stroke-linecap="round">
+        <path d="M136,14 l-9,-4"/>
+        <path d="M137,31 l-9,3"/>
+        <path d="M185,11 l8,-5"/>
+        <path d="M185,28 l9,3"/>
+      </g>
+    </g>
+  </g>
+
+  </svg>
+  <text x="544" y="196" font-family="ui-rounded, 'SF Pro Rounded', Nunito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="-2" fill="#FFFFFF">frankenrepo</text>
+  <text x="548" y="252" font-family="ui-rounded, 'SF Pro Rounded', Nunito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#C9C5F2">Agents do the work. Humans sign for it.</text>
+  <g>
+    <g transform="translate(667 346)" fill="none" stroke="#8F86FF" stroke-width="3"><rect x="-13" y="-6.5" width="16" height="13" rx="6.5"/><rect x="-3" y="-6.5" width="16" height="13" rx="6.5"/></g>
+    <g transform="translate(801 346)" fill="none" stroke="#8F86FF" stroke-width="3"><rect x="-13" y="-6.5" width="16" height="13" rx="6.5"/><rect x="-3" y="-6.5" width="16" height="13" rx="6.5"/></g>
+    <g transform="translate(935 346)" fill="none" stroke="#8F86FF" stroke-width="3"><rect x="-13" y="-6.5" width="16" height="13" rx="6.5"/><rect x="-3" y="-6.5" width="16" height="13" rx="6.5"/></g>
+    <g transform="translate(1069 346)" fill="none" stroke="#8F86FF" stroke-width="3"><rect x="-13" y="-6.5" width="16" height="13" rx="6.5"/><rect x="-3" y="-6.5" width="16" height="13" rx="6.5"/></g>
+    <rect x="548" y="300" width="104" height="92" rx="18" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5"/>
+    <g transform="translate(600 336)" fill="none" stroke="#7FDDBE" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-12,-17 h15 l9,9 v25 h-24 Z M3,-17 v9 h9 M-6,-1 h12 M-6,6 h12"/></g>
+    <text x="600" y="376" text-anchor="middle" font-family="ui-rounded, 'SF Pro Rounded', Nunito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#C9C5F2">open</text>
+    <rect x="682" y="300" width="104" height="92" rx="18" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5"/>
+    <g transform="translate(734 336)" fill="none" stroke="#FFD166" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-7,-11 l-11,11 l11,11 M7,-11 l11,11 l-11,11 M3,-15 l-6,30"/></g>
+    <text x="734" y="376" text-anchor="middle" font-family="ui-rounded, 'SF Pro Rounded', Nunito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#C9C5F2">work</text>
+    <rect x="816" y="300" width="104" height="92" rx="18" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5"/>
+    <g transform="translate(868 336)" fill="none" stroke="#B4A7FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="-18" y="-14" width="36" height="28" rx="5"/><path d="M-10,-5 l6,5 l-6,5 M1,6 h9"/></g>
+    <text x="868" y="376" text-anchor="middle" font-family="ui-rounded, 'SF Pro Rounded', Nunito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#C9C5F2">evidence</text>
+    <rect x="950" y="300" width="104" height="92" rx="18" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5"/>
+    <g transform="translate(1002 336)" fill="none" stroke="#7CC8FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-3" cy="-3" r="10"/><path d="M4.5,4.5 l10,10"/></g>
+    <text x="1002" y="376" text-anchor="middle" font-family="ui-rounded, 'SF Pro Rounded', Nunito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#C9C5F2">review</text>
+    <rect class="banner-ants" x="1084" y="300" width="104" height="92" rx="18" fill="#FF9A8B" fill-opacity="0.08" stroke="#FF9A8B" stroke-width="2.5" stroke-dasharray="9 7"/>
+    <g transform="translate(1136 336)" fill="none" stroke="#FF9A8B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-13,13 l3,-10 l17,-17 l7,7 l-17,17 Z M4,-11 l7,7"/></g>
+    <text x="1136" y="376" text-anchor="middle" font-family="ui-rounded, 'SF Pro Rounded', Nunito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#FF9A8B">you sign</text>
+  </g>
+</svg>

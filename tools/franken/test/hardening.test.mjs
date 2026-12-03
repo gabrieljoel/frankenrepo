@@ -686,6 +686,11 @@ test('docs check: the scaffold that becomes every new project is scanned', async
   assert.match(source, /'tools\/franken\/scaffold\/\*\*'/)
 })
 
+test('docs check: the contributor guide and the security policy are scanned', async (t) => {
+  const source = fs.readFileSync(path.join(REPO, 'tools/franken/checks/docs-commands.mjs'), 'utf8')
+  for (const file of ['CONTRIBUTING.md', 'SECURITY.md']) assert.ok(source.includes(`'${file}'`), `${file} is in SCANNED`)
+})
+
 test('next prints the next free id; list says it shows open changes; T0 check counts what is not covered', (t) => {
   const project = setup(t, { tier: 'T0' })
   initGit(project.root)

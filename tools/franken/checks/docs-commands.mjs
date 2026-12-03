@@ -10,6 +10,9 @@ import { listScopeFiles } from '../lib/manifest.mjs'
 const SCANNED = [
   'README.md',
   'CLAUDE.md',
+  // The template's contributor guide and security policy name commands too. A project without them skips them.
+  'CONTRIBUTING.md',
+  'SECURITY.md',
   'qms/**/*.md',
   'wiki/**/*.md',
   'org/**/*.json',
