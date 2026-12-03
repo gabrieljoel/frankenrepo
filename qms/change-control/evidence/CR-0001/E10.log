@@ -1,0 +1,7 @@
+# frankenrepo evidence CR-0001.E10
+# command:   ./franken verify
+# started:   2026-12-02T13:43:18.989Z
+# exit code: 0
+# duration:  124 ms
+# ---
+OK: 3 record(s), 100 event(s), every chain verifies.

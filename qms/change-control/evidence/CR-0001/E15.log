@@ -1,0 +1,28 @@
+# frankenrepo evidence CR-0001.E15
+# command:   ./franken init /var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-PWp9Sx/new --name evidence-check --type brand-and-content --vault scaffold && FRANKEN_ROOT=/var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-PWp9Sx/new ./franken verify && ./franken demo --out /var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-PWp9Sx/demo && FRANKEN_ROOT=/var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-PWp9Sx/demo ./franken verify
+# started:   2026-12-02T13:43:20.617Z
+# exit code: 0
+# duration:  2954 ms
+# ---
+Made evidence-check at /private/var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-PWp9Sx/new
+  type brand-and-content, tier T1, 182 files from the template
+  wiki vault from tools/franken/scaffold/vault/
+  signers: none yet
+  git: initialized, nothing committed
+
+Next:
+  cd /private/var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-PWp9Sx/new
+  ./franken signer add --from-git --role owner
+  Put your GitHub handle in place of @OWNER_HANDLE in .github/CODEOWNERS.
+  git add -A && git commit -m "Baseline from frankenrepo 0.1.0"
+  ./franken status
+  ./franken open --title "<what>" --reason "<why>" --scope <path>
+OK: 0 record(s), 0 event(s), every chain verifies.
+Simulated project written to /var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-PWp9Sx/demo: 30 changes over 12 weeks, "now" pinned at 2026-08-22.
+Control room: /var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-PWp9Sx/demo/qms/dashboard/index.html
+
+Look around:
+  FRANKEN_ROOT=/var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-PWp9Sx/demo ./franken status
+  FRANKEN_ROOT=/var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-PWp9Sx/demo ./franken list
+  FRANKEN_ROOT=/var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-PWp9Sx/demo ./franken verify
+OK: 33 record(s), 326 event(s), every chain verifies.

@@ -1,0 +1,7 @@
+# frankenrepo evidence CR-0001.E4
+# command:   './franken agents check && ./franken workflows check' --json
+# started:   2026-12-02T13:42:26.085Z
+# exit code: 127
+# duration:  3 ms
+# ---
+/bin/sh: ./franken agents check && ./franken workflows check: No such file or directory

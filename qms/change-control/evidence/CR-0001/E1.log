@@ -1,0 +1,7 @@
+# frankenrepo evidence CR-0001.E1
+# command:   'npm test' --json
+# started:   2026-12-02T13:42:25.735Z
+# exit code: 127
+# duration:  8 ms
+# ---
+/bin/sh: npm test: command not found

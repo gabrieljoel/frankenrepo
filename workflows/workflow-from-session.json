@@ -1,0 +1,168 @@
+{
+  "schema": "frankenrepo.workflow.v1",
+  "name": "workflow-from-session",
+  "title": "Turn a finished session into a workflow",
+  "description": "Read a session that went well, find its phases, who did what and what was checked, and write it down as a workflow definition under change control, compiled, dry-run and reviewed before a person approves it.",
+  "whenToUse": "After a session that solved a kind of problem you expect to meet again. Pass the session transcript path, or a written account of it, and the name the workflow should have. At T3 the run stops for the requirements approval before risk and plan; once a person has signed, run it again with the change id.",
+  "owner": "chief-of-staff",
+  "args": [
+    {
+      "name": "session",
+      "required": true,
+      "description": "the session transcript (a .jsonl path) or a written account of what was done, in order"
+    },
+    {
+      "name": "name",
+      "required": false,
+      "description": "the workflow name, lowercase with dashes; proposed from the session if left out"
+    },
+    {
+      "name": "change",
+      "required": false,
+      "description": "an open change of kind workflow to carry forward, like CR-0007"
+    }
+  ],
+  "steps": [
+    {
+      "id": "raise",
+      "title": "Raise the change",
+      "kind": "task",
+      "raises": true,
+      "phase": "Read",
+      "when": "no-change",
+      "agent": "chief-of-staff",
+      "detail": "Open a change of kind workflow for the new definition.",
+      "instructions": "Skim the session to learn what it did. Run `./franken workflows list`: if an existing workflow already covers it, set blocked and name it, since that is a change to that workflow. Otherwise choose the name (the name argument if given) and open the change: `./franken open --kind workflow --title \"Workflow <name> from a session\" --reason \"<what the session solved and why it will recur>\" --scope \"workflows/<name>.json\" --scope \".claude/workflows/<name>.js\"`. Return the change id in change."
+    },
+    {
+      "id": "read",
+      "title": "Read the session",
+      "kind": "task",
+      "phase": "Read",
+      "agent": "requirements-analyst",
+      "detail": "Phases, who did what, what was checked, where a person decided.",
+      "instructions": "Read the whole session, in order. Find its phases: planning, doing, checking, fixing, deciding. For each phase note who did it (which agent of the org would hold that job: `./franken agents list`), what they were told, what they produced, what was checked and how, what failed and was redone, and where a person had to decide or sign. If the person gave instructions the workflow must keep, record them word for word in the human record (`./franken human new`, then `./franken human add`) so requirements can cite them; when the workflow is run again on an existing change, record only what the human record does not already hold. Return one item per phase in order: title is the phase, detail says who, what and how it was checked, proof points at the place in the session.",
+      "output": "items: one per phase of the session, in order"
+    },
+    {
+      "id": "requirements",
+      "title": "Write the requirements",
+      "kind": "task",
+      "phase": "Read",
+      "agent": "requirements-analyst",
+      "detail": "What the workflow must reproduce, and how it will be shown.",
+      "instructions": "This step runs again when the workflow is run again on an existing change: keep what is already recorded. Add a requirement only for something no current requirement says, and retire one that no longer applies with `./franken req retire <change> --id <R> --reason \"<why>\"`. Never add one again: every requirement added puts the risk assessment, the plan and the reviews out of date, and at T3 the signed requirements approval too. From the phases you found, write requirements for the workflow: each phase it must keep, each check it must make, that a skeptic review follows the work, that it ends with a human step and never signs. Acceptance: `./franken workflows check` passes and the dry run reaches the human step (`./franken workflows dry-run <name>`). `./franken req add <change> --text \"...\" --acceptance \"...\" --source <statement id>`. Trace each requirement: cite the statement it comes from with --source, or a clause that `./franken refs list` shows with --ref. From T2 a requirement with neither stops at the requirements gate, so if there is neither, set blocked and ask for the statement. Never invent a source."
+    },
+    {
+      "id": "gate-requirements",
+      "title": "Gate: requirements complete",
+      "kind": "gate",
+      "phase": "Read",
+      "check": "requirements"
+    },
+    {
+      "id": "approve-requirements",
+      "title": "Requirements approval, where the tier asks for it",
+      "kind": "human",
+      "phase": "Read",
+      "when": "unsigned",
+      "agent": "chief-of-staff",
+      "roles": [
+        "owner"
+      ],
+      "meaning": "requirements-approval",
+      "detail": "At T3 a person signs the requirements before risk, plan and work. The run stops here; once they have signed, run the workflow again with the change id and it goes on. Below T3, or once signed, the engine says no signature is missing and this step is skipped.",
+      "instructions": "Put the requirements first, each with its acceptance criterion and the statement or clause it comes from. Say that once the requirements are signed, the workflow is run again with this change id and goes on from here, keeping what is already recorded."
+    },
+    {
+      "id": "risk",
+      "title": "Assess the risk",
+      "kind": "task",
+      "phase": "Read",
+      "agent": "risk-analyst",
+      "detail": "A workflow that skips a check, loops forever, or hands a signature to an agent.",
+      "instructions": "This step runs again when the workflow is run again on an existing change: if the change already holds a risk assessment that `./franken status <change>` does not show as out of date, keep it, record nothing and say so in your summary. Otherwise record one that covers every risk, kept and new. Assess what could go wrong when this workflow runs unattended: a check from the session left out, a gate in the wrong place, a fix loop that never ends, a step given to an agent without the tools for it, a step that would sign or attest. `./franken risk <change> --item \"hazard=...; severity=3; probability=2; detectability=2; mitigation=...\"`."
+    },
+    {
+      "id": "plan",
+      "title": "Plan the definition",
+      "kind": "task",
+      "phase": "Read",
+      "agent": "eng-director",
+      "detail": "Map each phase to a step kind.",
+      "instructions": "Map each phase to steps: work to a task step with the agent that holds that job, every point where the session waited for a check to a gate step (`./franken gate`, `./franken verify` or `./franken check`), every hunt for problems to a review step by skeptic with a fix loop, every decision by a person to the human step at the end. This step runs again when the workflow is run again on an existing change: if the change already holds a plan that `./franken status <change>` does not show as out of date, keep it, record nothing and say so in your summary. Otherwise record it. The plan: `./franken plan <change> --summary \"...\" --step \"...\" --rollback \"Delete workflows/<name>.json and run ./franken workflows build, which removes the script\" --test-strategy \"./franken workflows check and ./franken workflows dry-run <name>\"`."
+    },
+    {
+      "id": "gate-work",
+      "title": "Gate: ready for work",
+      "kind": "gate",
+      "phase": "Read",
+      "check": "ready-for-work"
+    },
+    {
+      "id": "draft",
+      "title": "Write the definition",
+      "kind": "task",
+      "phase": "Write",
+      "agent": "implementer",
+      "detail": "`./franken workflows new`, then the steps, then build.",
+      "instructions": "Start the file: `./franken workflows new --name <name> --title \"<title>\" --description \"<one sentence>\"`. Write the steps from the plan into workflows/<name>.json. The step rules are in tools/franken/lib/workflow-edit.mjs; the extra fields (phase, when, raises, output, foreach, lenses, votes, role, panel, fix, model, effort) are described in tools/franken/lib/workflows.mjs. Instructions in each step are specific: what the agent reads, which engine commands it runs, what it returns. Run `./franken workflows build` and `./franken workflows check` until both pass, then record the work: `./franken work <change> --summary \"...\" --files workflows/<name>.json --files .claude/workflows/<name>.js`."
+    },
+    {
+      "id": "evidence",
+      "title": "Run the evidence",
+      "kind": "task",
+      "phase": "Write",
+      "agent": "test-engineer",
+      "detail": "The script matches its definition and its dry run reaches the human step.",
+      "instructions": "Record the evidence through the engine, one run per requirement it proves: `./franken evidence run <change> --covers R1 --title \"Script matches its definition\" -- ./franken workflows check`, then `./franken evidence run <change> --covers R2 --title \"Dry run reaches the human step\" -- ./franken workflows dry-run <name>`, then `./franken evidence run <change> --covers R3 --title \"Every workflow passes its stub runs\" -- node --test tools/franken/test/workflows.test.mjs`. Adjust the --covers to the real requirement ids. Report any failing run."
+    },
+    {
+      "id": "gate-evidence",
+      "title": "Gate: evidence current",
+      "kind": "gate",
+      "phase": "Write",
+      "check": "evidence"
+    },
+    {
+      "id": "review",
+      "title": "Skeptic review",
+      "kind": "review",
+      "phase": "Review",
+      "agent": "skeptic",
+      "role": "skeptic",
+      "lenses": [
+        "fidelity",
+        "orchestration"
+      ],
+      "detail": "Does the workflow do what the session did, and is it safe to run unattended?",
+      "instructions": "Read the session, the phases the reader found, and workflows/<name>.json. Fidelity: is every phase and every check of the session there, in order, with the right agent, and is nothing added that the session did not need? Orchestration: does every gate sit before the work that depends on it, does every review have a bounded fix loop with a fixer who is not the reviewer, does it end at a human step, and does no step sign? Run `./franken workflows dry-run <name>` yourself. Approve only what you could not break. After a fix the change comes back to you in the same lens: review it again and record approve or reject with that same `--lens`. Only that clears your earlier rejection; a comment, another reviewer or a verdict in another lens does not.",
+      "fix": {
+        "agent": "implementer",
+        "max_rounds": 2,
+        "gate": "evidence",
+        "instructions": "Fix each finding in workflows/<name>.json, run `./franken workflows build`, record it with `./franken work`, and re-run the evidence (`./franken evidence run` with `./franken workflows check` and `./franken workflows dry-run <name>`) so it is current."
+      }
+    },
+    {
+      "id": "gate-approval",
+      "title": "Gate: ready for approval",
+      "kind": "gate",
+      "phase": "Review",
+      "check": "ready-for-approval"
+    },
+    {
+      "id": "approve",
+      "title": "Human approval",
+      "kind": "human",
+      "phase": "Approve",
+      "agent": "chief-of-staff",
+      "roles": [
+        "owner"
+      ],
+      "meaning": "approval",
+      "detail": "A person reads the new workflow next to the session it came from and signs.",
+      "instructions": "Show the steps as a numbered list, each with its kind and agent, next to the session phase it came from."
+    }
+  ]
+}

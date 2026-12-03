@@ -1,0 +1,12 @@
+# frankenrepo evidence CR-0001.E13
+# command:   ./franken dashboard --out /var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-PWp9Sx/repo.html && ./franken dashboard --state tools/franken/test/fixtures/state.sample.json --out /var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-PWp9Sx/sample.html && ls -l /var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-PWp9Sx
+# started:   2026-12-02T13:43:19.860Z
+# exit code: 0
+# duration:  229 ms
+# ---
+Control room written to ../../../../var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-PWp9Sx/repo.html (1 change(s), 552 KB).
+Control room written to ../../../../var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-PWp9Sx/sample.html (10 change(s), 256 KB).
+This is a demo project: the page says the data is simulated.
+total 1616
+-rw-r--r--@ 1 gabriel  staff  565234 Dec  2 14:43 repo.html
+-rw-r--r--@ 1 gabriel  staff  262090 Dec  2 14:43 sample.html

@@ -1,0 +1,1002 @@
+{
+  "schema": "frankenrepo.controls.v1",
+  "version": "0.1.0",
+  "controls": [
+    {
+      "id": "CC-01",
+      "family": "Change control",
+      "title": "Every change starts as a record with a reason",
+      "statement": "A change to a governed file is raised as a change record with a title, a kind and a reason before anything else is recorded on it. The record is append-only and names who opened it.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "gate:record"
+      },
+      "refs": [
+        "iso-9001-2015:6.3",
+        "iso-9001-2015:8.5.6",
+        "iso-iec-42001-2023:6.3",
+        "eu-gmp-annex-11:10",
+        "ich-q10:3.2.3",
+        "gamp-5-2e:3.1",
+        "eu-ai-act:art17"
+      ],
+      "evidence_of_operation": "qms/change-control/CR-*.jsonl each begins with a change.opened event carrying the reason; ./franken list shows every change and its status."
+    },
+    {
+      "id": "CC-02",
+      "family": "Change control",
+      "title": "Requirements with acceptance criteria come before work",
+      "statement": "From T1 a change needs at least one requirement with an acceptance criterion; from T2 each requirement is traced to a human statement or a reference clause. Recording work is refused until the gates before work are done, so the order of steps is enforced.",
+      "tiers": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "gate:requirements"
+      },
+      "refs": [
+        "iso-9001-2015:8.3.6",
+        "eu-gmp-annex-11:4",
+        "gamp-5-2e:3.2",
+        "21-cfr-11:11.10(f)"
+      ],
+      "evidence_of_operation": "./franken status CR-0001 shows the Requirements gate and what it still needs; a work entry recorded before the gate passed is refused with the list of blockers (tested in tools/franken/test/change-control.test.mjs)."
+    },
+    {
+      "id": "CC-03",
+      "family": "Change control",
+      "title": "A human approves the requirements before work at T3",
+      "statement": "At T3 a signer in the role the tier names signs the requirements before any work is recorded. Changing a requirement afterwards makes that signature stale and the gate opens again.",
+      "tiers": [
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "gate:requirements_approval"
+      },
+      "refs": [
+        "eu-gmp-annex-11:4",
+        "21-cfr-211:211.100",
+        "ich-q10:3.2.3"
+      ],
+      "evidence_of_operation": "A signature event with meaning requirements-approval in the change record, made after the last requirement change; ./franken status CR-0001 shows it."
+    },
+    {
+      "id": "CC-04",
+      "family": "Change control",
+      "title": "A plan with a rollback before work",
+      "statement": "From T2 a change records a plan with its steps and how to undo it before work. The plan goes stale when the requirements change.",
+      "tiers": [
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "gate:plan"
+      },
+      "refs": [
+        "iso-9001-2015:6.3",
+        "iso-iec-42001-2023:6.3",
+        "ich-q10:3.2.3"
+      ],
+      "evidence_of_operation": "A plan.recorded event with a non-empty rollback, later than the last requirement change; ./franken show CR-0001 prints it."
+    },
+    {
+      "id": "CC-05",
+      "family": "Change control",
+      "title": "The work done is written down",
+      "statement": "Before evidence can be recorded, the change holds at least one work entry saying what was done and by whom. The files it touched are listed by the author when given; a listed file outside the scope is refused, but the engine does not require a list. The manifest, not the list, proves what the files looked like.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "gate:implementation"
+      },
+      "refs": [
+        "iso-9001-2015:8.5.6",
+        "iso-9001-2015:7.5"
+      ],
+      "evidence_of_operation": "work.recorded events in the change record; evidence recorded with no work entry is refused."
+    },
+    {
+      "id": "CC-06",
+      "family": "Change control",
+      "title": "Work stays inside the scope the change declared",
+      "statement": "A work entry naming a file outside the change's scope is refused. Widening the scope is itself a recorded event with a reason.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "engine:scope-check"
+      },
+      "refs": [
+        "eu-gmp-annex-11:10",
+        "iso-9001-2015:8.3.6"
+      ],
+      "evidence_of_operation": "scope.changed events with reasons in the record; the refusal message names the files outside scope (tested in tools/franken/test/change-control.test.mjs)."
+    },
+    {
+      "id": "CC-07",
+      "family": "Change control",
+      "title": "Every changed governed file is covered by a change",
+      "statement": "The check fails when a governed file changed and no change record covers it; with --require approved the covering change must be approved. At T0 the same finding is a warning.",
+      "tiers": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "ci",
+        "where": "check:coverage"
+      },
+      "refs": [
+        "eu-gmp-annex-11:10",
+        "21-cfr-211:211.68",
+        "iso-9001-2015:8.5.6"
+      ],
+      "evidence_of_operation": "The CI log of ./franken check --base origin/main --require approved on each pull request; locally ./franken check lists any uncovered file."
+    },
+    {
+      "id": "CC-08",
+      "family": "Change control",
+      "title": "Agent edits to governed files need a ready change",
+      "statement": "In a Claude Code session the guard hook stops edits to record folders, qms/signers.json and generated files, and acts on edits to governed files per the tier: a warning at T1, a block at T2 and T3 unless an open change covering the path is ready for work. It also refuses to agents the signing commands, the commands that decide who may sign, and, where the edit guard warns or blocks, commands that throw away uncommitted work. The hook is a backstop that reads commands as text: it catches the common spellings, not all. When it cannot judge a write (its config unreadable, input too large) it denies it; on its own error with a command that names no record it lets it through. The gate that cannot be talked around is ./franken check in CI (CC-07, DI-03) and the human signature.",
+      "tiers": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "hook",
+        "where": "hook:guard"
+      },
+      "refs": [
+        "eu-gmp-annex-11:10",
+        "eu-gmp-annex-11:12",
+        "21-cfr-11:11.10(d)"
+      ],
+      "evidence_of_operation": "The deny message in the session transcript; the guard's tests in tools/franken/test/hooks.test.mjs; ./franken check reports the guardrails in place."
+    },
+    {
+      "id": "CC-09",
+      "family": "Change control",
+      "title": "The default branch changes only by pull request with the check passing",
+      "statement": "The ruleset in .github/rulesets/main.json requires a pull request, the qms and tests checks from the GitHub Actions app, and a code owner's approval for the gate files, and forbids force pushes and deletion of the default branch. It works only once applied with tools/github/apply-ruleset.sh --apply, and it does not bind the repository admin.",
+      "tiers": [
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "github",
+        "where": "github:ruleset"
+      },
+      "refs": [
+        "eu-gmp-annex-11:10",
+        "eu-gmp-annex-11:12",
+        "21-cfr-211:211.68"
+      ],
+      "evidence_of_operation": "The ruleset shown in the repository settings on GitHub; a direct push to the default branch is rejected."
+    },
+    {
+      "id": "CC-10",
+      "family": "Change control",
+      "title": "A pull request names its change record",
+      "statement": "The pull request template asks for the change id, so a reviewer can go from the code to the record. Filling it in relies on the author; the coverage check is what enforces it.",
+      "tiers": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "github",
+        "where": "github:pull-request-template"
+      },
+      "refs": [
+        "iso-9001-2015:8.5.6"
+      ],
+      "evidence_of_operation": "The change id in each pull request description."
+    },
+    {
+      "id": "RM-01",
+      "family": "Risk management",
+      "title": "Risk is assessed before work and again when requirements change",
+      "statement": "From T2 a change records a risk assessment after its requirements and before work; at T3 it is FMEA-style, with severity, probability and detectability for every risk. A requirement change makes it stale. How hazards are found and rated is described in SOP-005 and relies on people.",
+      "tiers": [
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "gate:risk"
+      },
+      "refs": [
+        "iso-9001-2015:6.1",
+        "ich-q9-r1:3",
+        "ich-q9-r1:4.3",
+        "ich-q9-r1:4.4",
+        "ich-q9-r1:I.2",
+        "ich-q9-r1:I.3",
+        "eu-gmp-annex-11:1",
+        "iso-iec-42001-2023:6.1.2",
+        "iso-iec-42001-2023:6.1.3",
+        "iso-iec-42001-2023:8.2",
+        "eu-ai-act:art9",
+        "gamp-5-2e:5.3",
+        "ich-q10:1.6.2",
+        "nist-ai-rmf-1-0:GOVERN-4.2"
+      ],
+      "evidence_of_operation": "A risk.assessed event later than the last requirement change; ./franken status CR-0001 shows the Risk assessment gate."
+    },
+    {
+      "id": "RM-02",
+      "family": "Risk management",
+      "title": "The tier follows from the project's classification",
+      "statement": "The classification answers (outside rules, most sensitive data, worst credible outcome, agent autonomy) set a minimum tier; verify fails when the project's tier is below it, and a change cannot ask for less than the project. Rigor, including data protection, grows with what is at stake.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "engine:tier-floor"
+      },
+      "refs": [
+        "ich-q9-r1:5.1",
+        "gamp-5-2e:3.4",
+        "gdpr:art24",
+        "gdpr:art25",
+        "nist-ai-rmf-1-0:GOVERN-1.4"
+      ],
+      "evidence_of_operation": "./franken classify shows the answers and the tier they need; ./franken verify reports tier-too-low when the tier is below it."
+    },
+    {
+      "id": "RM-03",
+      "family": "Risk management",
+      "title": "The classification is answered truthfully and reviewed when things change",
+      "statement": "The owner answers the classification questions, including the data the project handles and how much agents may do unattended, and reviews them when the data, users, outside rules or autonomy change. The engine checks the tier against the answers; whether the answers are true relies on people. This is a classification, not an impact assessment: no data protection impact assessment, fundamental rights impact assessment or AI system impact assessment is provided, and a project that needs one adds its own procedure.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "procedure",
+        "where": "sop:SOP-008"
+      },
+      "refs": [
+        "gdpr:art5"
+      ],
+      "evidence_of_operation": "qms/project.json classification under a governance change record signed by the owner; the periodic review change notes that the classification was re-read."
+    },
+    {
+      "id": "BC-01",
+      "family": "Business continuity",
+      "title": "Continuity risks are assessed with each change",
+      "statement": "The risk assessment includes what happens if a platform the work depends on is down, written with the continuity planner, and every mitigation becomes a plan step, a requirement or a test. A tested fallback for the whole business is not defined by the engine and relies on people.",
+      "tiers": [
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "procedure",
+        "where": "sop:SOP-005"
+      },
+      "refs": [
+        "eu-gmp-annex-11:16",
+        "gamp-5-2e:4.3",
+        "nist-ai-rmf-1-0:MANAGE-2.3"
+      ],
+      "evidence_of_operation": "Continuity hazards in risk.assessed events; the matching plan steps and evidence on the same change."
+    },
+    {
+      "id": "DI-01",
+      "family": "Records and audit trail",
+      "title": "Records are hash-chained",
+      "statement": "Each event carries the hash of the one before it, so verify reports an edited or reordered event and one removed from the middle. Events cut from the end of a record leave a shorter chain that still verifies: only the append-only check (check:append-only, ./franken check --base) catches them. A record rewritten from its first event with every hash recomputed also passes verify; check --base and SSH signatures catch that.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "engine:hash-chain"
+      },
+      "refs": [
+        "21-cfr-11:11.10(c)",
+        "21-cfr-11:11.10(e)",
+        "eu-gmp-annex-11:9",
+        "fda-data-integrity-2018:Q1.c"
+      ],
+      "evidence_of_operation": "./franken verify passes every chain; the tampering tests in tools/franken/test/core.test.mjs and tools/franken/test/verify-check.test.mjs fail verify as expected, and a record cut short fails ./franken check --base."
+    },
+    {
+      "id": "DI-02",
+      "family": "Records and audit trail",
+      "title": "The engine only appends, and closed records stay closed",
+      "statement": "The engine never rewrites an event; a mistake is corrected by a new entry. A closed record accepts only deviations and notes. Nothing stops another process from editing the file, which is why DI-01 and DI-03 exist.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "engine:append-only-write"
+      },
+      "refs": [
+        "21-cfr-11:11.10(e)",
+        "eu-gmp-annex-11:9",
+        "iso-9001-2015:7.5",
+        "fda-data-integrity-2018:Q1.c"
+      ],
+      "evidence_of_operation": "Records only grow in git history; adding work to a closed change is refused."
+    },
+    {
+      "id": "DI-03",
+      "family": "Records and audit trail",
+      "title": "History on the base branch was not rewritten",
+      "statement": "Against a base ref, every change record and human record that exists there must still begin with the same bytes, so recorded history cannot be edited or deleted in a pull request. Telemetry under qms/telemetry/ is not compared: it measures effort and is not a record of what was done or approved.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "ci",
+        "where": "check:append-only"
+      },
+      "refs": [
+        "21-cfr-11:11.10(c)",
+        "eu-gmp-annex-11:7",
+        "iso-iec-42001-2023:7.5",
+        "fda-data-integrity-2018:Q1.a"
+      ],
+      "evidence_of_operation": "The CI log of ./franken check --base origin/main on each pull request; the history-rewrite test in tools/franken/test/verify-check.test.mjs."
+    },
+    {
+      "id": "DI-04",
+      "family": "Records and audit trail",
+      "title": "Records and configuration are verified",
+      "statement": "Verify checks every chain, the shape of every event, every evidence file against its hash, every SSH signature against the registered key, and every config file, and fails on any error. It does not see events cut from the end of a record (DI-01, DI-03). Where ssh-keygen is not installed, it warns that it could not check the SSH signatures and does not fail on them.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "ci",
+        "where": "check:verify"
+      },
+      "refs": [
+        "21-cfr-11:11.10(a)",
+        "eu-gmp-annex-11:7",
+        "eu-gmp-annex-11:17"
+      ],
+      "evidence_of_operation": "The output of ./franken verify, run locally and in CI."
+    },
+    {
+      "id": "DI-05",
+      "family": "Records and audit trail",
+      "title": "Every event names who wrote it",
+      "statement": "Each event records its actor (agent, human or system) and time, and for an agent its declared model and definition version. An agent that does not say who it is is recorded as unattributed and flagged. Attribution is declared, not proven: a process can claim another agent's id.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "engine:actor-attribution"
+      },
+      "refs": [
+        "eu-gmp-annex-11:12.4",
+        "21-cfr-11:11.10(e)",
+        "fda-data-integrity-2018:Q5",
+        "eu-ai-act:art12",
+        "iso-iec-42001-2023:A.6.2.8"
+      ],
+      "evidence_of_operation": "The actor block of each event in ./franken show CR-0001; ./franken verify warns on every event written by an unattributed agent."
+    },
+    {
+      "id": "DI-06",
+      "family": "Records and audit trail",
+      "title": "Simulated time and signatures are marked",
+      "statement": "Events written with a pinned clock (FRANKEN_NOW) or a simulated signature are marked as simulated, and verify rejects them outside a demo project. Every other timestamp comes from the machine's clock, which the engine does not check beyond refusing one earlier than the last event in the same record; an event written under a wrong or deliberately set clock carries no mark (SOP-002).",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "engine:simulation-marking"
+      },
+      "refs": [
+        "fda-data-integrity-2018:Q1.a",
+        "21-cfr-11:11.10(e)"
+      ],
+      "evidence_of_operation": "./franken verify fails on a simulated event in a project that is not a demo (tested in tools/franken/test/verify-check.test.mjs)."
+    },
+    {
+      "id": "DI-07",
+      "family": "Records and audit trail",
+      "title": "Records are committed and pushed with the work",
+      "statement": "Records live in the repository and are committed with the work they describe; the remote repository is the backup. Retention, off-site copies and access to the repository are the platform's and the owner's job, not the engine's.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "procedure",
+        "where": "sop:SOP-002"
+      },
+      "refs": [
+        "eu-gmp-annex-11:7",
+        "eu-gmp-annex-11:17",
+        "21-cfr-211:211.68",
+        "21-cfr-211:211.180"
+      ],
+      "evidence_of_operation": "Records present on the remote default branch; restoring from a clone reproduces them byte for byte."
+    },
+    {
+      "id": "DI-08",
+      "family": "Records and audit trail",
+      "title": "Agent work is logged per agent and session",
+      "statement": "When a Claude Code agent or session stops, the usage hook appends a row with the agent, the session and the tokens when the transcript yields them; the rows are folded into daily lines under qms/telemetry/. Token counts are best effort: no hook reports them directly.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "hook",
+        "where": "hook:usage"
+      },
+      "refs": [
+        "eu-ai-act:art12",
+        "eu-ai-act:art26",
+        "iso-iec-42001-2023:9.1",
+        "nist-ai-rmf-1-0:MANAGE-4.1"
+      ],
+      "evidence_of_operation": "Rows under qms/telemetry/ after ./franken telemetry rollup; the allocation and scorecards in the control room."
+    },
+    {
+      "id": "VV-01",
+      "family": "Verification and validation",
+      "title": "Passing evidence for the current content",
+      "statement": "A change cannot pass without passing evidence for its content as it is now; from T1 every requirement needs its own current evidence, and a failure stands until a later pass supersedes it.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "gate:evidence"
+      },
+      "refs": [
+        "21-cfr-11:11.10(a)",
+        "eu-gmp-annex-11:4",
+        "gamp-5-2e:3.2",
+        "iso-9001-2015:9.1",
+        "fda-data-integrity-2018:Q3"
+      ],
+      "evidence_of_operation": "evidence.recorded events and the stored logs under qms/change-control/evidence/; ./franken status CR-0001 shows the Verification evidence gate."
+    },
+    {
+      "id": "VV-02",
+      "family": "Verification and validation",
+      "title": "Evidence is executed by the engine, not claimed",
+      "statement": "From T2 every requirement needs a passing run that the engine executed itself and that covers it, for the current content, keeping the command, its output, its exit code and a hash of the log. An inspection written in words or an attached file may add to the evidence but does not count as a run, and never clears a failed run: only a later passing run that covers the same requirements, or repeats the same command, supersedes it.",
+      "tiers": [
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "engine:evidence-execution"
+      },
+      "refs": [
+        "gamp-5-2e:3.2",
+        "eu-gmp-annex-11:4",
+        "21-cfr-11:11.10(a)"
+      ],
+      "evidence_of_operation": "Evidence of kind run with exit code and log hash, created with ./franken evidence run CR-0001 --covers R1 -- npm test."
+    },
+    {
+      "id": "VV-03",
+      "family": "Verification and validation",
+      "title": "Evidence, reviews and signatures are bound to the files they saw",
+      "statement": "Evidence, reviews and signatures record a hash of the files in the change's scope; when a file changes they go out of date and the gates open again.",
+      "tiers": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "engine:manifest-binding"
+      },
+      "refs": [
+        "21-cfr-11:11.70",
+        "eu-gmp-annex-11:14",
+        "eu-gmp-annex-11:10"
+      ],
+      "evidence_of_operation": "The manifest hash in each evidence, review and signature event; ./franken status CR-0001 marks items out of date after an edit."
+    },
+    {
+      "id": "VV-04",
+      "family": "Verification and validation",
+      "title": "An independent reviewer approves the change",
+      "statement": "From T2 a change needs an approval from a reviewer who did no work on it, for the content as it is now, and no standing rejection. The approval counts only when it was recorded after the evidence was complete and passing, and only from a reviewer who named themselves; a failing run recorded after it is shown in the review gate.",
+      "tiers": [
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "gate:review"
+      },
+      "refs": [
+        "nist-ai-rmf-1-0:MEASURE-1.3",
+        "ich-q9-r1:5.3",
+        "ich-q10:3.2.3"
+      ],
+      "evidence_of_operation": "review.recorded events with verdicts and findings; ./franken status CR-0001 shows the Independent review gate."
+    },
+    {
+      "id": "VV-05",
+      "family": "Verification and validation",
+      "title": "An author cannot review, and a rejection needs a finding",
+      "statement": "The engine refuses a review from anyone who recorded work on the change, at every tier, and refuses a rejection without at least one finding saying what is wrong and how the reviewer knows.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "engine:independent-review"
+      },
+      "refs": [
+        "nist-ai-rmf-1-0:MEASURE-1.3",
+        "21-cfr-211:211.22"
+      ],
+      "evidence_of_operation": "The not-independent refusal (tested in tools/franken/test/change-control.test.mjs); findings inside each rejection event."
+    },
+    {
+      "id": "VV-06",
+      "family": "Verification and validation",
+      "title": "Procedures and instructions name only commands that exist",
+      "statement": "The check fails on any engine command or option written in the procedures, agent instructions, workflows, hooks or UI that does not exist, so written instructions stay in step with the engine.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "ci",
+        "where": "check:docs-commands"
+      },
+      "refs": [
+        "iso-9001-2015:7.5",
+        "21-cfr-11:11.10(k)",
+        "gamp-5-2e:6.1"
+      ],
+      "evidence_of_operation": "The docs-commands result inside ./franken check."
+    },
+    {
+      "id": "VV-07",
+      "family": "Verification and validation",
+      "title": "CI runs the check from the base branch, and the tests, on every pull request",
+      "statement": "On every pull request the qms check runs the base branch's engine against the pull request's tree on pull_request_target (verify, then the coverage and history checks against the base), and a separate tests workflow runs the tests. It protects the branch only when the ruleset (CC-09) makes them required.",
+      "tiers": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "github",
+        "where": "github:ci"
+      },
+      "refs": [
+        "eu-gmp-annex-11:10",
+        "gamp-5-2e:4.3",
+        "iso-9001-2015:8.5.6"
+      ],
+      "evidence_of_operation": "The workflow run attached to each pull request, with the control room uploaded as an artifact."
+    },
+    {
+      "id": "ES-01",
+      "family": "Electronic signatures",
+      "title": "Humans approve the verified content in the roles the tier names",
+      "statement": "From T1 a change needs approval signatures in the roles the tier names, on exactly the content that was verified and reviewed; at T3 two different people sign as owner and quality, and neither may be an author. Each signature shows the signer's name, role, meaning and time. Reading the record before signing relies on the signer.",
+      "tiers": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "gate:approval"
+      },
+      "refs": [
+        "21-cfr-11:11.50",
+        "21-cfr-211:211.22",
+        "21-cfr-211:211.100",
+        "iso-9001-2015:8.3.6",
+        "eu-gmp-annex-11:14",
+        "fda-data-integrity-2018:Q7"
+      ],
+      "evidence_of_operation": "signature events with name, role, meaning and time in the change record; ./franken status CR-0001 shows the Human approval gate."
+    },
+    {
+      "id": "ES-02",
+      "family": "Electronic signatures",
+      "title": "Signing needs a terminal and a registered signer",
+      "statement": "Signing, attesting and verifying a reference clause need an interactive terminal and an active signer in qms/signers.json; agents are refused, so no approval is made by automation alone. A typed name is an attestation, not proof: anyone at a terminal can sign as any registered signer with --as by typing that signer's name, and a process that can fake a terminal, or write the file, could add one. A typed name alone does not meet the two-component rule of 21 CFR 11.200; use SSH signatures (ES-04) where that matters. The identity check before a signer is registered, and the certification to the FDA under 11.100(c), are not provided; they rely on the organization.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "engine:human-only-signing"
+      },
+      "refs": [
+        "21-cfr-11:11.100",
+        "21-cfr-11:11.200",
+        "21-cfr-11:11.10(g)",
+        "fda-data-integrity-2018:Q11",
+        "eu-ai-act:art14",
+        "gdpr:art22"
+      ],
+      "evidence_of_operation": "The not-human refusal when no terminal is attached (tested in tools/franken/test/signatures.test.mjs); signer entries in qms/signers.json under change control."
+    },
+    {
+      "id": "ES-03",
+      "family": "Electronic signatures",
+      "title": "A signature covers one exact state of the record",
+      "statement": "A signature records the head hash of the record it signs and is refused if the record moved while it was being made, so it cannot be moved to another state or another record.",
+      "tiers": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "engine:signature-binding"
+      },
+      "refs": [
+        "21-cfr-11:11.70",
+        "21-cfr-11:11.50",
+        "eu-gmp-annex-11:14"
+      ],
+      "evidence_of_operation": "covers.head in each signature event equals the hash of the event before it; ./franken verify checks it."
+    },
+    {
+      "id": "ES-04",
+      "family": "Electronic signatures",
+      "title": "At T3 approvals are signed with a registered SSH key",
+      "statement": "At T3 approvals are made with the signer's SSH key, and verify checks every SSH signature against the public key registered for that signer (on a machine without ssh-keygen it only warns that it could not). Requirements approvals and attestations at T3 may still be typed. The engine does not check that the key has a passphrase (a key with none is a single component) or that each signer registers a different key; both rely on the signers and on review of qms/signers.json. ID code and password renewal is not provided.",
+      "tiers": [
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "engine:ssh-signature"
+      },
+      "refs": [
+        "21-cfr-11:11.200",
+        "21-cfr-11:11.70"
+      ],
+      "evidence_of_operation": "sig fields in signature events; ./franken verify reports a signature that does not match the registered key (tested in tools/franken/test/signatures.test.mjs)."
+    },
+    {
+      "id": "RA-01",
+      "family": "Roles and access",
+      "title": "The gate files name their owners",
+      "statement": "CODEOWNERS names who must review a pull request that touches the gate: CI and the ruleset, the engine, and the policy files. The shipped ruleset requires that review (require_code_owner_review); GitHub reads CODEOWNERS from the base branch. One person cannot meet it: GitHub does not count an author's approval of their own pull request.",
+      "tiers": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "github",
+        "where": "github:codeowners"
+      },
+      "refs": [
+        "iso-9001-2015:5.3",
+        "21-cfr-11:11.10(d)",
+        "eu-gmp-annex-11:12"
+      ],
+      "evidence_of_operation": ".github/CODEOWNERS with a real handle in place of @OWNER_HANDLE; review requests on pull requests."
+    },
+    {
+      "id": "RA-02",
+      "family": "Roles and access",
+      "title": "Claude Code hooks and deny rules are in place",
+      "statement": "The check fails when .claude/settings.json does not parse, a hook points at a missing file, or the deny rules for the record folders and the signing commands are missing. Permission rules can be bypassed by an absolute path or a nested shell, so the guard hook and the engine refusals stay the backstop.",
+      "tiers": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "ci",
+        "where": "check:guardrails"
+      },
+      "refs": [
+        "21-cfr-11:11.10(d)",
+        "21-cfr-11:11.10(g)",
+        "eu-gmp-annex-11:12",
+        "gdpr:art32",
+        "fda-data-integrity-2018:Q4"
+      ],
+      "evidence_of_operation": "The guardrails result inside ./franken check."
+    },
+    {
+      "id": "RA-03",
+      "family": "Roles and access",
+      "title": "Running agents match their approved definitions",
+      "statement": "The Claude Code agent files are generated from the definitions in org/agents, which hold each agent's department, reporting line, tools and instructions; the check fails on a hand edit, a missing file or a stale one.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "ci",
+        "where": "check:agents-sync"
+      },
+      "refs": [
+        "iso-iec-42001-2023:5.3",
+        "iso-9001-2015:5.3",
+        "nist-ai-rmf-1-0:GOVERN-2.1"
+      ],
+      "evidence_of_operation": "The agents-sync result inside ./franken check; org/agents/*.json under change records."
+    },
+    {
+      "id": "RA-04",
+      "family": "Roles and access",
+      "title": "Each session is told what needs attention and to say who it is",
+      "statement": "At the start of a Claude Code session the hook prints the tier, the open changes, what waits for an agent and the reminder to set FRANKEN_ACTOR. It informs; it does not enforce.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "hook",
+        "where": "hook:session-start"
+      },
+      "refs": [
+        "iso-9001-2015:7.3",
+        "iso-iec-42001-2023:7.3",
+        "iso-iec-42001-2023:5.3"
+      ],
+      "evidence_of_operation": "The status block at the top of each session transcript."
+    },
+    {
+      "id": "WF-01",
+      "family": "Workflows",
+      "title": "Workflow scripts match their approved definitions",
+      "statement": "Workflow scripts are generated from the definitions in workflows/; the check fails when a script differs from what its definition compiles to. A workflow orchestrates and never signs; the engine enforces the gates.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "ci",
+        "where": "check:workflows-sync"
+      },
+      "refs": [
+        "iso-9001-2015:4.4",
+        "eu-gmp-annex-11:10",
+        "gamp-5-2e:4.3"
+      ],
+      "evidence_of_operation": "The workflows-sync result inside ./franken check; workflows/*.json under change records."
+    },
+    {
+      "id": "HO-01",
+      "family": "Human oversight",
+      "title": "What a human said stays unattested until a registered signer signs for it",
+      "statement": "A statement an agent or scribe wrote down is marked unattested until a registered signer attests it at a terminal; that the attester is the person who said it relies on people (SOP-009). At T3 the requirements gate refuses requirements whose sources are not attested.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "engine:statement-attestation"
+      },
+      "refs": [
+        "eu-ai-act:art14",
+        "nist-ai-rmf-1-0:MAP-3.5",
+        "iso-iec-42001-2023:A.9",
+        "fda-data-integrity-2018:Q1.a"
+      ],
+      "evidence_of_operation": "statement.attested events in qms/human-record/; ./franken human list HR-0001 marks each statement attested or not."
+    },
+    {
+      "id": "HO-02",
+      "family": "Human oversight",
+      "title": "Citations resolve to clauses in the reference library",
+      "statement": "A requirement or a control can only cite a clause that exists in qms/references/; adding one that does not is refused and verify reports any that no longer resolve. Each clause carries its verification status. ./franken refs verify sets human-verified only for a registered signer at a terminal, but the mark is an edit to a governed file under change control, not a signature: refs check reports a mark that names no registered signer, and verify does not check it.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "engine:reference-resolution"
+      },
+      "refs": [
+        "iso-9001-2015:7.5",
+        "iso-iec-42001-2023:7.5",
+        "eu-ai-act:art11",
+        "ich-q10:1.6.1"
+      ],
+      "evidence_of_operation": "./franken verify with the library and controls loaded; ./franken refs check lists clauses by status; ./franken refs list --unverified lists what no human has checked."
+    },
+    {
+      "id": "DV-01",
+      "family": "Deviations and corrective action",
+      "title": "A deviation is recorded with its cause and, when known, its corrective change",
+      "statement": "When something approved turns out wrong, a deviation is recorded against that change, even when closed, with what happened, its cause, who it is attributed to and, when known, the change that corrects it. Nothing flags a deviation with no corrective change. Finding the root cause and checking that the correction worked rely on people (SOP-004).",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "engine",
+        "where": "engine:deviation-record"
+      },
+      "refs": [
+        "iso-9001-2015:10.2",
+        "iso-9001-2015:8.7",
+        "iso-iec-42001-2023:10.2",
+        "ich-q10:3.2.2",
+        "21-cfr-211:211.100",
+        "21-cfr-211:211.192",
+        "eu-gmp-annex-11:13",
+        "fda-data-integrity-2018:Q18",
+        "eu-ai-act:art73",
+        "nist-ai-rmf-1-0:MANAGE-4.3"
+      ],
+      "evidence_of_operation": "deviation.recorded events, naming the corrective change when one was opened; the corrective change record itself."
+    },
+    {
+      "id": "AG-01",
+      "family": "Agent management",
+      "title": "Agents are qualified before they work",
+      "statement": "Each agent is defined in writing with qualification scenarios, activated by a change record, monitored by its scorecard, refined by a change of kind agent, and suspended or retired the same way. The competence clauses are applied here to agents. Judging a qualification run relies on people. The competence and training of the humans who sign is not covered by any procedure in this template; a project that needs it adds one.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "procedure",
+        "where": "sop:SOP-006"
+      },
+      "refs": [
+        "iso-9001-2015:7.2",
+        "iso-iec-42001-2023:7.2"
+      ],
+      "evidence_of_operation": "org/agents/*.json with qualification scenarios and versions, each introduced by a change record; agent scorecards in the control room."
+    },
+    {
+      "id": "PR-01",
+      "family": "Periodic review",
+      "title": "The repository is re-checked on set triggers",
+      "statement": "A periodic review is run when a new model is used, a cited standard gets a new edition, the project changes tier, type or stage, or the owner's interval passes; the reverify workflow re-reads the human record, the requirements and the reference library, and opens a change of kind decision that holds the result. No trigger is detected automatically. It is not the annual product quality review of a drug manufacturer, which is not provided.",
+      "tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "procedure",
+        "where": "sop:SOP-007"
+      },
+      "refs": [
+        "eu-gmp-annex-11:11",
+        "ich-q9-r1:4.6",
+        "gamp-5-2e:4.3",
+        "gamp-5-2e:O8",
+        "nist-ai-rmf-1-0:GOVERN-1.5",
+        "eu-ai-act:art72"
+      ],
+      "evidence_of_operation": "Change records of kind decision titled \"Re-verification with <model>\", with the trigger in a note and the upheld findings as requirements."
+    },
+    {
+      "id": "PR-02",
+      "family": "Periodic review",
+      "title": "The periodic review serves as the internal audit",
+      "statement": "The periodic review checks the repository against its own requirements, the human record and the standards, with readers who did not do the work and verifiers who try to refute each finding. A separate audit programme with planned scope and auditor independence is not defined; a project that needs one adds it.",
+      "tiers": [
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "procedure",
+        "where": "sop:SOP-007"
+      },
+      "refs": [
+        "iso-9001-2015:9.2",
+        "iso-iec-42001-2023:9.2"
+      ],
+      "evidence_of_operation": "Upheld findings recorded as requirements on the review change, refuted ones as notes, with follow-up changes and deviations."
+    },
+    {
+      "id": "PR-03",
+      "family": "Periodic review",
+      "title": "A person decides what follows the review",
+      "statement": "The owner reads the review's upheld findings and signs the review change's requirements, which accepts them as the work to do; each finding then runs through change control. This is the management review this template provides: SOP-007 lists its inputs, its outputs and its interval.",
+      "tiers": [
+        "T2",
+        "T3"
+      ],
+      "enforced_by": {
+        "kind": "procedure",
+        "where": "sop:SOP-007"
+      },
+      "refs": [
+        "iso-9001-2015:9.3",
+        "iso-iec-42001-2023:9.3",
+        "ich-q10:2.1",
+        "ich-q10:2.6",
+        "ich-q10:4.1"
+      ],
+      "evidence_of_operation": "The requirements-approval signature on the review change, its notes on each input, and the follow-up change records it names."
+    }
+  ]
+}

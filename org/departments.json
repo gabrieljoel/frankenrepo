@@ -1,0 +1,35 @@
+{
+  "schema": "frankenrepo.departments.v1",
+  "departments": [
+    {
+      "id": "executive",
+      "name": "Executive",
+      "mission": "Route the work, run the workflows, and prepare what the human has to sign.",
+      "director": "chief-of-staff"
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering",
+      "mission": "Turn what the human asked for into requirements, code and tests that prove it.",
+      "director": "eng-director"
+    },
+    {
+      "id": "quality",
+      "name": "Quality",
+      "mission": "Make an approval mean something: risk, references, continuity, and verifiers who try to refute.",
+      "director": "quality-director"
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing",
+      "mission": "Say true things about the product, in words, images and video, to the people who need it.",
+      "director": "marketing-director"
+    },
+    {
+      "id": "crm",
+      "name": "CRM",
+      "mission": "Reach the people the product is for, with their consent, and keep track of every contact.",
+      "director": "crm-director"
+    }
+  ]
+}

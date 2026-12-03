@@ -1,0 +1,18 @@
+# frankenrepo evidence CR-0001.E14
+# command:   python3 /Users/gabriel/.claude/plugins/cache/agricidaniel-claude-obsidian/claude-obsidian/3.0.1/scripts/claude-obsidian.py lint --vault . --strict > /var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-PWp9Sx/lint.json && python3 -c "import json,sys; d=json.load(open('/var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-PWp9Sx/lint.json')); print('issues found:', d['summary']['issues_found'], 'pages scanned:', d['summary']['pages_scanned']); sys.exit(1 if d['summary']['issues_found'] else 0)" && ./franken wiki export
+# started:   2026-12-02T13:43:20.199Z
+# exit code: 0
+# duration:  305 ms
+# ---
+issues found: 0 pages scanned: 19
+Wiki export franken-wiki-export-20261202-5b457a2f8950:
+  replace  wiki/log.md
+  replace  wiki/meta/qms/agent-scorecards.md
+  replace  wiki/meta/qms/change-register.md
+  replace  wiki/meta/qms/human-record-index.md
+  replace  wiki/meta/qms/signature-log.md
+  replace  wiki/meta/qms/trace-matrix.md
+Bundle: .franken/wiki/franken-wiki-export-20261202-5b457a2f8950/bundle.json
+Inspect it:
+  python3 "/Users/gabriel/.claude/plugins/cache/agricidaniel-claude-obsidian/claude-obsidian/3.0.1/scripts/claude-obsidian.py" transaction inspect ".franken/wiki/franken-wiki-export-20261202-5b457a2f8950/bundle.json" --vault .
+Apply it: ./franken wiki export --apply

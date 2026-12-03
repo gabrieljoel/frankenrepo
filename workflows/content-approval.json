@@ -1,0 +1,165 @@
+{
+  "schema": "frankenrepo.workflow.v1",
+  "name": "content-approval",
+  "title": "Content approval",
+  "description": "A piece of content from brief to signature: the writer drafts it, the fact-checker checks every claim against its source and the marketing director checks it against the brief, then a person approves it.",
+  "whenToUse": "Anything published under the project's name: a post, a page, an email, a script. Pass the brief and the file the piece will live in. At T3 the run stops for the requirements approval before risk and plan; once a person has signed, run it again with the change id.",
+  "owner": "marketing-director",
+  "args": [
+    {
+      "name": "brief",
+      "required": true,
+      "description": "what the piece is for, who reads it, what it must say, and where it runs"
+    },
+    {
+      "name": "path",
+      "required": false,
+      "description": "the file the piece will live in; the brief must name it if this is left out"
+    },
+    {
+      "name": "change",
+      "required": false,
+      "description": "an open change of kind content to carry forward, like CR-0007"
+    }
+  ],
+  "steps": [
+    {
+      "id": "raise",
+      "title": "Raise the change",
+      "kind": "task",
+      "raises": true,
+      "phase": "Brief",
+      "when": "no-change",
+      "agent": "marketing-director",
+      "detail": "Open a change of kind content scoped to the one file.",
+      "instructions": "Read the brief. If neither the brief nor the path argument names the file the piece will live in, set blocked and ask for it. Open the change: `./franken open --kind content --title \"<the piece>\" --reason \"<what it is for>\" --scope \"<the file>\" --source <statement id if a person asked for it>`. Return the change id in change."
+    },
+    {
+      "id": "requirements",
+      "title": "Write what the piece must do",
+      "kind": "task",
+      "phase": "Brief",
+      "agent": "marketing-director",
+      "detail": "Length, message, call to action and working sources, each proven by a command.",
+      "instructions": "Turn the brief into requirements. This step runs again when the workflow is run again on an existing change: keep what is already recorded. Add a requirement only for something no current requirement says, and retire one that no longer applies with `./franken req retire <change> --id <R> --reason \"<why>\"`. Never add one again: every requirement added puts the risk assessment, the plan and the reviews out of date, and at T3 the signed requirements approval too. From T2 every requirement needs a passing run before the review, and a review is not evidence, so write only what a command can prove and name that command in the acceptance criterion: the length (`test $(wc -w < <the file>) -le <limit>`), the one thing it must say and the call to action (`grep -q \"<the words>\" <the file>`), the channel's limits, and that every link in the piece opens (a link check that fails on a broken link), which is how \"every factual claim names a source a reader can open\" is shown. Who it is for, the tone, and whether each source says what its claim says are judged in the review by the director and the fact-checker, not written as requirements. `./franken req add <change> --text \"<what must be true>\" --acceptance \"<the command that proves it>\" --source <statement id>`. Trace each requirement: cite the statement it comes from with --source, or a clause that `./franken refs list` shows with --ref. From T2 a requirement with neither stops at the requirements gate, so if there is neither, set blocked and ask for the statement. Never invent a source."
+    },
+    {
+      "id": "gate-requirements",
+      "title": "Gate: requirements complete",
+      "kind": "gate",
+      "phase": "Brief",
+      "check": "requirements"
+    },
+    {
+      "id": "approve-requirements",
+      "title": "Requirements approval, where the tier asks for it",
+      "kind": "human",
+      "phase": "Brief",
+      "when": "unsigned",
+      "agent": "marketing-director",
+      "roles": [
+        "owner"
+      ],
+      "meaning": "requirements-approval",
+      "detail": "At T3 a person signs the requirements before risk, plan and work. The run stops here; once they have signed, run the workflow again with the change id and it goes on. Below T3, or once signed, the engine says no signature is missing and this step is skipped.",
+      "instructions": "Put the requirements first, each with its acceptance criterion and the statement or clause it comes from. Say that once the requirements are signed, the workflow is run again with this change id and goes on from here, keeping what is already recorded."
+    },
+    {
+      "id": "risk",
+      "title": "Assess the risk",
+      "kind": "task",
+      "phase": "Brief",
+      "agent": "risk-analyst",
+      "detail": "A wrong claim, a promise the product does not keep, a legal or privacy problem.",
+      "instructions": "This step runs again when the workflow is run again on an existing change: if the change already holds a risk assessment that `./franken status <change>` does not show as out of date, keep it, record nothing and say so in your summary. Otherwise record one that covers every risk, kept and new. Assess what could go wrong once the piece is out: a factual claim that is wrong, a promise the product does not keep, a person or customer named without consent, a regulated claim (health, finance) made loosely, a tone that hurts the brand. `./franken risk <change> --item \"hazard=...; severity=3; probability=2; detectability=2; mitigation=...\"`."
+    },
+    {
+      "id": "plan",
+      "title": "Plan the piece",
+      "kind": "task",
+      "phase": "Brief",
+      "agent": "marketing-director",
+      "detail": "Outline, sources, checks, and how to take it down.",
+      "instructions": "This step runs again when the workflow is run again on an existing change: if the change already holds a plan that `./franken status <change>` does not show as out of date, keep it, record nothing and say so in your summary. Otherwise record it. The plan: `./franken plan <change> --summary \"<angle and outline>\" --step \"...\" --rollback \"<how to unpublish or revert the file>\" --test-strategy \"<the commands that check length and links, and the fact-check>\"`. Brief the writer in your summary: the angle, the outline, the sources to use."
+    },
+    {
+      "id": "gate-work",
+      "title": "Gate: ready for work",
+      "kind": "gate",
+      "phase": "Brief",
+      "check": "ready-for-work"
+    },
+    {
+      "id": "write",
+      "title": "Write the piece",
+      "kind": "task",
+      "phase": "Write",
+      "agent": "content-writer",
+      "detail": "Draft in the file the change names, every claim with its source.",
+      "instructions": "Write the piece in the file the change names, following the director's brief. Plain words, short sentences, no filler. Every factual claim carries its source as a link or a note a reader can follow. Record the work: `./franken work <change> --summary \"...\" --files <the file>`. In your summary list every factual claim with its source, so the fact-checker can work through them."
+    },
+    {
+      "id": "evidence",
+      "title": "Run the checks",
+      "kind": "task",
+      "phase": "Write",
+      "agent": "content-writer",
+      "detail": "An executed check for every requirement: length, the words it must carry, its links.",
+      "instructions": "Record executed checks through the engine: one passing run for every requirement, with the command its acceptance names, for example `./franken evidence run <change> --covers R1 --title \"Length within the brief\" -- sh -c 'test $(wc -w < <the file>) -le 400'`, and a link check of every URL in the file with a command that fails on a broken link. From T1 a requirement without current evidence stops the workflow at the evidence gate, and from T2 it needs a passing run. Whether each claim holds against its source is checked by the fact-checker in the review, not here. Finish with `./franken status <change>` and name any requirement still without a passing run."
+    },
+    {
+      "id": "gate-evidence",
+      "title": "Gate: evidence current",
+      "kind": "gate",
+      "phase": "Write",
+      "check": "evidence"
+    },
+    {
+      "id": "review",
+      "title": "Fact-check and director review",
+      "kind": "review",
+      "phase": "Review",
+      "agent": "fact-checker",
+      "role": "qa",
+      "lenses": [
+        "facts"
+      ],
+      "panel": [
+        {
+          "agent": "marketing-director",
+          "lens": "brief",
+          "role": "director",
+          "instructions": "Read the piece against the brief and the requirements: is it for the reader named, does it say the one thing, is the call to action clear, does it fit the channel and the length? Approve only if you would put the project's name on it as it stands. After a fix the change comes back to you in the same lens: review it again and record approve or reject with that same `--lens`. Only that clears your earlier rejection; a comment, another reviewer or a verdict in another lens does not."
+        }
+      ],
+      "detail": "The fact-checker checks every claim against its source; the director checks it against the brief. Both re-review after every fix.",
+      "instructions": "Check every factual claim in the piece against its source yourself: open the source and find the passage that supports it. A claim with no source, a source that does not say it, a number that does not match, or a quote that is not word for word is a finding with the claim and what the source actually says. Approve only if every claim holds. After a fix the change comes back to you in the same lens: review it again and record approve or reject with that same `--lens`. Only that clears your earlier rejection; a comment, another reviewer or a verdict in another lens does not.",
+      "fix": {
+        "agent": "content-writer",
+        "max_rounds": 2,
+        "gate": "evidence",
+        "instructions": "Fix each finding in the file: correct the claim, find a source that supports it, or cut it. Record it with `./franken work`, then re-run the evidence checks with `./franken evidence run` so they are current."
+      }
+    },
+    {
+      "id": "gate-approval",
+      "title": "Gate: ready for approval",
+      "kind": "gate",
+      "phase": "Review",
+      "check": "ready-for-approval"
+    },
+    {
+      "id": "approve",
+      "title": "Human approval",
+      "kind": "human",
+      "phase": "Approve",
+      "agent": "marketing-director",
+      "roles": [
+        "owner"
+      ],
+      "meaning": "approval",
+      "detail": "A person reads the piece as it will run and signs or rejects.",
+      "instructions": "Put the piece itself first, as it will run, then the fact-check with each claim and its source, then the director's review."
+    }
+  ]
+}

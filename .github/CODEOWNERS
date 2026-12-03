@@ -1,0 +1,26 @@
+# Who must review a pull request that touches the gate: the CI workflows and the ruleset, the engine, and the
+# policy files that the check reads from the base branch. The ruleset in .github/rulesets/main.json requires
+# a code owner's approval for these paths (require_code_owner_review), and GitHub reads this file from the
+# pull request's base branch, so a pull request cannot change who reviews it.
+#
+# Only the gate is owned. Product code, the wiki, the org and the records are judged by ./franken check in CI
+# and by the human signature on each change, and an owner on every path would stop a project with one person
+# from merging anything: GitHub does not count an author's approval of their own pull request.
+#
+# @OWNER_HANDLE is a placeholder: `./franken init --github <handle>` replaces it in a new project. Until it
+# names a real user or team with write access, GitHub has no code owner to ask (it flags the line as an error
+# in this file's view), and the code owner rule protects nothing.
+
+# CI, the ruleset and this file.
+/.github/              @OWNER_HANDLE
+
+# The engine, its hooks, its checks, and the script that applies the ruleset.
+/tools/                @OWNER_HANDLE
+/franken               @OWNER_HANDLE
+/package.json          @OWNER_HANDLE
+
+# The policy that check --base reads from the base branch: tier and governed paths, gates, signers.
+/qms/project.json      @OWNER_HANDLE
+/qms/taxonomy.json     @OWNER_HANDLE
+/qms/signers.json      @OWNER_HANDLE
+/qms/controls.json     @OWNER_HANDLE

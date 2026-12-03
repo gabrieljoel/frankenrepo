@@ -1,0 +1,161 @@
+{
+  "schema": "frankenrepo.reference.v1",
+  "id": "ich-q9-r1",
+  "title": "Quality Risk Management Q9(R1)",
+  "short": "ICH Q9(R1)",
+  "publisher": "ICH",
+  "edition": "Revision 1, Step 4, 18 January 2023",
+  "kind": "guidance",
+  "jurisdiction": "international",
+  "url": "https://www.ich.org/page/quality-guidelines",
+  "license": "ICH guideline; may be reproduced with acknowledgement of ICH.",
+  "status": "current",
+  "clauses": [
+    {
+      "id": "ich-q9-r1:3",
+      "locator": "3",
+      "title": "Principles of Quality Risk Management",
+      "summary": "Risk evaluation rests on scientific knowledge and links back to patient protection, and the effort, formality and documentation match the level of risk.",
+      "url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2023_0126_0.pdf",
+      "topics": [
+        "risk"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the table of contents of the official ICH Q9(R1) Step 4 guideline.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2023_0126_0.pdf"
+      }
+    },
+    {
+      "id": "ich-q9-r1:4.3",
+      "locator": "4.3",
+      "title": "Risk Assessment",
+      "summary": "Identify hazards and analyse and evaluate the risks they carry, on a clearly defined question.",
+      "url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2023_0126_0.pdf",
+      "topics": [
+        "risk"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the table of contents of the official ICH Q9(R1) Step 4 guideline.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2023_0126_0.pdf"
+      }
+    },
+    {
+      "id": "ich-q9-r1:4.4",
+      "locator": "4.4",
+      "title": "Risk Control",
+      "summary": "Decide whether to reduce or accept each risk, and do it in proportion to its significance.",
+      "url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2023_0126_0.pdf",
+      "topics": [
+        "risk"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the table of contents of the official ICH Q9(R1) Step 4 guideline.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2023_0126_0.pdf"
+      }
+    },
+    {
+      "id": "ich-q9-r1:4.6",
+      "locator": "4.6",
+      "title": "Risk Review",
+      "summary": "Review the results of risk management as new knowledge and experience arrive, at a frequency that follows the level of risk.",
+      "url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2023_0126_0.pdf",
+      "topics": [
+        "risk",
+        "periodic-review"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the table of contents of the official ICH Q9(R1) Step 4 guideline.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2023_0126_0.pdf"
+      }
+    },
+    {
+      "id": "ich-q9-r1:5.1",
+      "locator": "5.1",
+      "title": "Formality in Quality Risk Management",
+      "summary": "The formality of the risk work follows the uncertainty, importance and complexity of the question; it is a spectrum, not a choice of two.",
+      "url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2023_0126_0.pdf",
+      "topics": [
+        "risk"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the table of contents of the official ICH Q9(R1) Step 4 guideline.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2023_0126_0.pdf"
+      }
+    },
+    {
+      "id": "ich-q9-r1:5.3",
+      "locator": "5.3",
+      "title": "Managing and Minimizing Subjectivity",
+      "summary": "Subjectivity can affect every part of risk management. It is controlled by addressing bias and assumptions, using risk management tools properly, and making the most of relevant data and sources of knowledge.",
+      "url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2023_0126_0.pdf",
+      "topics": [
+        "risk",
+        "verification-validation"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the table of contents of the official ICH Q9(R1) Step 4 guideline.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2023_0126_0.pdf"
+      }
+    },
+    {
+      "id": "ich-q9-r1:I.2",
+      "locator": "I.2",
+      "title": "Failure Mode Effects Analysis (FMEA)",
+      "summary": "A method that walks through the possible failure modes of a process and their likely effects, so that risk reduction can eliminate, contain, reduce or control them.",
+      "url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2023_0126_0.pdf",
+      "topics": [
+        "risk"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number, title and text read in Annex I of the official ICH Q9(R1) Step 4 guideline (PDF text extracted).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2023_0126_0.pdf"
+      }
+    },
+    {
+      "id": "ich-q9-r1:I.3",
+      "locator": "I.3",
+      "title": "Failure Mode, Effects and Criticality Analysis (FMECA)",
+      "summary": "FMEA extended to rate the severity of each consequence, its probability and its detectability, giving a relative risk score that ranks the failure modes.",
+      "url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2023_0126_0.pdf",
+      "topics": [
+        "risk"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number, title and text read in Annex I of the official ICH Q9(R1) Step 4 guideline (PDF text extracted).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://database.ich.org/sites/default/files/ICH_Q9%28R1%29_Guideline_Step4_2023_0126_0.pdf"
+      }
+    }
+  ]
+}

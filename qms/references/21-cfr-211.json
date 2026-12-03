@@ -1,0 +1,110 @@
+{
+  "schema": "frankenrepo.reference.v1",
+  "id": "21-cfr-211",
+  "title": "Current Good Manufacturing Practice for Finished Pharmaceuticals",
+  "short": "21 CFR Part 211",
+  "publisher": "U.S. Food and Drug Administration",
+  "edition": "Current eCFR text",
+  "kind": "regulation",
+  "jurisdiction": "United States",
+  "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211",
+  "license": "U.S. federal regulation; public domain.",
+  "status": "current",
+  "clauses": [
+    {
+      "id": "21-cfr-211:211.22",
+      "locator": "211.22",
+      "title": "Responsibilities of quality control unit",
+      "summary": "A quality control unit has the authority to approve or reject materials, products and procedures, and reviews production records for errors.",
+      "url": "https://www.ecfr.gov/current/title-21/section-211.22",
+      "topics": [
+        "roles",
+        "verification-validation"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the current text of 21 CFR 211.22 published by the Legal Information Institute (eCFR refuses automated reads).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.law.cornell.edu/cfr/text/21/211.22"
+      }
+    },
+    {
+      "id": "21-cfr-211:211.68",
+      "locator": "211.68",
+      "title": "Automatic, mechanical, and electronic equipment",
+      "summary": "Computer systems used in production are checked under a written program; only authorized people change master records, input and output are checked, and backups are kept exact and protected.",
+      "url": "https://www.ecfr.gov/current/title-21/section-211.68",
+      "topics": [
+        "change-control",
+        "access-control",
+        "records"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the current text of 21 CFR 211.68 published by the Legal Information Institute (eCFR refuses automated reads).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.law.cornell.edu/cfr/text/21/211.68"
+      }
+    },
+    {
+      "id": "21-cfr-211:211.100",
+      "locator": "211.100",
+      "title": "Written procedures; deviations",
+      "summary": "Production and process controls are written, drafted and reviewed by the right units and approved by quality; they are followed and recorded as done, and any departure is recorded and justified.",
+      "url": "https://www.ecfr.gov/current/title-21/section-211.100",
+      "topics": [
+        "change-control",
+        "deviations-capa"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the current text of 21 CFR 211.100 published by the Legal Information Institute (eCFR refuses automated reads).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.law.cornell.edu/cfr/text/21/211.100"
+      }
+    },
+    {
+      "id": "21-cfr-211:211.180",
+      "locator": "211.180",
+      "title": "General requirements",
+      "summary": "Records are kept for the required time, stay available for inspection, and may be kept as originals or true copies.",
+      "url": "https://www.ecfr.gov/current/title-21/section-211.180",
+      "topics": [
+        "records"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the current text of 21 CFR 211.180 published by the Legal Information Institute (eCFR refuses automated reads).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.law.cornell.edu/cfr/text/21/211.180"
+      }
+    },
+    {
+      "id": "21-cfr-211:211.192",
+      "locator": "211.192",
+      "title": "Production record review",
+      "summary": "Quality reviews production and control records before release, and any unexplained discrepancy or failure is investigated, extended to related batches, and written up.",
+      "url": "https://www.ecfr.gov/current/title-21/section-211.192",
+      "topics": [
+        "deviations-capa",
+        "verification-validation"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the current text of 21 CFR 211.192 published by the Legal Information Institute (eCFR refuses automated reads).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.law.cornell.edu/cfr/text/21/211.192"
+      }
+    }
+  ]
+}

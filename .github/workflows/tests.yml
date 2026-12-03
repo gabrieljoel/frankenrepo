@@ -1,0 +1,100 @@
+# The tests, on every pull request, every push to the default branch, and by hand. They run the engine's tests
+# and the product code's tests on the oldest and the newest Node line the engine supports, then the branch's
+# own ./franken verify and ./franken check (its extra checks: every command named exists, generated files match
+# their JSON, the Claude Code guardrails are in place).
+#
+# This workflow runs the pull request's own code (npm test runs its scripts), so it runs on pull_request, with
+# a read-only token and no secrets, and a pull request can change it. It is not the gate: the gate is qms.yml,
+# which runs from the base branch. The ruleset requires the "tests" check below as well as "qms", so a pull
+# request whose tests fail cannot merge, but a pull request that edits this file decides what "tests" runs.
+# Code owner review of /.github/ (CODEOWNERS) is what stops that.
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node:
+    name: tests (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    # The nested npm test in init.test.mjs may take up to 15 minutes (NESTED_TEST_TIMEOUT_MS), and the rest of the
+    # suite and the product code's tests run in the same job, so 30 leaves room for both.
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # 20 is the oldest line package.json "engines" allows. 26 is the newest LTS line as of December 2026
+        # (nodejs.org/en/about/previous-releases); raise it when a newer line becomes LTS.
+        node: [20, 26]
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+
+      - name: Run the engine's tests
+        run: npm test
+
+      - name: Run the product code's tests
+        run: npm run test:code
+
+  self-check:
+    name: self-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      - name: Verify every record
+        run: ./franken verify
+
+      - name: Run the branch's own checks
+        # With no --base: the checkout is clean, so this runs the extra checks of the branch's own engine. The
+        # gate (qms.yml) skips them when a pull request changes the engine, because they belong to that engine.
+        run: ./franken check
+
+  tests:
+    # The ruleset requires the status check by this name. Rename both together.
+    name: tests
+    needs: [node, self-check]
+    # A job skipped because a job it needs failed reports success to a required check, so this job always runs
+    # and fails on its own when a job it needs did not pass.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every test job to pass
+        env:
+          NODE_RESULT: ${{ needs.node.result }}
+          SELF_CHECK_RESULT: ${{ needs['self-check'].result }}
+        run: |
+          if [ "$NODE_RESULT" != success ] || [ "$SELF_CHECK_RESULT" != success ]; then
+            echo "The tests ended as: node $NODE_RESULT, self-check $SELF_CHECK_RESULT. Fix the failing job first."
+            exit 1
+          fi
+          echo "Every test job passed."

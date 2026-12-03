@@ -1,0 +1,8 @@
+# Records are hashed byte for byte: never let git rewrite their line endings.
+*.jsonl text eol=lf
+qms/change-control/evidence/** -text
+# Generated agent and workflow files are compared byte for byte with what the engine would write.
+.claude/agents/*.md text eol=lf
+.claude/workflows/*.js text eol=lf
+# Usage lines from different branches are independent: keep both sides on merge.
+qms/telemetry/*.jsonl merge=union

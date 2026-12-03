@@ -1,0 +1,175 @@
+{
+  "schema": "frankenrepo.taxonomy.v1",
+  "version": "1.0.0",
+  "about": "The one place that says what kind of project this is and how much rigor that demands. The engine reads the tiers below and enforces them; other files may summarize them, but each summary points back here, and this file wins when they disagree.",
+  "dimensions": {
+    "regime": {
+      "label": "Outside rules",
+      "question": "Which outside rules bind this project?",
+      "values": {
+        "none": { "label": "No outside rules", "min_tier": "T0" },
+        "contract": { "label": "A client contract or an internal policy", "min_tier": "T1" },
+        "iso-9001": { "label": "ISO 9001 quality management system", "min_tier": "T2" },
+        "iso-42001": { "label": "ISO/IEC 42001 AI management system", "min_tier": "T2" },
+        "gxp": { "label": "GxP computerized system (21 CFR Parts 11 and 211, EU GMP Annex 11, GAMP 5)", "min_tier": "T3" }
+      }
+    },
+    "data": {
+      "label": "Most sensitive data",
+      "question": "What is the most sensitive data the project handles?",
+      "values": {
+        "public": { "label": "Public or throwaway data", "min_tier": "T0" },
+        "internal": { "label": "Internal business data", "min_tier": "T1" },
+        "personal": { "label": "Personal data (GDPR and similar laws)", "min_tier": "T2" },
+        "special": { "label": "Special categories: health, biometric, financial", "min_tier": "T2" },
+        "gxp-records": { "label": "GxP records: batch, quality, validation", "min_tier": "T3" }
+      }
+    },
+    "impact": {
+      "label": "Worst credible outcome",
+      "question": "What is the worst credible outcome of a wrong change?",
+      "values": {
+        "inconvenience": { "label": "Inconvenience to the owner", "min_tier": "T0" },
+        "money-or-reputation": { "label": "Lost money or reputation", "min_tier": "T1" },
+        "legal-or-contractual": { "label": "A legal or contractual breach, or a flaw copied into other projects", "min_tier": "T2" },
+        "safety-or-product-quality": { "label": "Harm to a person, or to product quality or data integrity", "min_tier": "T3" }
+      }
+    },
+    "ai_autonomy": {
+      "label": "Agent autonomy",
+      "question": "What may agents do without a human looking first?",
+      "values": {
+        "drafts-only": { "label": "Agents draft; a human performs every action", "min_tier": "T0" },
+        "acts-with-approval": { "label": "Agents act inside the repo; a human approves before anything leaves it", "min_tier": "T0" },
+        "acts-unattended": { "label": "Agents act on outside systems with no human approving each action", "min_tier": "T1" }
+      }
+    }
+  },
+  "project_types": {
+    "home-automation": {
+      "label": "Home automation or hobby project",
+      "example": "Running the lights at home",
+      "tier": "T0",
+      "defaults": { "regime": "none", "data": "public", "impact": "inconvenience", "ai_autonomy": "acts-with-approval" }
+    },
+    "brand-and-content": {
+      "label": "Personal brand, website or marketing content",
+      "example": "A personal site and its LinkedIn posts",
+      "tier": "T1",
+      "defaults": { "regime": "none", "data": "public", "impact": "money-or-reputation", "ai_autonomy": "acts-with-approval" }
+    },
+    "internal-tool": {
+      "label": "Internal tool or automation",
+      "example": "A script that downloads supplier PDFs and fills a spreadsheet",
+      "tier": "T1",
+      "defaults": { "regime": "none", "data": "internal", "impact": "money-or-reputation", "ai_autonomy": "acts-with-approval" }
+    },
+    "client-product": {
+      "label": "Product or service delivered to clients",
+      "example": "A client portal with accounts and billing",
+      "tier": "T2",
+      "defaults": { "regime": "contract", "data": "personal", "impact": "legal-or-contractual", "ai_autonomy": "acts-with-approval" }
+    },
+    "ai-product": {
+      "label": "AI system offered to others",
+      "example": "An assistant sold to other companies, in scope for ISO/IEC 42001",
+      "tier": "T2",
+      "defaults": { "regime": "iso-42001", "data": "personal", "impact": "legal-or-contractual", "ai_autonomy": "acts-with-approval" }
+    },
+    "gxp-system": {
+      "label": "GxP computerized system",
+      "example": "A batch record review assistant at a GMP site",
+      "tier": "T3",
+      "defaults": { "regime": "gxp", "data": "gxp-records", "impact": "safety-or-product-quality", "ai_autonomy": "acts-with-approval" }
+    },
+    "governance-template": {
+      "label": "A template other projects are made from",
+      "example": "frankenrepo itself",
+      "tier": "T2",
+      "defaults": { "regime": "none", "data": "public", "impact": "legal-or-contractual", "ai_autonomy": "acts-with-approval" }
+    }
+  },
+  "roles": {
+    "owner": { "label": "Owner", "description": "Accountable for the project. Approves changes and, at T3, the requirements before work starts." },
+    "quality": { "label": "Quality", "description": "The second, independent signature at T3. Checks that the process was followed, not that the idea is good." }
+  },
+  "tiers": {
+    "T0": {
+      "name": "Sandbox",
+      "summary": "Write down what changed and why, and show it was checked once. No approvals.",
+      "example": "Running the lights at home",
+      "gates": {
+        "requirements": { "required": false },
+        "requirements_approval": { "required": false },
+        "risk": { "required": false },
+        "plan": { "required": false },
+        "evidence": { "required": true, "min": 1, "cover_requirements": false, "executed": false },
+        "review": { "required": false },
+        "approval": { "required": false }
+      },
+      "enforcement": { "edit_guard": "off", "manifest_binding": false, "signature_method": "typed" }
+    },
+    "T1": {
+      "name": "Standard",
+      "summary": "Requirements with acceptance criteria, evidence for each one, and one human approval of exactly the files that were verified.",
+      "example": "A personal site and its LinkedIn posts",
+      "gates": {
+        "requirements": { "required": true, "min": 1, "acceptance": true, "trace": false, "sources_attested": false },
+        "requirements_approval": { "required": false },
+        "risk": { "required": false },
+        "plan": { "required": false },
+        "evidence": { "required": true, "min": 1, "cover_requirements": true, "executed": false },
+        "review": { "required": false },
+        "approval": { "required": true, "roles": ["owner"], "distinct": false, "distinct_from_author": false }
+      },
+      "enforcement": { "edit_guard": "warn", "manifest_binding": true, "signature_method": "typed" }
+    },
+    "T2": {
+      "name": "Controlled",
+      "summary": "Every requirement traced to a human statement or a clause, a risk assessment and a plan with rollback before work, executed evidence, an independent review, then one human approval.",
+      "example": "A product delivered to clients, or an AI system in scope for ISO/IEC 42001",
+      "gates": {
+        "requirements": { "required": true, "min": 1, "acceptance": true, "trace": true, "sources_attested": false },
+        "requirements_approval": { "required": false },
+        "risk": { "required": true, "method": "simple" },
+        "plan": { "required": true, "rollback": true },
+        "evidence": { "required": true, "min": 1, "cover_requirements": true, "executed": true },
+        "review": { "required": true, "min_approvals": 1, "independent": true },
+        "approval": { "required": true, "roles": ["owner"], "distinct": false, "distinct_from_author": false }
+      },
+      "enforcement": { "edit_guard": "block", "manifest_binding": true, "signature_method": "typed" }
+    },
+    "T3": {
+      "name": "Regulated",
+      "summary": "Everything in T2, plus: sources attested by a registered signer, requirements signed before work starts, an FMEA-style risk assessment, and two different people signing with SSH keys, neither of them an author.",
+      "example": "A batch record review assistant at a GMP site",
+      "gates": {
+        "requirements": { "required": true, "min": 1, "acceptance": true, "trace": true, "sources_attested": true },
+        "requirements_approval": { "required": true, "roles": ["owner"] },
+        "risk": { "required": true, "method": "fmea" },
+        "plan": { "required": true, "rollback": true },
+        "evidence": { "required": true, "min": 1, "cover_requirements": true, "executed": true },
+        "review": { "required": true, "min_approvals": 1, "independent": true },
+        "approval": { "required": true, "roles": ["owner", "quality"], "distinct": true, "distinct_from_author": true }
+      },
+      "enforcement": { "edit_guard": "block", "manifest_binding": true, "signature_method": "ssh" }
+    }
+  },
+  "stages": {
+    "build": {
+      "label": "Build",
+      "summary": "Making the thing work. Engineering leads, quality keeps pace.",
+      "expected": { "engineering": [45, 85], "quality": [8, 30], "marketing": [0, 15], "crm": [0, 10] }
+    },
+    "launch": {
+      "label": "Launch",
+      "summary": "Getting it in front of people. Effort moves from engineering to marketing and CRM.",
+      "expected": { "engineering": [25, 55], "quality": [8, 25], "marketing": [20, 45], "crm": [5, 25] }
+    },
+    "grow": {
+      "label": "Grow",
+      "summary": "Selling and keeping customers. Engineering maintains; marketing and CRM carry the load.",
+      "expected": { "engineering": [10, 40], "quality": [5, 20], "marketing": [25, 50], "crm": [15, 40] }
+    }
+  }
+}

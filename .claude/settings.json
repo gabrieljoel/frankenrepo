@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(./franken status)",
+      "Bash(./franken status *)",
+      "Bash(./franken list)",
+      "Bash(./franken list *)",
+      "Bash(./franken show *)",
+      "Bash(./franken gate *)",
+      "Bash(./franken next)",
+      "Bash(./franken verify)",
+      "Bash(./franken check)",
+      "Bash(./franken check *)",
+      "Bash(./franken state)",
+      "Bash(./franken state --json)",
+      "Bash(./franken help)",
+      "Bash(./franken help *)",
+      "Bash(./franken signer list)",
+      "Bash(./franken refs list)",
+      "Bash(./franken refs list *)",
+      "Bash(./franken refs check)",
+      "Bash(./franken human list)",
+      "Bash(./franken human list *)",
+      "Bash(./franken agents list)",
+      "Bash(./franken agents check)",
+      "Bash(./franken workflows list)",
+      "Bash(./franken workflows check)"
+    ],
+    "deny": [
+      "Edit(/qms/change-control/**)",
+      "Edit(/qms/human-record/**)",
+      "Edit(/qms/telemetry/**)",
+      "Edit(/qms/signers.json)",
+      "Bash(./franken sign)",
+      "Bash(./franken sign *)",
+      "Bash(franken sign *)",
+      "Bash(node tools/franken/cli.mjs sign *)",
+      "Bash(./franken human say *)",
+      "Bash(franken human say *)",
+      "Bash(node tools/franken/cli.mjs human say *)",
+      "Bash(./franken human attest *)",
+      "Bash(franken human attest *)",
+      "Bash(node tools/franken/cli.mjs human attest *)",
+      "Bash(./franken refs verify *)",
+      "Bash(franken refs verify *)",
+      "Bash(node tools/franken/cli.mjs refs verify *)",
+      "Bash(./franken signer add *)",
+      "Bash(franken signer add *)",
+      "Bash(node tools/franken/cli.mjs signer add *)",
+      "Bash(./franken signer key *)",
+      "Bash(franken signer key *)",
+      "Bash(node tools/franken/cli.mjs signer key *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR\"/tools/franken/hooks/guard.mjs", "timeout": 10 }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR\"/tools/franken/hooks/usage.mjs", "timeout": 10 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR\"/tools/franken/hooks/usage.mjs", "timeout": 10 }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR\"/tools/franken/hooks/session-start.mjs", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

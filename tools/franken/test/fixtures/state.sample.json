@@ -1,0 +1,6356 @@
+{
+  "engine": {
+    "name": "frankenrepo",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-03-16T12:00:00.000Z",
+  "project": {
+    "schema": "frankenrepo.project.v1",
+    "name": "test-project",
+    "title": "Test project",
+    "type": "gxp-system",
+    "tier": "T3",
+    "classification": {},
+    "stage": "launch",
+    "governed": [
+      "code/**",
+      "content/**",
+      "org/**"
+    ],
+    "demo": true,
+    "template": {
+      "name": "frankenrepo",
+      "version": "0.0.0"
+    },
+    "tier_name": "Regulated",
+    "tier_summary": "Everything in T2, plus: sources attested by a registered signer, requirements signed before work starts, an FMEA-style risk assessment, and two different people signing with SSH keys, neither of them an author.",
+    "type_label": "GxP computerized system"
+  },
+  "tiers": [
+    {
+      "id": "T0",
+      "name": "Sandbox",
+      "summary": "Write down what changed and why, and show it was checked once. No approvals.",
+      "example": "Running the lights at home",
+      "gates": {
+        "requirements": {
+          "required": false
+        },
+        "requirements_approval": {
+          "required": false
+        },
+        "risk": {
+          "required": false
+        },
+        "plan": {
+          "required": false
+        },
+        "evidence": {
+          "required": true,
+          "min": 1,
+          "cover_requirements": false,
+          "executed": false
+        },
+        "review": {
+          "required": false
+        },
+        "approval": {
+          "required": false
+        }
+      },
+      "enforcement": {
+        "edit_guard": "off",
+        "manifest_binding": false,
+        "signature_method": "typed"
+      },
+      "current": false
+    },
+    {
+      "id": "T1",
+      "name": "Standard",
+      "summary": "Requirements with acceptance criteria, evidence for each one, and one human approval of exactly the files that were verified.",
+      "example": "A personal site and its LinkedIn posts",
+      "gates": {
+        "requirements": {
+          "required": true,
+          "min": 1,
+          "acceptance": true,
+          "trace": false,
+          "sources_attested": false
+        },
+        "requirements_approval": {
+          "required": false
+        },
+        "risk": {
+          "required": false
+        },
+        "plan": {
+          "required": false
+        },
+        "evidence": {
+          "required": true,
+          "min": 1,
+          "cover_requirements": true,
+          "executed": false
+        },
+        "review": {
+          "required": false
+        },
+        "approval": {
+          "required": true,
+          "roles": [
+            "owner"
+          ],
+          "distinct": false,
+          "distinct_from_author": false
+        }
+      },
+      "enforcement": {
+        "edit_guard": "warn",
+        "manifest_binding": true,
+        "signature_method": "typed"
+      },
+      "current": false
+    },
+    {
+      "id": "T2",
+      "name": "Controlled",
+      "summary": "Every requirement traced to a human statement or a clause, a risk assessment and a plan with rollback before work, executed evidence, an independent review, then one human approval.",
+      "example": "A product delivered to clients, or an AI system in scope for ISO/IEC 42001",
+      "gates": {
+        "requirements": {
+          "required": true,
+          "min": 1,
+          "acceptance": true,
+          "trace": true,
+          "sources_attested": false
+        },
+        "requirements_approval": {
+          "required": false
+        },
+        "risk": {
+          "required": true,
+          "method": "simple"
+        },
+        "plan": {
+          "required": true,
+          "rollback": true
+        },
+        "evidence": {
+          "required": true,
+          "min": 1,
+          "cover_requirements": true,
+          "executed": true
+        },
+        "review": {
+          "required": true,
+          "min_approvals": 1,
+          "independent": true
+        },
+        "approval": {
+          "required": true,
+          "roles": [
+            "owner"
+          ],
+          "distinct": false,
+          "distinct_from_author": false
+        }
+      },
+      "enforcement": {
+        "edit_guard": "block",
+        "manifest_binding": true,
+        "signature_method": "typed"
+      },
+      "current": false
+    },
+    {
+      "id": "T3",
+      "name": "Regulated",
+      "summary": "Everything in T2, plus: sources attested by a registered signer, requirements signed before work starts, an FMEA-style risk assessment, and two different people signing with SSH keys, neither of them an author.",
+      "example": "A batch record review assistant at a GMP site",
+      "gates": {
+        "requirements": {
+          "required": true,
+          "min": 1,
+          "acceptance": true,
+          "trace": true,
+          "sources_attested": true
+        },
+        "requirements_approval": {
+          "required": true,
+          "roles": [
+            "owner"
+          ]
+        },
+        "risk": {
+          "required": true,
+          "method": "fmea"
+        },
+        "plan": {
+          "required": true,
+          "rollback": true
+        },
+        "evidence": {
+          "required": true,
+          "min": 1,
+          "cover_requirements": true,
+          "executed": true
+        },
+        "review": {
+          "required": true,
+          "min_approvals": 1,
+          "independent": true
+        },
+        "approval": {
+          "required": true,
+          "roles": [
+            "owner",
+            "quality"
+          ],
+          "distinct": true,
+          "distinct_from_author": true
+        }
+      },
+      "enforcement": {
+        "edit_guard": "block",
+        "manifest_binding": true,
+        "signature_method": "ssh"
+      },
+      "current": true
+    }
+  ],
+  "taxonomy": {
+    "version": "1.0.0",
+    "dimensions": {
+      "regime": {
+        "label": "Outside rules",
+        "question": "Which outside rules bind this project?",
+        "values": {
+          "none": {
+            "label": "No outside rules",
+            "min_tier": "T0"
+          },
+          "contract": {
+            "label": "A client contract or an internal policy",
+            "min_tier": "T1"
+          },
+          "iso-9001": {
+            "label": "ISO 9001 quality management system",
+            "min_tier": "T2"
+          },
+          "iso-42001": {
+            "label": "ISO/IEC 42001 AI management system",
+            "min_tier": "T2"
+          },
+          "gxp": {
+            "label": "GxP computerized system (21 CFR Parts 11 and 211, EU GMP Annex 11, GAMP 5)",
+            "min_tier": "T3"
+          }
+        }
+      },
+      "data": {
+        "label": "Most sensitive data",
+        "question": "What is the most sensitive data the project handles?",
+        "values": {
+          "public": {
+            "label": "Public or throwaway data",
+            "min_tier": "T0"
+          },
+          "internal": {
+            "label": "Internal business data",
+            "min_tier": "T1"
+          },
+          "personal": {
+            "label": "Personal data (GDPR and similar laws)",
+            "min_tier": "T2"
+          },
+          "special": {
+            "label": "Special categories: health, biometric, financial",
+            "min_tier": "T2"
+          },
+          "gxp-records": {
+            "label": "GxP records: batch, quality, validation",
+            "min_tier": "T3"
+          }
+        }
+      },
+      "impact": {
+        "label": "Worst credible outcome",
+        "question": "What is the worst credible outcome of a wrong change?",
+        "values": {
+          "inconvenience": {
+            "label": "Inconvenience to the owner",
+            "min_tier": "T0"
+          },
+          "money-or-reputation": {
+            "label": "Lost money or reputation",
+            "min_tier": "T1"
+          },
+          "legal-or-contractual": {
+            "label": "A legal or contractual breach, or a flaw copied into other projects",
+            "min_tier": "T2"
+          },
+          "safety-or-product-quality": {
+            "label": "Harm to a person, or to product quality or data integrity",
+            "min_tier": "T3"
+          }
+        }
+      },
+      "ai_autonomy": {
+        "label": "Agent autonomy",
+        "question": "What may agents do without a human looking first?",
+        "values": {
+          "drafts-only": {
+            "label": "Agents draft; a human performs every action",
+            "min_tier": "T0"
+          },
+          "acts-with-approval": {
+            "label": "Agents act inside the repo; a human approves before anything leaves it",
+            "min_tier": "T0"
+          },
+          "acts-unattended": {
+            "label": "Agents act on outside systems with no human approving each action",
+            "min_tier": "T1"
+          }
+        }
+      }
+    },
+    "project_types": {
+      "home-automation": {
+        "label": "Home automation or hobby project",
+        "example": "Running the lights at home",
+        "tier": "T0",
+        "defaults": {
+          "regime": "none",
+          "data": "public",
+          "impact": "inconvenience",
+          "ai_autonomy": "acts-with-approval"
+        }
+      },
+      "brand-and-content": {
+        "label": "Personal brand, website or marketing content",
+        "example": "A personal site and its LinkedIn posts",
+        "tier": "T1",
+        "defaults": {
+          "regime": "none",
+          "data": "public",
+          "impact": "money-or-reputation",
+          "ai_autonomy": "acts-with-approval"
+        }
+      },
+      "internal-tool": {
+        "label": "Internal tool or automation",
+        "example": "A script that downloads supplier PDFs and fills a spreadsheet",
+        "tier": "T1",
+        "defaults": {
+          "regime": "none",
+          "data": "internal",
+          "impact": "money-or-reputation",
+          "ai_autonomy": "acts-with-approval"
+        }
+      },
+      "client-product": {
+        "label": "Product or service delivered to clients",
+        "example": "A client portal with accounts and billing",
+        "tier": "T2",
+        "defaults": {
+          "regime": "contract",
+          "data": "personal",
+          "impact": "legal-or-contractual",
+          "ai_autonomy": "acts-with-approval"
+        }
+      },
+      "ai-product": {
+        "label": "AI system offered to others",
+        "example": "An assistant sold to other companies, in scope for ISO/IEC 42001",
+        "tier": "T2",
+        "defaults": {
+          "regime": "iso-42001",
+          "data": "personal",
+          "impact": "legal-or-contractual",
+          "ai_autonomy": "acts-with-approval"
+        }
+      },
+      "gxp-system": {
+        "label": "GxP computerized system",
+        "example": "A batch record review assistant at a GMP site",
+        "tier": "T3",
+        "defaults": {
+          "regime": "gxp",
+          "data": "gxp-records",
+          "impact": "safety-or-product-quality",
+          "ai_autonomy": "acts-with-approval"
+        }
+      },
+      "governance-template": {
+        "label": "A template other projects are made from",
+        "example": "frankenrepo itself",
+        "tier": "T2",
+        "defaults": {
+          "regime": "none",
+          "data": "public",
+          "impact": "legal-or-contractual",
+          "ai_autonomy": "acts-with-approval"
+        }
+      }
+    },
+    "stages": {
+      "build": {
+        "label": "Build",
+        "summary": "Making the thing work. Engineering leads, quality keeps pace.",
+        "expected": {
+          "engineering": [
+            45,
+            85
+          ],
+          "quality": [
+            8,
+            30
+          ],
+          "marketing": [
+            0,
+            15
+          ],
+          "crm": [
+            0,
+            10
+          ]
+        }
+      },
+      "launch": {
+        "label": "Launch",
+        "summary": "Getting it in front of people. Effort moves from engineering to marketing and CRM.",
+        "expected": {
+          "engineering": [
+            25,
+            55
+          ],
+          "quality": [
+            8,
+            25
+          ],
+          "marketing": [
+            20,
+            45
+          ],
+          "crm": [
+            5,
+            25
+          ]
+        }
+      },
+      "grow": {
+        "label": "Grow",
+        "summary": "Selling and keeping customers. Engineering maintains; marketing and CRM carry the load.",
+        "expected": {
+          "engineering": [
+            10,
+            40
+          ],
+          "quality": [
+            5,
+            20
+          ],
+          "marketing": [
+            25,
+            50
+          ],
+          "crm": [
+            15,
+            40
+          ]
+        }
+      }
+    }
+  },
+  "integrity": {
+    "ok": true,
+    "streams": [
+      {
+        "id": "HR-0001",
+        "kind": "HR",
+        "events": 8,
+        "head": "3e82640b4eb7d3d58a5551ec7b654bcba537888ccf74c6a34a37a02c7950a40c",
+        "ok": true
+      },
+      {
+        "id": "HR-0002",
+        "kind": "HR",
+        "events": 2,
+        "head": "7c406cafcb9eb5ff2e47ddd74ec7ecc0e2c88e466e54f3dfa506843c496f1665",
+        "ok": true
+      },
+      {
+        "id": "CR-0001",
+        "kind": "CR",
+        "events": 11,
+        "head": "e1f2fa9c92434eadcd8a10947c49a5ad4d0ecb492677e64c598676220e735373",
+        "ok": true
+      },
+      {
+        "id": "CR-0002",
+        "kind": "CR",
+        "events": 14,
+        "head": "73dea4a1c10cba77d9c6a80992b033ace35b9b2bb893a5ef1d67ab97b2c68c36",
+        "ok": true
+      },
+      {
+        "id": "CR-0003",
+        "kind": "CR",
+        "events": 14,
+        "head": "e91fbdef1059c330d1f13fb86de3a7748b3a48553f99ddf8259185ebe3ef7dce",
+        "ok": true
+      },
+      {
+        "id": "CR-0004",
+        "kind": "CR",
+        "events": 18,
+        "head": "1455ce788617636deda84f20ad97971be0e186a69fb4ea0e9bab4388fb32bd4f",
+        "ok": true
+      },
+      {
+        "id": "CR-0005",
+        "kind": "CR",
+        "events": 11,
+        "head": "156b4bece597ddfda9b616056e672e8599aeccd2c5ef12579777895a0f4c31eb",
+        "ok": true
+      },
+      {
+        "id": "CR-0006",
+        "kind": "CR",
+        "events": 9,
+        "head": "1648e953588d50e9ac669ea23c8fd00d19e27939e4aaa45b07468d9aa29ea671",
+        "ok": true
+      },
+      {
+        "id": "CR-0007",
+        "kind": "CR",
+        "events": 8,
+        "head": "1cf8d210dde1137ddce16e6f03db750e1482299a6a712dc62210006c4d35b3bc",
+        "ok": true
+      },
+      {
+        "id": "CR-0008",
+        "kind": "CR",
+        "events": 2,
+        "head": "4273b9085eb83b15cf2094350973af39c5e2c131d4d96671e2516f9e17e3c586",
+        "ok": true
+      },
+      {
+        "id": "CR-0009",
+        "kind": "CR",
+        "events": 3,
+        "head": "58246fedf9fa8f8043fd5a97c2de7c6e5471be26638e71fdcf15f409909734a1",
+        "ok": true
+      },
+      {
+        "id": "CR-0010",
+        "kind": "CR",
+        "events": 8,
+        "head": "a0cba977a2bed8516b656eaa42d4d84b4f315850250d49defe4db395b95c73fc",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  "inbox": [
+    {
+      "kind": "approval",
+      "priority": "action",
+      "for": "human",
+      "record": "CR-0006",
+      "title": "CR-0006: ready for your signature",
+      "detail": "Release time in UTC, not local time. needs an approval signature as quality, by someone other than Ana Rivera, not by an author of the work",
+      "command": "./franken sign CR-0006"
+    },
+    {
+      "kind": "approval",
+      "priority": "action",
+      "for": "human",
+      "record": "CR-0007",
+      "title": "CR-0007: ready for your signature",
+      "detail": "Landing page: what the pilot showed. needs an approval signature as owner and as quality, by two different people, neither of them an author of the work",
+      "command": "./franken sign CR-0007"
+    },
+    {
+      "kind": "rework",
+      "priority": "action",
+      "for": "agent",
+      "record": "CR-0010",
+      "title": "CR-0010: rejected, needs rework",
+      "detail": "CR-0010.V1 by agent:skeptic (correctness lens) rejected: Records with no shift vanish from every view. (it stands until agent:skeptic records a later approve o…",
+      "command": "./franken status CR-0010"
+    },
+    {
+      "kind": "attestation",
+      "priority": "action",
+      "for": "human",
+      "record": "HR-0002",
+      "title": "HR-0002: 1 statement not attested",
+      "detail": "\"Message from the owner about outreach\" was written down by someone else. Read it and sign for what you said.",
+      "command": "./franken human attest HR-0002"
+    },
+    {
+      "kind": "references",
+      "priority": "info",
+      "for": "human",
+      "record": null,
+      "title": "1 reference clause not verified by a human",
+      "detail": "Check each clause against the licensed source before relying on it in an audit.",
+      "command": "./franken refs list --unverified"
+    }
+  ],
+  "changes": [
+    {
+      "id": "CR-0001",
+      "title": "Show batch record fields on the review screen",
+      "kind": "code",
+      "tier": "T3",
+      "reason": "Reviewers open a PDF for every field today.",
+      "requested_by": "agent:requirements-analyst",
+      "opened_at": "2026-01-05T09:11:00.000Z",
+      "opened_by": "agent:requirements-analyst",
+      "updated_at": "2026-01-07T09:22:00.000Z",
+      "days_open": 2,
+      "scope": [
+        "code/parse.js"
+      ],
+      "sources": [
+        "HS-0001"
+      ],
+      "corrects": null,
+      "external_ref": null,
+      "status": "released",
+      "phase": "closed",
+      "awaiting": null,
+      "next_step": null,
+      "next_note": null,
+      "gates": [
+        {
+          "label": "Change record",
+          "key": "record",
+          "required": true,
+          "status": "done",
+          "detail": "code change, tier T3",
+          "missing": []
+        },
+        {
+          "label": "Requirements",
+          "key": "requirements",
+          "required": true,
+          "status": "done",
+          "detail": "1 requirement",
+          "missing": []
+        },
+        {
+          "label": "Requirements approval",
+          "key": "requirements_approval",
+          "required": true,
+          "status": "done",
+          "detail": "signed by Ana Rivera",
+          "missing": []
+        },
+        {
+          "label": "Risk assessment",
+          "key": "risk",
+          "required": true,
+          "status": "done",
+          "detail": "1 risk, overall low",
+          "missing": []
+        },
+        {
+          "label": "Plan",
+          "key": "plan",
+          "required": true,
+          "status": "done",
+          "detail": "3 steps",
+          "missing": []
+        },
+        {
+          "label": "Implementation",
+          "key": "implementation",
+          "required": true,
+          "status": "done",
+          "detail": "1 work entry",
+          "missing": []
+        },
+        {
+          "label": "Verification evidence",
+          "key": "evidence",
+          "required": true,
+          "status": "done",
+          "detail": "1 passing, 0 failing",
+          "missing": []
+        },
+        {
+          "label": "Independent review",
+          "key": "review",
+          "required": true,
+          "status": "done",
+          "detail": "1 approval, 0 rejections",
+          "missing": []
+        },
+        {
+          "label": "Human approval",
+          "key": "approval",
+          "required": true,
+          "status": "done",
+          "detail": "signed by Ana Rivera (owner), Luis Ortiz (quality)",
+          "missing": []
+        }
+      ],
+      "ready": {
+        "work": true,
+        "approval": true,
+        "close": true
+      },
+      "currency": "manifest",
+      "manifest": {
+        "sha256": "27716802394255d3ff86a24704bdf6344c8181932dec95b2e30c64bb5233ff40",
+        "files": 1
+      },
+      "authors": [
+        "agent:implementer"
+      ],
+      "requirements": [
+        {
+          "id": "CR-0001.R1",
+          "text": "Every field of a batch record is shown on the review screen.",
+          "acceptance": "A run over three known records shows every field.",
+          "priority": "must",
+          "sources": [
+            "HS-0001"
+          ],
+          "refs": [],
+          "retired": false,
+          "retired_reason": null,
+          "evidence": {
+            "status": "pass",
+            "id": "CR-0001.E1"
+          },
+          "unattested_sources": [],
+          "unknown_refs": []
+        }
+      ],
+      "risk": {
+        "method": "fmea",
+        "overall": "low",
+        "rationale": null,
+        "items": [
+          {
+            "residual": "low",
+            "hazard": "A field is shown with the wrong value",
+            "cause": "A missed case",
+            "effect": "A wrong release decision",
+            "severity": 3,
+            "probability": 2,
+            "detectability": 2,
+            "mitigation": "A run over known records",
+            "id": "K1"
+          }
+        ],
+        "by": "agent:risk-analyst",
+        "at": "2026-01-05T09:14:00.000Z"
+      },
+      "plan": {
+        "summary": "Small change behind a check.",
+        "steps": [
+          "write it",
+          "run the check",
+          "hand to review"
+        ],
+        "rollback": "Revert the commit.",
+        "test_strategy": "Run over the known records.",
+        "by": "agent:eng-director",
+        "at": "2026-01-05T09:15:00.000Z"
+      },
+      "work": [
+        {
+          "summary": "Parsed the record into fields.",
+          "files": [
+            "code/parse.js"
+          ],
+          "commit": null,
+          "by": "agent:implementer",
+          "agent_version": "1.0.0",
+          "at": "2026-01-05T09:16:00.000Z"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "CR-0001.E1",
+          "kind": "run",
+          "title": "Check over the known records",
+          "result": "pass",
+          "covers": [
+            "CR-0001.R1"
+          ],
+          "command": "node -e \"process.exit(0)\"",
+          "exit_code": 0,
+          "artifact": "qms/change-control/evidence/CR-0001/E1.log",
+          "text": null,
+          "current": true,
+          "by": "agent:test-engineer",
+          "at": "2026-01-05T09:18:00.000Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "CR-0001.V1",
+          "role": "skeptic",
+          "lens": "correctness",
+          "verdict": "approve",
+          "reasoning": "Compared the screen with the three source PDFs field by field.",
+          "findings": [],
+          "current": true,
+          "by": "agent:skeptic",
+          "model": "claude-sonnet-5-5",
+          "at": "2026-01-05T09:19:00.000Z",
+          "inherited_from": null
+        }
+      ],
+      "signatures": [
+        {
+          "id": "CR-0001.S1",
+          "signer": "ana",
+          "name": "Ana Rivera",
+          "role": "owner",
+          "meaning": "requirements-approval",
+          "method": "simulated",
+          "statement": "Ana Rivera, as owner, approves the requirements of CR-0001 \"Show batch record fields on the review screen\".",
+          "reason": null,
+          "at": "2026-01-05T09:13:00.000Z"
+        },
+        {
+          "id": "CR-0001.S2",
+          "signer": "ana",
+          "name": "Ana Rivera",
+          "role": "owner",
+          "meaning": "approval",
+          "method": "simulated",
+          "statement": "Ana Rivera, as owner, approves CR-0001 \"Show batch record fields on the review screen\".",
+          "reason": null,
+          "at": "2026-01-07T09:20:00.000Z"
+        },
+        {
+          "id": "CR-0001.S3",
+          "signer": "luis",
+          "name": "Luis Ortiz",
+          "role": "quality",
+          "meaning": "approval",
+          "method": "simulated",
+          "statement": "Luis Ortiz, as quality, approves CR-0001 \"Show batch record fields on the review screen\".",
+          "reason": null,
+          "at": "2026-01-07T09:21:00.000Z"
+        }
+      ],
+      "deviations": [],
+      "closed": {
+        "outcome": "released",
+        "note": "",
+        "commit": null,
+        "at": "2026-01-07T09:22:00.000Z",
+        "by": "agent:eng-director"
+      },
+      "events": 11,
+      "head": "e1f2fa9c92434eadcd8a10947c49a5ad4d0ecb492677e64c598676220e735373",
+      "timeline": [
+        {
+          "seq": 1,
+          "at": "2026-01-05T09:11:00.000Z",
+          "type": "cr.opened",
+          "by": "agent:requirements-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Opened: Show batch record fields on the review screen"
+        },
+        {
+          "seq": 2,
+          "at": "2026-01-05T09:12:00.000Z",
+          "type": "requirement.added",
+          "by": "agent:requirements-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Requirement R1: Every field of a batch record is shown on the review screen."
+        },
+        {
+          "seq": 3,
+          "at": "2026-01-05T09:13:00.000Z",
+          "type": "signature",
+          "by": "human:ana",
+          "model": null,
+          "summary": "Ana Rivera signed requirements-approval as owner"
+        },
+        {
+          "seq": 4,
+          "at": "2026-01-05T09:14:00.000Z",
+          "type": "risk.assessed",
+          "by": "agent:risk-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Risk assessed: 1 risk(s), overall low"
+        },
+        {
+          "seq": 5,
+          "at": "2026-01-05T09:15:00.000Z",
+          "type": "plan.recorded",
+          "by": "agent:eng-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Plan: Small change behind a check."
+        },
+        {
+          "seq": 6,
+          "at": "2026-01-05T09:16:00.000Z",
+          "type": "work.recorded",
+          "by": "agent:implementer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Work: Parsed the record into fields."
+        },
+        {
+          "seq": 7,
+          "at": "2026-01-05T09:18:00.000Z",
+          "type": "evidence.added",
+          "by": "agent:test-engineer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Evidence E1 passed: Check over the known records"
+        },
+        {
+          "seq": 8,
+          "at": "2026-01-05T09:19:00.000Z",
+          "type": "review.recorded",
+          "by": "agent:skeptic",
+          "model": "claude-sonnet-5-5",
+          "summary": "Review V1, approve: Compared the screen with the three source PDFs field by field."
+        },
+        {
+          "seq": 9,
+          "at": "2026-01-07T09:20:00.000Z",
+          "type": "signature",
+          "by": "human:ana",
+          "model": null,
+          "summary": "Ana Rivera signed approval as owner"
+        },
+        {
+          "seq": 10,
+          "at": "2026-01-07T09:21:00.000Z",
+          "type": "signature",
+          "by": "human:luis",
+          "model": null,
+          "summary": "Luis Ortiz signed approval as quality"
+        },
+        {
+          "seq": 11,
+          "at": "2026-01-07T09:22:00.000Z",
+          "type": "cr.closed",
+          "by": "agent:eng-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Closed: released"
+        }
+      ],
+      "below_tier": null
+    },
+    {
+      "id": "CR-0002",
+      "title": "List every deviation on one screen",
+      "kind": "code",
+      "tier": "T3",
+      "reason": "A deviation buried on page 14 was missed last quarter.",
+      "requested_by": "agent:requirements-analyst",
+      "opened_at": "2026-01-12T09:23:00.000Z",
+      "opened_by": "agent:requirements-analyst",
+      "updated_at": "2026-01-14T09:38:00.000Z",
+      "days_open": 2,
+      "scope": [
+        "code/deviations.js"
+      ],
+      "sources": [
+        "HS-0002"
+      ],
+      "corrects": null,
+      "external_ref": null,
+      "status": "released",
+      "phase": "closed",
+      "awaiting": null,
+      "next_step": null,
+      "next_note": null,
+      "gates": [
+        {
+          "label": "Change record",
+          "key": "record",
+          "required": true,
+          "status": "done",
+          "detail": "code change, tier T3",
+          "missing": []
+        },
+        {
+          "label": "Requirements",
+          "key": "requirements",
+          "required": true,
+          "status": "done",
+          "detail": "1 requirement",
+          "missing": []
+        },
+        {
+          "label": "Requirements approval",
+          "key": "requirements_approval",
+          "required": true,
+          "status": "done",
+          "detail": "signed by Ana Rivera",
+          "missing": []
+        },
+        {
+          "label": "Risk assessment",
+          "key": "risk",
+          "required": true,
+          "status": "done",
+          "detail": "1 risk, overall high",
+          "missing": []
+        },
+        {
+          "label": "Plan",
+          "key": "plan",
+          "required": true,
+          "status": "done",
+          "detail": "3 steps",
+          "missing": []
+        },
+        {
+          "label": "Implementation",
+          "key": "implementation",
+          "required": true,
+          "status": "done",
+          "detail": "2 work entries",
+          "missing": []
+        },
+        {
+          "label": "Verification evidence",
+          "key": "evidence",
+          "required": true,
+          "status": "done",
+          "detail": "1 passing, 0 failing",
+          "missing": []
+        },
+        {
+          "label": "Independent review",
+          "key": "review",
+          "required": true,
+          "status": "done",
+          "detail": "1 approval, 0 rejections",
+          "missing": []
+        },
+        {
+          "label": "Human approval",
+          "key": "approval",
+          "required": true,
+          "status": "done",
+          "detail": "signed by Ana Rivera (owner), Luis Ortiz (quality)",
+          "missing": []
+        }
+      ],
+      "ready": {
+        "work": true,
+        "approval": true,
+        "close": true
+      },
+      "currency": "manifest",
+      "manifest": {
+        "sha256": "dffd7e3af7532a14771c6e8e6e1be2eeb3511db86cd8d3328fd55f2207c9b084",
+        "files": 1
+      },
+      "authors": [
+        "agent:implementer"
+      ],
+      "requirements": [
+        {
+          "id": "CR-0002.R1",
+          "text": "Every deviation in a batch record is listed on the review screen.",
+          "acceptance": "A run over a record with three deviations lists all three.",
+          "priority": "must",
+          "sources": [
+            "HS-0002"
+          ],
+          "refs": [],
+          "retired": false,
+          "retired_reason": null,
+          "evidence": {
+            "status": "pass",
+            "id": "CR-0002.E2"
+          },
+          "unattested_sources": [],
+          "unknown_refs": []
+        }
+      ],
+      "risk": {
+        "method": "fmea",
+        "overall": "high",
+        "rationale": null,
+        "items": [
+          {
+            "residual": "low",
+            "hazard": "A deviation is not listed",
+            "cause": "A missed case",
+            "effect": "A wrong release decision",
+            "severity": 5,
+            "probability": 3,
+            "detectability": 4,
+            "mitigation": "A run over known records",
+            "id": "K1"
+          }
+        ],
+        "by": "agent:risk-analyst",
+        "at": "2026-01-12T09:26:00.000Z"
+      },
+      "plan": {
+        "summary": "Small change behind a check.",
+        "steps": [
+          "write it",
+          "run the check",
+          "hand to review"
+        ],
+        "rollback": "Revert the commit.",
+        "test_strategy": "Run over the known records.",
+        "by": "agent:eng-director",
+        "at": "2026-01-12T09:27:00.000Z"
+      },
+      "work": [
+        {
+          "summary": "Listed deviations.",
+          "files": [
+            "code/deviations.js"
+          ],
+          "commit": null,
+          "by": "agent:implementer",
+          "agent_version": "1.0.0",
+          "at": "2026-01-12T09:28:00.000Z"
+        },
+        {
+          "summary": "Removed the cap on the list.",
+          "files": [
+            "code/deviations.js"
+          ],
+          "commit": null,
+          "by": "agent:implementer",
+          "agent_version": "1.0.0",
+          "at": "2026-01-13T09:32:00.000Z"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "CR-0002.E1",
+          "kind": "run",
+          "title": "Check over the known records",
+          "result": "pass",
+          "covers": [
+            "CR-0002.R1"
+          ],
+          "command": "node -e \"process.exit(0)\"",
+          "exit_code": 0,
+          "artifact": "qms/change-control/evidence/CR-0002/E1.log",
+          "text": null,
+          "current": false,
+          "by": "agent:test-engineer",
+          "at": "2026-01-12T09:30:00.000Z"
+        },
+        {
+          "id": "CR-0002.E2",
+          "kind": "run",
+          "title": "Check over the known records",
+          "result": "pass",
+          "covers": [
+            "CR-0002.R1"
+          ],
+          "command": "node -e \"process.exit(0)\"",
+          "exit_code": 0,
+          "artifact": "qms/change-control/evidence/CR-0002/E2.log",
+          "text": null,
+          "current": true,
+          "by": "agent:test-engineer",
+          "at": "2026-01-13T09:34:00.000Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "CR-0002.V1",
+          "role": "skeptic",
+          "lens": "correctness",
+          "verdict": "reject",
+          "reasoning": "The list stops after two entries.",
+          "findings": [
+            {
+              "severity": "blocker",
+              "claim": "A record with three deviations shows two.",
+              "proof": "code/deviations.js slices the list to 2."
+            }
+          ],
+          "current": false,
+          "by": "agent:skeptic",
+          "model": "claude-sonnet-5-5",
+          "at": "2026-01-12T09:31:00.000Z",
+          "inherited_from": null
+        },
+        {
+          "id": "CR-0002.V2",
+          "role": "skeptic",
+          "lens": "correctness",
+          "verdict": "approve",
+          "reasoning": "Ran records with 0, 1, 3 and 40 deviations: all listed.",
+          "findings": [],
+          "current": true,
+          "by": "agent:skeptic",
+          "model": "claude-sonnet-5-5",
+          "at": "2026-01-13T09:35:00.000Z",
+          "inherited_from": null
+        }
+      ],
+      "signatures": [
+        {
+          "id": "CR-0002.S1",
+          "signer": "ana",
+          "name": "Ana Rivera",
+          "role": "owner",
+          "meaning": "requirements-approval",
+          "method": "simulated",
+          "statement": "Ana Rivera, as owner, approves the requirements of CR-0002 \"List every deviation on one screen\".",
+          "reason": null,
+          "at": "2026-01-12T09:25:00.000Z"
+        },
+        {
+          "id": "CR-0002.S2",
+          "signer": "ana",
+          "name": "Ana Rivera",
+          "role": "owner",
+          "meaning": "approval",
+          "method": "simulated",
+          "statement": "Ana Rivera, as owner, approves CR-0002 \"List every deviation on one screen\".",
+          "reason": null,
+          "at": "2026-01-14T09:36:00.000Z"
+        },
+        {
+          "id": "CR-0002.S3",
+          "signer": "luis",
+          "name": "Luis Ortiz",
+          "role": "quality",
+          "meaning": "approval",
+          "method": "simulated",
+          "statement": "Luis Ortiz, as quality, approves CR-0002 \"List every deviation on one screen\".",
+          "reason": null,
+          "at": "2026-01-14T09:37:00.000Z"
+        }
+      ],
+      "deviations": [],
+      "closed": {
+        "outcome": "released",
+        "note": "",
+        "commit": null,
+        "at": "2026-01-14T09:38:00.000Z",
+        "by": "agent:eng-director"
+      },
+      "events": 14,
+      "head": "73dea4a1c10cba77d9c6a80992b033ace35b9b2bb893a5ef1d67ab97b2c68c36",
+      "timeline": [
+        {
+          "seq": 1,
+          "at": "2026-01-12T09:23:00.000Z",
+          "type": "cr.opened",
+          "by": "agent:requirements-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Opened: List every deviation on one screen"
+        },
+        {
+          "seq": 2,
+          "at": "2026-01-12T09:24:00.000Z",
+          "type": "requirement.added",
+          "by": "agent:requirements-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Requirement R1: Every deviation in a batch record is listed on the review screen."
+        },
+        {
+          "seq": 3,
+          "at": "2026-01-12T09:25:00.000Z",
+          "type": "signature",
+          "by": "human:ana",
+          "model": null,
+          "summary": "Ana Rivera signed requirements-approval as owner"
+        },
+        {
+          "seq": 4,
+          "at": "2026-01-12T09:26:00.000Z",
+          "type": "risk.assessed",
+          "by": "agent:risk-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Risk assessed: 1 risk(s), overall high"
+        },
+        {
+          "seq": 5,
+          "at": "2026-01-12T09:27:00.000Z",
+          "type": "plan.recorded",
+          "by": "agent:eng-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Plan: Small change behind a check."
+        },
+        {
+          "seq": 6,
+          "at": "2026-01-12T09:28:00.000Z",
+          "type": "work.recorded",
+          "by": "agent:implementer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Work: Listed deviations."
+        },
+        {
+          "seq": 7,
+          "at": "2026-01-12T09:30:00.000Z",
+          "type": "evidence.added",
+          "by": "agent:test-engineer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Evidence E1 passed: Check over the known records"
+        },
+        {
+          "seq": 8,
+          "at": "2026-01-12T09:31:00.000Z",
+          "type": "review.recorded",
+          "by": "agent:skeptic",
+          "model": "claude-sonnet-5-5",
+          "summary": "Review V1, reject: The list stops after two entries."
+        },
+        {
+          "seq": 9,
+          "at": "2026-01-13T09:32:00.000Z",
+          "type": "work.recorded",
+          "by": "agent:implementer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Work: Removed the cap on the list."
+        },
+        {
+          "seq": 10,
+          "at": "2026-01-13T09:34:00.000Z",
+          "type": "evidence.added",
+          "by": "agent:test-engineer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Evidence E2 passed: Check over the known records"
+        },
+        {
+          "seq": 11,
+          "at": "2026-01-13T09:35:00.000Z",
+          "type": "review.recorded",
+          "by": "agent:skeptic",
+          "model": "claude-sonnet-5-5",
+          "summary": "Review V2, approve: Ran records with 0, 1, 3 and 40 deviations: all listed."
+        },
+        {
+          "seq": 12,
+          "at": "2026-01-14T09:36:00.000Z",
+          "type": "signature",
+          "by": "human:ana",
+          "model": null,
+          "summary": "Ana Rivera signed approval as owner"
+        },
+        {
+          "seq": 13,
+          "at": "2026-01-14T09:37:00.000Z",
+          "type": "signature",
+          "by": "human:luis",
+          "model": null,
+          "summary": "Luis Ortiz signed approval as quality"
+        },
+        {
+          "seq": 14,
+          "at": "2026-01-14T09:38:00.000Z",
+          "type": "cr.closed",
+          "by": "agent:eng-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Closed: released"
+        }
+      ],
+      "below_tier": null
+    },
+    {
+      "id": "CR-0003",
+      "title": "Electronic signature on release",
+      "kind": "code",
+      "tier": "T3",
+      "reason": "Release is signed on paper today.",
+      "requested_by": "agent:requirements-analyst",
+      "opened_at": "2026-01-20T09:39:00.000Z",
+      "opened_by": "agent:requirements-analyst",
+      "updated_at": "2026-02-07T10:28:00.000Z",
+      "days_open": 3,
+      "scope": [
+        "code/sign.js"
+      ],
+      "sources": [
+        "HS-0003"
+      ],
+      "corrects": null,
+      "external_ref": null,
+      "status": "released",
+      "phase": "closed",
+      "awaiting": null,
+      "next_step": null,
+      "next_note": null,
+      "gates": [
+        {
+          "label": "Change record",
+          "key": "record",
+          "required": true,
+          "status": "done",
+          "detail": "code change, tier T3",
+          "missing": []
+        },
+        {
+          "label": "Requirements",
+          "key": "requirements",
+          "required": true,
+          "status": "done",
+          "detail": "1 requirement",
+          "missing": []
+        },
+        {
+          "label": "Requirements approval",
+          "key": "requirements_approval",
+          "required": true,
+          "status": "done",
+          "detail": "signed by Ana Rivera",
+          "missing": []
+        },
+        {
+          "label": "Risk assessment",
+          "key": "risk",
+          "required": true,
+          "status": "done",
+          "detail": "1 risk, overall medium",
+          "missing": []
+        },
+        {
+          "label": "Plan",
+          "key": "plan",
+          "required": true,
+          "status": "done",
+          "detail": "3 steps",
+          "missing": []
+        },
+        {
+          "label": "Implementation",
+          "key": "implementation",
+          "required": true,
+          "status": "done",
+          "detail": "2 work entries",
+          "missing": []
+        },
+        {
+          "label": "Verification evidence",
+          "key": "evidence",
+          "required": true,
+          "status": "done",
+          "detail": "1 passing, 0 failing",
+          "missing": []
+        },
+        {
+          "label": "Independent review",
+          "key": "review",
+          "required": true,
+          "status": "done",
+          "detail": "1 approval, 0 rejections",
+          "missing": []
+        },
+        {
+          "label": "Human approval",
+          "key": "approval",
+          "required": true,
+          "status": "done",
+          "detail": "signed by Ana Rivera (owner), Luis Ortiz (quality)",
+          "missing": []
+        }
+      ],
+      "ready": {
+        "work": true,
+        "approval": true,
+        "close": true
+      },
+      "currency": "manifest",
+      "manifest": {
+        "sha256": "9446183e128db82db6ad6a6288ca031ec079ec59b711a5d29b377e5f2503f92a",
+        "files": 1
+      },
+      "authors": [
+        "agent:implementer"
+      ],
+      "requirements": [
+        {
+          "id": "CR-0003.R1",
+          "text": "A release records who signed, when, and the meaning of the signature.",
+          "acceptance": "A run shows all three on a released record.",
+          "priority": "must",
+          "sources": [
+            "HS-0003"
+          ],
+          "refs": [],
+          "retired": false,
+          "retired_reason": null,
+          "evidence": {
+            "status": "pass",
+            "id": "CR-0003.E2"
+          },
+          "unattested_sources": [],
+          "unknown_refs": []
+        }
+      ],
+      "risk": {
+        "method": "fmea",
+        "overall": "medium",
+        "rationale": null,
+        "items": [
+          {
+            "residual": "low",
+            "hazard": "A release is recorded without its signer",
+            "cause": "A missed case",
+            "effect": "A wrong release decision",
+            "severity": 5,
+            "probability": 2,
+            "detectability": 2,
+            "mitigation": "A run over known records",
+            "id": "K1"
+          }
+        ],
+        "by": "agent:risk-analyst",
+        "at": "2026-01-20T09:42:00.000Z"
+      },
+      "plan": {
+        "summary": "Small change behind a check.",
+        "steps": [
+          "write it",
+          "run the check",
+          "hand to review"
+        ],
+        "rollback": "Revert the commit.",
+        "test_strategy": "Run over the known records.",
+        "by": "agent:eng-director",
+        "at": "2026-01-20T09:43:00.000Z"
+      },
+      "work": [
+        {
+          "summary": "Recorded the signer on release.",
+          "files": [
+            "code/sign.js"
+          ],
+          "commit": null,
+          "by": "agent:implementer",
+          "agent_version": "1.0.0",
+          "at": "2026-01-20T09:44:00.000Z"
+        },
+        {
+          "summary": "Added the time and the meaning.",
+          "files": [
+            "code/sign.js"
+          ],
+          "commit": null,
+          "by": "agent:implementer",
+          "agent_version": "1.0.0",
+          "at": "2026-01-20T09:47:00.000Z"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "CR-0003.E1",
+          "kind": "run",
+          "title": "Release signature check",
+          "result": "fail",
+          "covers": [
+            "CR-0003.R1"
+          ],
+          "command": "node -e \"console.error('boom'); process.exit(3)\"",
+          "exit_code": 3,
+          "artifact": "qms/change-control/evidence/CR-0003/E1.log",
+          "text": null,
+          "current": false,
+          "by": "agent:test-engineer",
+          "at": "2026-01-20T09:46:00.000Z"
+        },
+        {
+          "id": "CR-0003.E2",
+          "kind": "run",
+          "title": "Release signature check",
+          "result": "pass",
+          "covers": [
+            "CR-0003.R1"
+          ],
+          "command": "node -e \"process.exit(0)\"",
+          "exit_code": 0,
+          "artifact": "qms/change-control/evidence/CR-0003/E2.log",
+          "text": null,
+          "current": true,
+          "by": "agent:test-engineer",
+          "at": "2026-01-20T09:49:00.000Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "CR-0003.V1",
+          "role": "skeptic",
+          "lens": "correctness",
+          "verdict": "approve",
+          "reasoning": "Signer, time and meaning are all on the record.",
+          "findings": [],
+          "current": true,
+          "by": "agent:skeptic",
+          "model": "claude-sonnet-5-5",
+          "at": "2026-01-20T09:50:00.000Z",
+          "inherited_from": null
+        }
+      ],
+      "signatures": [
+        {
+          "id": "CR-0003.S1",
+          "signer": "ana",
+          "name": "Ana Rivera",
+          "role": "owner",
+          "meaning": "requirements-approval",
+          "method": "simulated",
+          "statement": "Ana Rivera, as owner, approves the requirements of CR-0003 \"Electronic signature on release\".",
+          "reason": null,
+          "at": "2026-01-20T09:41:00.000Z"
+        },
+        {
+          "id": "CR-0003.S2",
+          "signer": "ana",
+          "name": "Ana Rivera",
+          "role": "owner",
+          "meaning": "approval",
+          "method": "simulated",
+          "statement": "Ana Rivera, as owner, approves CR-0003 \"Electronic signature on release\".",
+          "reason": null,
+          "at": "2026-01-23T09:51:00.000Z"
+        },
+        {
+          "id": "CR-0003.S3",
+          "signer": "luis",
+          "name": "Luis Ortiz",
+          "role": "quality",
+          "meaning": "approval",
+          "method": "simulated",
+          "statement": "Luis Ortiz, as quality, approves CR-0003 \"Electronic signature on release\".",
+          "reason": null,
+          "at": "2026-01-23T09:52:00.000Z"
+        }
+      ],
+      "deviations": [
+        {
+          "id": "CR-0003.D1",
+          "summary": "Release times are recorded in local time, so records from two sites sort wrongly.",
+          "severity": "major",
+          "root_cause": "The check ran on one machine in one time zone.",
+          "detected_by": "agent:skeptic",
+          "attributed_to": "agent:test-engineer",
+          "corrective": "CR-0006",
+          "at": "2026-02-07T10:28:00.000Z"
+        }
+      ],
+      "closed": {
+        "outcome": "released",
+        "note": "",
+        "commit": null,
+        "at": "2026-01-23T09:53:00.000Z",
+        "by": "agent:eng-director"
+      },
+      "events": 14,
+      "head": "e91fbdef1059c330d1f13fb86de3a7748b3a48553f99ddf8259185ebe3ef7dce",
+      "timeline": [
+        {
+          "seq": 1,
+          "at": "2026-01-20T09:39:00.000Z",
+          "type": "cr.opened",
+          "by": "agent:requirements-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Opened: Electronic signature on release"
+        },
+        {
+          "seq": 2,
+          "at": "2026-01-20T09:40:00.000Z",
+          "type": "requirement.added",
+          "by": "agent:requirements-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Requirement R1: A release records who signed, when, and the meaning of the signature."
+        },
+        {
+          "seq": 3,
+          "at": "2026-01-20T09:41:00.000Z",
+          "type": "signature",
+          "by": "human:ana",
+          "model": null,
+          "summary": "Ana Rivera signed requirements-approval as owner"
+        },
+        {
+          "seq": 4,
+          "at": "2026-01-20T09:42:00.000Z",
+          "type": "risk.assessed",
+          "by": "agent:risk-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Risk assessed: 1 risk(s), overall medium"
+        },
+        {
+          "seq": 5,
+          "at": "2026-01-20T09:43:00.000Z",
+          "type": "plan.recorded",
+          "by": "agent:eng-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Plan: Small change behind a check."
+        },
+        {
+          "seq": 6,
+          "at": "2026-01-20T09:44:00.000Z",
+          "type": "work.recorded",
+          "by": "agent:implementer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Work: Recorded the signer on release."
+        },
+        {
+          "seq": 7,
+          "at": "2026-01-20T09:46:00.000Z",
+          "type": "evidence.added",
+          "by": "agent:test-engineer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Evidence E1 failed: Release signature check"
+        },
+        {
+          "seq": 8,
+          "at": "2026-01-20T09:47:00.000Z",
+          "type": "work.recorded",
+          "by": "agent:implementer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Work: Added the time and the meaning."
+        },
+        {
+          "seq": 9,
+          "at": "2026-01-20T09:49:00.000Z",
+          "type": "evidence.added",
+          "by": "agent:test-engineer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Evidence E2 passed: Release signature check"
+        },
+        {
+          "seq": 10,
+          "at": "2026-01-20T09:50:00.000Z",
+          "type": "review.recorded",
+          "by": "agent:skeptic",
+          "model": "claude-sonnet-5-5",
+          "summary": "Review V1, approve: Signer, time and meaning are all on the record."
+        },
+        {
+          "seq": 11,
+          "at": "2026-01-23T09:51:00.000Z",
+          "type": "signature",
+          "by": "human:ana",
+          "model": null,
+          "summary": "Ana Rivera signed approval as owner"
+        },
+        {
+          "seq": 12,
+          "at": "2026-01-23T09:52:00.000Z",
+          "type": "signature",
+          "by": "human:luis",
+          "model": null,
+          "summary": "Luis Ortiz signed approval as quality"
+        },
+        {
+          "seq": 13,
+          "at": "2026-01-23T09:53:00.000Z",
+          "type": "cr.closed",
+          "by": "agent:eng-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Closed: released"
+        },
+        {
+          "seq": 14,
+          "at": "2026-02-07T10:28:00.000Z",
+          "type": "deviation.recorded",
+          "by": "agent:skeptic",
+          "model": "claude-sonnet-5-5",
+          "summary": "Deviation D1 (major): Release times are recorded in local time, so records from two sites sort wrongly."
+        }
+      ],
+      "below_tier": null
+    },
+    {
+      "id": "CR-0004",
+      "title": "LinkedIn post: launch announcement",
+      "kind": "content",
+      "tier": "T3",
+      "reason": "The product launches in three weeks.",
+      "requested_by": "agent:marketing-director",
+      "opened_at": "2026-01-30T09:54:00.000Z",
+      "opened_by": "agent:marketing-director",
+      "updated_at": "2026-02-01T10:14:00.000Z",
+      "days_open": 2,
+      "scope": [
+        "content/launch-post.md"
+      ],
+      "sources": [
+        "HS-0004"
+      ],
+      "corrects": null,
+      "external_ref": null,
+      "status": "released",
+      "phase": "closed",
+      "awaiting": null,
+      "next_step": null,
+      "next_note": null,
+      "gates": [
+        {
+          "label": "Change record",
+          "key": "record",
+          "required": true,
+          "status": "done",
+          "detail": "content change, tier T3",
+          "missing": []
+        },
+        {
+          "label": "Requirements",
+          "key": "requirements",
+          "required": true,
+          "status": "done",
+          "detail": "1 requirement",
+          "missing": []
+        },
+        {
+          "label": "Requirements approval",
+          "key": "requirements_approval",
+          "required": true,
+          "status": "done",
+          "detail": "signed by Ana Rivera",
+          "missing": []
+        },
+        {
+          "label": "Risk assessment",
+          "key": "risk",
+          "required": true,
+          "status": "done",
+          "detail": "1 risk, overall medium",
+          "missing": []
+        },
+        {
+          "label": "Plan",
+          "key": "plan",
+          "required": true,
+          "status": "done",
+          "detail": "3 steps",
+          "missing": []
+        },
+        {
+          "label": "Implementation",
+          "key": "implementation",
+          "required": true,
+          "status": "done",
+          "detail": "3 work entries",
+          "missing": []
+        },
+        {
+          "label": "Verification evidence",
+          "key": "evidence",
+          "required": true,
+          "status": "done",
+          "detail": "1 passing, 0 failing",
+          "missing": []
+        },
+        {
+          "label": "Independent review",
+          "key": "review",
+          "required": true,
+          "status": "done",
+          "detail": "1 approval, 0 rejections",
+          "missing": []
+        },
+        {
+          "label": "Human approval",
+          "key": "approval",
+          "required": true,
+          "status": "done",
+          "detail": "signed by Ana Rivera (owner), Luis Ortiz (quality)",
+          "missing": []
+        }
+      ],
+      "ready": {
+        "work": true,
+        "approval": true,
+        "close": true
+      },
+      "currency": "manifest",
+      "manifest": {
+        "sha256": "f2c2822c57c63c7b2286229b1194d349810e5e986096b2b55c553ab07b016f5e",
+        "files": 1
+      },
+      "authors": [
+        "agent:content-writer"
+      ],
+      "requirements": [
+        {
+          "id": "CR-0004.R1",
+          "text": "Every number in the post has a source a reader can open.",
+          "acceptance": "A run checks each number against the sources file.",
+          "priority": "must",
+          "sources": [
+            "HS-0004"
+          ],
+          "refs": [],
+          "retired": false,
+          "retired_reason": null,
+          "evidence": {
+            "status": "pass",
+            "id": "CR-0004.E3"
+          },
+          "unattested_sources": [],
+          "unknown_refs": []
+        }
+      ],
+      "risk": {
+        "method": "fmea",
+        "overall": "medium",
+        "rationale": null,
+        "items": [
+          {
+            "residual": "low",
+            "hazard": "The post states a result nobody measured",
+            "cause": "A missed case",
+            "effect": "A wrong release decision",
+            "severity": 4,
+            "probability": 3,
+            "detectability": 3,
+            "mitigation": "A run over known records",
+            "id": "K1"
+          }
+        ],
+        "by": "agent:risk-analyst",
+        "at": "2026-01-30T09:57:00.000Z"
+      },
+      "plan": {
+        "summary": "Small change behind a check.",
+        "steps": [
+          "write it",
+          "run the check",
+          "hand to review"
+        ],
+        "rollback": "Revert the commit.",
+        "test_strategy": "Run over the known records.",
+        "by": "agent:marketing-director",
+        "at": "2026-01-30T09:58:00.000Z"
+      },
+      "work": [
+        {
+          "summary": "Drafted the launch post.",
+          "files": [
+            "content/launch-post.md"
+          ],
+          "commit": null,
+          "by": "agent:content-writer",
+          "agent_version": "1.0.0",
+          "at": "2026-01-30T09:59:00.000Z"
+        },
+        {
+          "summary": "Replaced the figure with the pilot number.",
+          "files": [
+            "content/launch-post.md"
+          ],
+          "commit": null,
+          "by": "agent:content-writer",
+          "agent_version": "1.0.0",
+          "at": "2026-01-30T10:03:00.000Z"
+        },
+        {
+          "summary": "Stated the size of the pilot.",
+          "files": [
+            "content/launch-post.md"
+          ],
+          "commit": null,
+          "by": "agent:content-writer",
+          "agent_version": "1.0.0",
+          "at": "2026-01-31T10:08:00.000Z"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "CR-0004.E1",
+          "kind": "run",
+          "title": "Numbers against sources",
+          "result": "pass",
+          "covers": [
+            "CR-0004.R1"
+          ],
+          "command": "node -e \"process.exit(0)\"",
+          "exit_code": 0,
+          "artifact": "qms/change-control/evidence/CR-0004/E1.log",
+          "text": null,
+          "current": false,
+          "by": "agent:marketing-director",
+          "at": "2026-01-30T10:01:00.000Z"
+        },
+        {
+          "id": "CR-0004.E2",
+          "kind": "run",
+          "title": "Numbers against sources",
+          "result": "pass",
+          "covers": [
+            "CR-0004.R1"
+          ],
+          "command": "node -e \"process.exit(0)\"",
+          "exit_code": 0,
+          "artifact": "qms/change-control/evidence/CR-0004/E2.log",
+          "text": null,
+          "current": false,
+          "by": "agent:marketing-director",
+          "at": "2026-01-30T10:05:00.000Z"
+        },
+        {
+          "id": "CR-0004.E3",
+          "kind": "run",
+          "title": "Numbers against sources",
+          "result": "pass",
+          "covers": [
+            "CR-0004.R1"
+          ],
+          "command": "node -e \"process.exit(0)\"",
+          "exit_code": 0,
+          "artifact": "qms/change-control/evidence/CR-0004/E3.log",
+          "text": null,
+          "current": true,
+          "by": "agent:marketing-director",
+          "at": "2026-01-31T10:10:00.000Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "CR-0004.V1",
+          "role": "skeptic",
+          "lens": "claims",
+          "verdict": "reject",
+          "reasoning": "The 90% figure has no source.",
+          "findings": [
+            {
+              "severity": "blocker",
+              "claim": "\"Cut batch review time by 90%\" is not in the sources file.",
+              "proof": "No measurement exists; the pilot has not run."
+            }
+          ],
+          "current": false,
+          "by": "agent:fact-checker",
+          "model": "claude-sonnet-5-5",
+          "at": "2026-01-30T10:02:00.000Z",
+          "inherited_from": null
+        },
+        {
+          "id": "CR-0004.V2",
+          "role": "skeptic",
+          "lens": "claims",
+          "verdict": "approve",
+          "reasoning": "The pilot number matches the sources file.",
+          "findings": [],
+          "current": false,
+          "by": "agent:fact-checker",
+          "model": "claude-sonnet-5-5",
+          "at": "2026-01-30T10:06:00.000Z",
+          "inherited_from": null
+        },
+        {
+          "id": "CR-0004.V3",
+          "role": "skeptic",
+          "lens": "claims",
+          "verdict": "approve",
+          "reasoning": "The claim now says what was measured and where.",
+          "findings": [],
+          "current": true,
+          "by": "agent:fact-checker",
+          "model": "claude-sonnet-5-5",
+          "at": "2026-01-31T10:11:00.000Z",
+          "inherited_from": null
+        }
+      ],
+      "signatures": [
+        {
+          "id": "CR-0004.S1",
+          "signer": "ana",
+          "name": "Ana Rivera",
+          "role": "owner",
+          "meaning": "requirements-approval",
+          "method": "simulated",
+          "statement": "Ana Rivera, as owner, approves the requirements of CR-0004 \"LinkedIn post: launch announcement\".",
+          "reason": null,
+          "at": "2026-01-30T09:56:00.000Z"
+        },
+        {
+          "id": "CR-0004.S2",
+          "signer": "ana",
+          "name": "Ana Rivera",
+          "role": "owner",
+          "meaning": "rejection",
+          "method": "simulated",
+          "statement": "Ana Rivera, as owner, rejects CR-0004 \"LinkedIn post: launch announcement\".",
+          "reason": "The pilot was one site for two weeks. Say that, or leave the number out.",
+          "at": "2026-01-31T10:07:00.000Z"
+        },
+        {
+          "id": "CR-0004.S3",
+          "signer": "ana",
+          "name": "Ana Rivera",
+          "role": "owner",
+          "meaning": "approval",
+          "method": "simulated",
+          "statement": "Ana Rivera, as owner, approves CR-0004 \"LinkedIn post: launch announcement\".",
+          "reason": null,
+          "at": "2026-02-01T10:12:00.000Z"
+        },
+        {
+          "id": "CR-0004.S4",
+          "signer": "luis",
+          "name": "Luis Ortiz",
+          "role": "quality",
+          "meaning": "approval",
+          "method": "simulated",
+          "statement": "Luis Ortiz, as quality, approves CR-0004 \"LinkedIn post: launch announcement\".",
+          "reason": null,
+          "at": "2026-02-01T10:13:00.000Z"
+        }
+      ],
+      "deviations": [],
+      "closed": {
+        "outcome": "released",
+        "note": "",
+        "commit": null,
+        "at": "2026-02-01T10:14:00.000Z",
+        "by": "agent:marketing-director"
+      },
+      "events": 18,
+      "head": "1455ce788617636deda84f20ad97971be0e186a69fb4ea0e9bab4388fb32bd4f",
+      "timeline": [
+        {
+          "seq": 1,
+          "at": "2026-01-30T09:54:00.000Z",
+          "type": "cr.opened",
+          "by": "agent:marketing-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Opened: LinkedIn post: launch announcement"
+        },
+        {
+          "seq": 2,
+          "at": "2026-01-30T09:55:00.000Z",
+          "type": "requirement.added",
+          "by": "agent:marketing-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Requirement R1: Every number in the post has a source a reader can open."
+        },
+        {
+          "seq": 3,
+          "at": "2026-01-30T09:56:00.000Z",
+          "type": "signature",
+          "by": "human:ana",
+          "model": null,
+          "summary": "Ana Rivera signed requirements-approval as owner"
+        },
+        {
+          "seq": 4,
+          "at": "2026-01-30T09:57:00.000Z",
+          "type": "risk.assessed",
+          "by": "agent:risk-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Risk assessed: 1 risk(s), overall medium"
+        },
+        {
+          "seq": 5,
+          "at": "2026-01-30T09:58:00.000Z",
+          "type": "plan.recorded",
+          "by": "agent:marketing-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Plan: Small change behind a check."
+        },
+        {
+          "seq": 6,
+          "at": "2026-01-30T09:59:00.000Z",
+          "type": "work.recorded",
+          "by": "agent:content-writer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Work: Drafted the launch post."
+        },
+        {
+          "seq": 7,
+          "at": "2026-01-30T10:01:00.000Z",
+          "type": "evidence.added",
+          "by": "agent:marketing-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Evidence E1 passed: Numbers against sources"
+        },
+        {
+          "seq": 8,
+          "at": "2026-01-30T10:02:00.000Z",
+          "type": "review.recorded",
+          "by": "agent:fact-checker",
+          "model": "claude-sonnet-5-5",
+          "summary": "Review V1, reject: The 90% figure has no source."
+        },
+        {
+          "seq": 9,
+          "at": "2026-01-30T10:03:00.000Z",
+          "type": "work.recorded",
+          "by": "agent:content-writer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Work: Replaced the figure with the pilot number."
+        },
+        {
+          "seq": 10,
+          "at": "2026-01-30T10:05:00.000Z",
+          "type": "evidence.added",
+          "by": "agent:marketing-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Evidence E2 passed: Numbers against sources"
+        },
+        {
+          "seq": 11,
+          "at": "2026-01-30T10:06:00.000Z",
+          "type": "review.recorded",
+          "by": "agent:fact-checker",
+          "model": "claude-sonnet-5-5",
+          "summary": "Review V2, approve: The pilot number matches the sources file."
+        },
+        {
+          "seq": 12,
+          "at": "2026-01-31T10:07:00.000Z",
+          "type": "signature",
+          "by": "human:ana",
+          "model": null,
+          "summary": "Ana Rivera signed rejection as owner"
+        },
+        {
+          "seq": 13,
+          "at": "2026-01-31T10:08:00.000Z",
+          "type": "work.recorded",
+          "by": "agent:content-writer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Work: Stated the size of the pilot."
+        },
+        {
+          "seq": 14,
+          "at": "2026-01-31T10:10:00.000Z",
+          "type": "evidence.added",
+          "by": "agent:marketing-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Evidence E3 passed: Numbers against sources"
+        },
+        {
+          "seq": 15,
+          "at": "2026-01-31T10:11:00.000Z",
+          "type": "review.recorded",
+          "by": "agent:fact-checker",
+          "model": "claude-sonnet-5-5",
+          "summary": "Review V3, approve: The claim now says what was measured and where."
+        },
+        {
+          "seq": 16,
+          "at": "2026-02-01T10:12:00.000Z",
+          "type": "signature",
+          "by": "human:ana",
+          "model": null,
+          "summary": "Ana Rivera signed approval as owner"
+        },
+        {
+          "seq": 17,
+          "at": "2026-02-01T10:13:00.000Z",
+          "type": "signature",
+          "by": "human:luis",
+          "model": null,
+          "summary": "Luis Ortiz signed approval as quality"
+        },
+        {
+          "seq": 18,
+          "at": "2026-02-01T10:14:00.000Z",
+          "type": "cr.closed",
+          "by": "agent:marketing-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Closed: released"
+        }
+      ],
+      "below_tier": null
+    },
+    {
+      "id": "CR-0005",
+      "title": "Content writer: state the basis of every number",
+      "kind": "agent",
+      "tier": "T3",
+      "reason": "Two rejections on the launch post for unsupported figures.",
+      "requested_by": "agent:quality-director",
+      "opened_at": "2026-02-03T10:15:00.000Z",
+      "opened_by": "agent:quality-director",
+      "updated_at": "2026-02-03T10:26:00.000Z",
+      "days_open": 0,
+      "scope": [
+        "org/agents/content-writer.json"
+      ],
+      "sources": [
+        "HS-0004"
+      ],
+      "corrects": null,
+      "external_ref": null,
+      "status": "released",
+      "phase": "closed",
+      "awaiting": null,
+      "next_step": null,
+      "next_note": null,
+      "gates": [
+        {
+          "label": "Change record",
+          "key": "record",
+          "required": true,
+          "status": "done",
+          "detail": "agent change, tier T3",
+          "missing": []
+        },
+        {
+          "label": "Requirements",
+          "key": "requirements",
+          "required": true,
+          "status": "done",
+          "detail": "1 requirement",
+          "missing": []
+        },
+        {
+          "label": "Requirements approval",
+          "key": "requirements_approval",
+          "required": true,
+          "status": "done",
+          "detail": "signed by Ana Rivera",
+          "missing": []
+        },
+        {
+          "label": "Risk assessment",
+          "key": "risk",
+          "required": true,
+          "status": "done",
+          "detail": "1 risk, overall medium",
+          "missing": []
+        },
+        {
+          "label": "Plan",
+          "key": "plan",
+          "required": true,
+          "status": "done",
+          "detail": "3 steps",
+          "missing": []
+        },
+        {
+          "label": "Implementation",
+          "key": "implementation",
+          "required": true,
+          "status": "done",
+          "detail": "1 work entry",
+          "missing": []
+        },
+        {
+          "label": "Verification evidence",
+          "key": "evidence",
+          "required": true,
+          "status": "done",
+          "detail": "1 passing, 0 failing",
+          "missing": []
+        },
+        {
+          "label": "Independent review",
+          "key": "review",
+          "required": true,
+          "status": "done",
+          "detail": "1 approval, 0 rejections",
+          "missing": []
+        },
+        {
+          "label": "Human approval",
+          "key": "approval",
+          "required": true,
+          "status": "done",
+          "detail": "signed by Ana Rivera (owner), Luis Ortiz (quality)",
+          "missing": []
+        }
+      ],
+      "ready": {
+        "work": true,
+        "approval": true,
+        "close": true
+      },
+      "currency": "manifest",
+      "manifest": {
+        "sha256": "841e805f6b64f1ca1e7f04c75817072e7363a450ac3c49c9b6fdccc09900479e",
+        "files": 1
+      },
+      "authors": [
+        "agent:quality-director"
+      ],
+      "requirements": [
+        {
+          "id": "CR-0005.R1",
+          "text": "The content writer states where each number comes from, in the draft itself.",
+          "acceptance": "A run over three drafts finds a source next to every number.",
+          "priority": "must",
+          "sources": [
+            "HS-0004"
+          ],
+          "refs": [],
+          "retired": false,
+          "retired_reason": null,
+          "evidence": {
+            "status": "pass",
+            "id": "CR-0005.E1"
+          },
+          "unattested_sources": [],
+          "unknown_refs": []
+        }
+      ],
+      "risk": {
+        "method": "fmea",
+        "overall": "medium",
+        "rationale": null,
+        "items": [
+          {
+            "residual": "low",
+            "hazard": "The writer adds sources that do not exist",
+            "cause": "A missed case",
+            "effect": "A wrong release decision",
+            "severity": 4,
+            "probability": 2,
+            "detectability": 3,
+            "mitigation": "A run over known records",
+            "id": "K1"
+          }
+        ],
+        "by": "agent:risk-analyst",
+        "at": "2026-02-03T10:18:00.000Z"
+      },
+      "plan": {
+        "summary": "Small change behind a check.",
+        "steps": [
+          "write it",
+          "run the check",
+          "hand to review"
+        ],
+        "rollback": "Revert the commit.",
+        "test_strategy": "Run over the known records.",
+        "by": "agent:quality-director",
+        "at": "2026-02-03T10:19:00.000Z"
+      },
+      "work": [
+        {
+          "summary": "Version 1.1.0: every number carries its source and the size of the sample.",
+          "files": [
+            "org/agents/content-writer.json"
+          ],
+          "commit": null,
+          "by": "agent:quality-director",
+          "agent_version": "1.0.0",
+          "at": "2026-02-03T10:20:00.000Z"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "CR-0005.E1",
+          "kind": "run",
+          "title": "Three drafts, numbers and sources",
+          "result": "pass",
+          "covers": [
+            "CR-0005.R1"
+          ],
+          "command": "node -e \"process.exit(0)\"",
+          "exit_code": 0,
+          "artifact": "qms/change-control/evidence/CR-0005/E1.log",
+          "text": null,
+          "current": true,
+          "by": "agent:test-engineer",
+          "at": "2026-02-03T10:22:00.000Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "CR-0005.V1",
+          "role": "skeptic",
+          "lens": "correctness",
+          "verdict": "approve",
+          "reasoning": "Ran the new instructions on three briefs: every figure is sourced.",
+          "findings": [],
+          "current": true,
+          "by": "agent:skeptic",
+          "model": "claude-sonnet-5-5",
+          "at": "2026-02-03T10:23:00.000Z",
+          "inherited_from": null
+        }
+      ],
+      "signatures": [
+        {
+          "id": "CR-0005.S1",
+          "signer": "ana",
+          "name": "Ana Rivera",
+          "role": "owner",
+          "meaning": "requirements-approval",
+          "method": "simulated",
+          "statement": "Ana Rivera, as owner, approves the requirements of CR-0005 \"Content writer: state the basis of every number\".",
+          "reason": null,
+          "at": "2026-02-03T10:17:00.000Z"
+        },
+        {
+          "id": "CR-0005.S2",
+          "signer": "ana",
+          "name": "Ana Rivera",
+          "role": "owner",
+          "meaning": "approval",
+          "method": "simulated",
+          "statement": "Ana Rivera, as owner, approves CR-0005 \"Content writer: state the basis of every number\".",
+          "reason": null,
+          "at": "2026-02-03T10:24:00.000Z"
+        },
+        {
+          "id": "CR-0005.S3",
+          "signer": "luis",
+          "name": "Luis Ortiz",
+          "role": "quality",
+          "meaning": "approval",
+          "method": "simulated",
+          "statement": "Luis Ortiz, as quality, approves CR-0005 \"Content writer: state the basis of every number\".",
+          "reason": null,
+          "at": "2026-02-03T10:25:00.000Z"
+        }
+      ],
+      "deviations": [],
+      "closed": {
+        "outcome": "released",
+        "note": "",
+        "commit": null,
+        "at": "2026-02-03T10:26:00.000Z",
+        "by": "agent:quality-director"
+      },
+      "events": 11,
+      "head": "156b4bece597ddfda9b616056e672e8599aeccd2c5ef12579777895a0f4c31eb",
+      "timeline": [
+        {
+          "seq": 1,
+          "at": "2026-02-03T10:15:00.000Z",
+          "type": "cr.opened",
+          "by": "agent:quality-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Opened: Content writer: state the basis of every number"
+        },
+        {
+          "seq": 2,
+          "at": "2026-02-03T10:16:00.000Z",
+          "type": "requirement.added",
+          "by": "agent:quality-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Requirement R1: The content writer states where each number comes from, in the draft itself."
+        },
+        {
+          "seq": 3,
+          "at": "2026-02-03T10:17:00.000Z",
+          "type": "signature",
+          "by": "human:ana",
+          "model": null,
+          "summary": "Ana Rivera signed requirements-approval as owner"
+        },
+        {
+          "seq": 4,
+          "at": "2026-02-03T10:18:00.000Z",
+          "type": "risk.assessed",
+          "by": "agent:risk-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Risk assessed: 1 risk(s), overall medium"
+        },
+        {
+          "seq": 5,
+          "at": "2026-02-03T10:19:00.000Z",
+          "type": "plan.recorded",
+          "by": "agent:quality-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Plan: Small change behind a check."
+        },
+        {
+          "seq": 6,
+          "at": "2026-02-03T10:20:00.000Z",
+          "type": "work.recorded",
+          "by": "agent:quality-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Work: Version 1.1.0: every number carries its source and the size of the sample."
+        },
+        {
+          "seq": 7,
+          "at": "2026-02-03T10:22:00.000Z",
+          "type": "evidence.added",
+          "by": "agent:test-engineer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Evidence E1 passed: Three drafts, numbers and sources"
+        },
+        {
+          "seq": 8,
+          "at": "2026-02-03T10:23:00.000Z",
+          "type": "review.recorded",
+          "by": "agent:skeptic",
+          "model": "claude-sonnet-5-5",
+          "summary": "Review V1, approve: Ran the new instructions on three briefs: every figure is sourced."
+        },
+        {
+          "seq": 9,
+          "at": "2026-02-03T10:24:00.000Z",
+          "type": "signature",
+          "by": "human:ana",
+          "model": null,
+          "summary": "Ana Rivera signed approval as owner"
+        },
+        {
+          "seq": 10,
+          "at": "2026-02-03T10:25:00.000Z",
+          "type": "signature",
+          "by": "human:luis",
+          "model": null,
+          "summary": "Luis Ortiz signed approval as quality"
+        },
+        {
+          "seq": 11,
+          "at": "2026-02-03T10:26:00.000Z",
+          "type": "cr.closed",
+          "by": "agent:quality-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Closed: released"
+        }
+      ],
+      "below_tier": null
+    },
+    {
+      "id": "CR-0006",
+      "title": "Release time in UTC, not local time",
+      "kind": "code",
+      "tier": "T3",
+      "reason": "Two sites in different time zones showed releases out of order.",
+      "requested_by": "agent:eng-director",
+      "opened_at": "2026-02-07T10:27:00.000Z",
+      "opened_by": "agent:eng-director",
+      "updated_at": "2026-02-07T10:37:00.000Z",
+      "days_open": 37,
+      "scope": [
+        "code/sign.js"
+      ],
+      "sources": [
+        "HS-0003"
+      ],
+      "corrects": "CR-0003",
+      "external_ref": null,
+      "status": "in-review",
+      "phase": "approval",
+      "awaiting": "human",
+      "next_step": "./franken sign CR-0006",
+      "next_note": "Owner and quality sign as two different people, neither of them an author of the work.",
+      "gates": [
+        {
+          "label": "Change record",
+          "key": "record",
+          "required": true,
+          "status": "done",
+          "detail": "code change, tier T3",
+          "missing": []
+        },
+        {
+          "label": "Requirements",
+          "key": "requirements",
+          "required": true,
+          "status": "done",
+          "detail": "1 requirement",
+          "missing": []
+        },
+        {
+          "label": "Requirements approval",
+          "key": "requirements_approval",
+          "required": true,
+          "status": "done",
+          "detail": "signed by Ana Rivera",
+          "missing": []
+        },
+        {
+          "label": "Risk assessment",
+          "key": "risk",
+          "required": true,
+          "status": "done",
+          "detail": "1 risk, overall medium",
+          "missing": []
+        },
+        {
+          "label": "Plan",
+          "key": "plan",
+          "required": true,
+          "status": "done",
+          "detail": "3 steps",
+          "missing": []
+        },
+        {
+          "label": "Implementation",
+          "key": "implementation",
+          "required": true,
+          "status": "done",
+          "detail": "1 work entry",
+          "missing": []
+        },
+        {
+          "label": "Verification evidence",
+          "key": "evidence",
+          "required": true,
+          "status": "done",
+          "detail": "1 passing, 0 failing",
+          "missing": []
+        },
+        {
+          "label": "Independent review",
+          "key": "review",
+          "required": true,
+          "status": "done",
+          "detail": "1 approval, 0 rejections",
+          "missing": []
+        },
+        {
+          "label": "Human approval",
+          "key": "approval",
+          "required": true,
+          "status": "open",
+          "detail": "1 of 2 signatures",
+          "missing": [
+            "needs an approval signature as quality, by someone other than Ana Rivera, not by an author of the work"
+          ]
+        }
+      ],
+      "ready": {
+        "work": true,
+        "approval": true,
+        "close": false
+      },
+      "currency": "manifest",
+      "manifest": {
+        "sha256": "0ba66f619c4667252654e04018ea7149872a8ac99f6465d17675dd08abb473e9",
+        "files": 1
+      },
+      "authors": [
+        "agent:implementer"
+      ],
+      "requirements": [
+        {
+          "id": "CR-0006.R1",
+          "text": "Release times are recorded in UTC.",
+          "acceptance": "A run with two time zones sorts releases correctly.",
+          "priority": "must",
+          "sources": [
+            "HS-0003"
+          ],
+          "refs": [],
+          "retired": false,
+          "retired_reason": null,
+          "evidence": {
+            "status": "pass",
+            "id": "CR-0006.E1"
+          },
+          "unattested_sources": [],
+          "unknown_refs": []
+        }
+      ],
+      "risk": {
+        "method": "fmea",
+        "overall": "medium",
+        "rationale": null,
+        "items": [
+          {
+            "residual": "low",
+            "hazard": "Old records keep local times",
+            "cause": "A missed case",
+            "effect": "A wrong release decision",
+            "severity": 3,
+            "probability": 4,
+            "detectability": 2,
+            "mitigation": "A run over known records",
+            "id": "K1"
+          }
+        ],
+        "by": "agent:risk-analyst",
+        "at": "2026-02-07T10:31:00.000Z"
+      },
+      "plan": {
+        "summary": "Small change behind a check.",
+        "steps": [
+          "write it",
+          "run the check",
+          "hand to review"
+        ],
+        "rollback": "Revert the commit.",
+        "test_strategy": "Run over the known records.",
+        "by": "agent:eng-director",
+        "at": "2026-02-07T10:32:00.000Z"
+      },
+      "work": [
+        {
+          "summary": "Recorded the release time in UTC.",
+          "files": [
+            "code/sign.js"
+          ],
+          "commit": null,
+          "by": "agent:implementer",
+          "agent_version": "1.0.0",
+          "at": "2026-02-07T10:33:00.000Z"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "CR-0006.E1",
+          "kind": "run",
+          "title": "Two time zones",
+          "result": "pass",
+          "covers": [
+            "CR-0006.R1"
+          ],
+          "command": "node -e \"process.exit(0)\"",
+          "exit_code": 0,
+          "artifact": "qms/change-control/evidence/CR-0006/E1.log",
+          "text": null,
+          "current": true,
+          "by": "agent:test-engineer",
+          "at": "2026-02-07T10:35:00.000Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "CR-0006.V1",
+          "role": "skeptic",
+          "lens": "correctness",
+          "verdict": "approve",
+          "reasoning": "Sorted releases from two zones: order is right.",
+          "findings": [],
+          "current": true,
+          "by": "agent:skeptic",
+          "model": "claude-sonnet-5-5",
+          "at": "2026-02-07T10:36:00.000Z",
+          "inherited_from": null
+        }
+      ],
+      "signatures": [
+        {
+          "id": "CR-0006.S1",
+          "signer": "ana",
+          "name": "Ana Rivera",
+          "role": "owner",
+          "meaning": "requirements-approval",
+          "method": "simulated",
+          "statement": "Ana Rivera, as owner, approves the requirements of CR-0006 \"Release time in UTC, not local time\".",
+          "reason": null,
+          "at": "2026-02-07T10:30:00.000Z"
+        },
+        {
+          "id": "CR-0006.S2",
+          "signer": "ana",
+          "name": "Ana Rivera",
+          "role": "owner",
+          "meaning": "approval",
+          "method": "simulated",
+          "statement": "Ana Rivera, as owner, approves CR-0006 \"Release time in UTC, not local time\".",
+          "reason": null,
+          "at": "2026-02-07T10:37:00.000Z"
+        }
+      ],
+      "deviations": [],
+      "closed": null,
+      "events": 9,
+      "head": "1648e953588d50e9ac669ea23c8fd00d19e27939e4aaa45b07468d9aa29ea671",
+      "timeline": [
+        {
+          "seq": 1,
+          "at": "2026-02-07T10:27:00.000Z",
+          "type": "cr.opened",
+          "by": "agent:eng-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Opened: Release time in UTC, not local time"
+        },
+        {
+          "seq": 2,
+          "at": "2026-02-07T10:29:00.000Z",
+          "type": "requirement.added",
+          "by": "agent:requirements-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Requirement R1: Release times are recorded in UTC."
+        },
+        {
+          "seq": 3,
+          "at": "2026-02-07T10:30:00.000Z",
+          "type": "signature",
+          "by": "human:ana",
+          "model": null,
+          "summary": "Ana Rivera signed requirements-approval as owner"
+        },
+        {
+          "seq": 4,
+          "at": "2026-02-07T10:31:00.000Z",
+          "type": "risk.assessed",
+          "by": "agent:risk-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Risk assessed: 1 risk(s), overall medium"
+        },
+        {
+          "seq": 5,
+          "at": "2026-02-07T10:32:00.000Z",
+          "type": "plan.recorded",
+          "by": "agent:eng-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Plan: Small change behind a check."
+        },
+        {
+          "seq": 6,
+          "at": "2026-02-07T10:33:00.000Z",
+          "type": "work.recorded",
+          "by": "agent:implementer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Work: Recorded the release time in UTC."
+        },
+        {
+          "seq": 7,
+          "at": "2026-02-07T10:35:00.000Z",
+          "type": "evidence.added",
+          "by": "agent:test-engineer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Evidence E1 passed: Two time zones"
+        },
+        {
+          "seq": 8,
+          "at": "2026-02-07T10:36:00.000Z",
+          "type": "review.recorded",
+          "by": "agent:skeptic",
+          "model": "claude-sonnet-5-5",
+          "summary": "Review V1, approve: Sorted releases from two zones: order is right."
+        },
+        {
+          "seq": 9,
+          "at": "2026-02-07T10:37:00.000Z",
+          "type": "signature",
+          "by": "human:ana",
+          "model": null,
+          "summary": "Ana Rivera signed approval as owner"
+        }
+      ],
+      "below_tier": null
+    },
+    {
+      "id": "CR-0007",
+      "title": "Landing page: what the pilot showed",
+      "kind": "content",
+      "tier": "T3",
+      "reason": "The launch page needs the pilot result.",
+      "requested_by": "agent:marketing-director",
+      "opened_at": "2026-02-12T10:38:00.000Z",
+      "opened_by": "agent:marketing-director",
+      "updated_at": "2026-02-12T10:46:00.000Z",
+      "days_open": 32,
+      "scope": [
+        "content/landing.md"
+      ],
+      "sources": [
+        "HS-0004"
+      ],
+      "corrects": null,
+      "external_ref": null,
+      "status": "in-review",
+      "phase": "approval",
+      "awaiting": "human",
+      "next_step": "./franken sign CR-0007",
+      "next_note": "Owner and quality sign as two different people, neither of them an author of the work.",
+      "gates": [
+        {
+          "label": "Change record",
+          "key": "record",
+          "required": true,
+          "status": "done",
+          "detail": "content change, tier T3",
+          "missing": []
+        },
+        {
+          "label": "Requirements",
+          "key": "requirements",
+          "required": true,
+          "status": "done",
+          "detail": "1 requirement",
+          "missing": []
+        },
+        {
+          "label": "Requirements approval",
+          "key": "requirements_approval",
+          "required": true,
+          "status": "done",
+          "detail": "signed by Ana Rivera",
+          "missing": []
+        },
+        {
+          "label": "Risk assessment",
+          "key": "risk",
+          "required": true,
+          "status": "done",
+          "detail": "1 risk, overall medium",
+          "missing": []
+        },
+        {
+          "label": "Plan",
+          "key": "plan",
+          "required": true,
+          "status": "done",
+          "detail": "3 steps",
+          "missing": []
+        },
+        {
+          "label": "Implementation",
+          "key": "implementation",
+          "required": true,
+          "status": "done",
+          "detail": "1 work entry",
+          "missing": []
+        },
+        {
+          "label": "Verification evidence",
+          "key": "evidence",
+          "required": true,
+          "status": "done",
+          "detail": "1 passing, 0 failing",
+          "missing": []
+        },
+        {
+          "label": "Independent review",
+          "key": "review",
+          "required": true,
+          "status": "done",
+          "detail": "1 approval, 0 rejections",
+          "missing": []
+        },
+        {
+          "label": "Human approval",
+          "key": "approval",
+          "required": true,
+          "status": "open",
+          "detail": "0 of 2 signatures",
+          "missing": [
+            "needs an approval signature as owner and as quality, by two different people, neither of them an author of the work"
+          ]
+        }
+      ],
+      "ready": {
+        "work": true,
+        "approval": true,
+        "close": false
+      },
+      "currency": "manifest",
+      "manifest": {
+        "sha256": "cde7d7404ed4774135c7cb919da482709a5bb25756e30673e4b67eda5ea1ee89",
+        "files": 1
+      },
+      "authors": [
+        "agent:content-writer"
+      ],
+      "requirements": [
+        {
+          "id": "CR-0007.R1",
+          "text": "Every number on the landing page has a source a reader can open.",
+          "acceptance": "A run checks each number against the sources file.",
+          "priority": "must",
+          "sources": [
+            "HS-0004"
+          ],
+          "refs": [],
+          "retired": false,
+          "retired_reason": null,
+          "evidence": {
+            "status": "pass",
+            "id": "CR-0007.E1"
+          },
+          "unattested_sources": [],
+          "unknown_refs": []
+        }
+      ],
+      "risk": {
+        "method": "fmea",
+        "overall": "medium",
+        "rationale": null,
+        "items": [
+          {
+            "residual": "low",
+            "hazard": "The page overstates the pilot",
+            "cause": "A missed case",
+            "effect": "A wrong release decision",
+            "severity": 4,
+            "probability": 2,
+            "detectability": 3,
+            "mitigation": "A run over known records",
+            "id": "K1"
+          }
+        ],
+        "by": "agent:risk-analyst",
+        "at": "2026-02-12T10:41:00.000Z"
+      },
+      "plan": {
+        "summary": "Small change behind a check.",
+        "steps": [
+          "write it",
+          "run the check",
+          "hand to review"
+        ],
+        "rollback": "Revert the commit.",
+        "test_strategy": "Run over the known records.",
+        "by": "agent:marketing-director",
+        "at": "2026-02-12T10:42:00.000Z"
+      },
+      "work": [
+        {
+          "summary": "Wrote the pilot section with its source.",
+          "files": [
+            "content/landing.md"
+          ],
+          "commit": null,
+          "by": "agent:content-writer",
+          "agent_version": "1.1.0",
+          "at": "2026-02-12T10:43:00.000Z"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "CR-0007.E1",
+          "kind": "run",
+          "title": "Numbers against sources",
+          "result": "pass",
+          "covers": [
+            "CR-0007.R1"
+          ],
+          "command": "node -e \"process.exit(0)\"",
+          "exit_code": 0,
+          "artifact": "qms/change-control/evidence/CR-0007/E1.log",
+          "text": null,
+          "current": true,
+          "by": "agent:marketing-director",
+          "at": "2026-02-12T10:45:00.000Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "CR-0007.V1",
+          "role": "skeptic",
+          "lens": "claims",
+          "verdict": "approve",
+          "reasoning": "Every number is sourced and the sample is stated.",
+          "findings": [],
+          "current": true,
+          "by": "agent:fact-checker",
+          "model": "claude-sonnet-5-5",
+          "at": "2026-02-12T10:46:00.000Z",
+          "inherited_from": null
+        }
+      ],
+      "signatures": [
+        {
+          "id": "CR-0007.S1",
+          "signer": "ana",
+          "name": "Ana Rivera",
+          "role": "owner",
+          "meaning": "requirements-approval",
+          "method": "simulated",
+          "statement": "Ana Rivera, as owner, approves the requirements of CR-0007 \"Landing page: what the pilot showed\".",
+          "reason": null,
+          "at": "2026-02-12T10:40:00.000Z"
+        }
+      ],
+      "deviations": [],
+      "closed": null,
+      "events": 8,
+      "head": "1cf8d210dde1137ddce16e6f03db750e1482299a6a712dc62210006c4d35b3bc",
+      "timeline": [
+        {
+          "seq": 1,
+          "at": "2026-02-12T10:38:00.000Z",
+          "type": "cr.opened",
+          "by": "agent:marketing-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Opened: Landing page: what the pilot showed"
+        },
+        {
+          "seq": 2,
+          "at": "2026-02-12T10:39:00.000Z",
+          "type": "requirement.added",
+          "by": "agent:marketing-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Requirement R1: Every number on the landing page has a source a reader can open."
+        },
+        {
+          "seq": 3,
+          "at": "2026-02-12T10:40:00.000Z",
+          "type": "signature",
+          "by": "human:ana",
+          "model": null,
+          "summary": "Ana Rivera signed requirements-approval as owner"
+        },
+        {
+          "seq": 4,
+          "at": "2026-02-12T10:41:00.000Z",
+          "type": "risk.assessed",
+          "by": "agent:risk-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Risk assessed: 1 risk(s), overall medium"
+        },
+        {
+          "seq": 5,
+          "at": "2026-02-12T10:42:00.000Z",
+          "type": "plan.recorded",
+          "by": "agent:marketing-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Plan: Small change behind a check."
+        },
+        {
+          "seq": 6,
+          "at": "2026-02-12T10:43:00.000Z",
+          "type": "work.recorded",
+          "by": "agent:content-writer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Work: Wrote the pilot section with its source."
+        },
+        {
+          "seq": 7,
+          "at": "2026-02-12T10:45:00.000Z",
+          "type": "evidence.added",
+          "by": "agent:marketing-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Evidence E1 passed: Numbers against sources"
+        },
+        {
+          "seq": 8,
+          "at": "2026-02-12T10:46:00.000Z",
+          "type": "review.recorded",
+          "by": "agent:fact-checker",
+          "model": "claude-sonnet-5-5",
+          "summary": "Review V1, approve: Every number is sourced and the sample is stated."
+        }
+      ],
+      "below_tier": null
+    },
+    {
+      "id": "CR-0008",
+      "title": "Outreach sequence for QA managers",
+      "kind": "content",
+      "tier": "T3",
+      "reason": "The owner asked to start with paper-based sites.",
+      "requested_by": "agent:crm-director",
+      "opened_at": "2026-02-15T10:47:00.000Z",
+      "opened_by": "agent:crm-director",
+      "updated_at": "2026-02-15T10:48:00.000Z",
+      "days_open": 29,
+      "scope": [
+        "content/outreach.md"
+      ],
+      "sources": [
+        "HS-0007"
+      ],
+      "corrects": null,
+      "external_ref": null,
+      "status": "defining",
+      "phase": "requirements",
+      "awaiting": "human",
+      "next_step": "./franken human attest HR-0002",
+      "next_note": null,
+      "gates": [
+        {
+          "label": "Change record",
+          "key": "record",
+          "required": true,
+          "status": "done",
+          "detail": "content change, tier T3",
+          "missing": []
+        },
+        {
+          "label": "Requirements",
+          "key": "requirements",
+          "required": true,
+          "status": "open",
+          "detail": "1 requirement",
+          "missing": [
+            "CR-0008.R1 cites HS-0007, which no human has attested"
+          ]
+        },
+        {
+          "label": "Requirements approval",
+          "key": "requirements_approval",
+          "required": true,
+          "status": "open",
+          "detail": "requirements are not complete yet",
+          "missing": [
+            "complete the requirements first"
+          ]
+        },
+        {
+          "label": "Risk assessment",
+          "key": "risk",
+          "required": true,
+          "status": "open",
+          "detail": "not assessed",
+          "missing": [
+            "record a risk assessment"
+          ]
+        },
+        {
+          "label": "Plan",
+          "key": "plan",
+          "required": true,
+          "status": "open",
+          "detail": "no plan recorded",
+          "missing": [
+            "record a plan"
+          ]
+        },
+        {
+          "label": "Implementation",
+          "key": "implementation",
+          "required": true,
+          "status": "open",
+          "detail": "0 work entries",
+          "missing": [
+            "record the work that was done"
+          ]
+        },
+        {
+          "label": "Verification evidence",
+          "key": "evidence",
+          "required": true,
+          "status": "open",
+          "detail": "0 passing, 0 failing",
+          "missing": [
+            "needs 1 passing evidence item for the current content; has 0",
+            "CR-0008.R1 has no current evidence",
+            "needs at least one passing run executed by the engine"
+          ]
+        },
+        {
+          "label": "Independent review",
+          "key": "review",
+          "required": true,
+          "status": "open",
+          "detail": "0 approvals, 0 rejections",
+          "missing": [
+            "needs 1 approval from a reviewer who did not do the work"
+          ]
+        },
+        {
+          "label": "Human approval",
+          "key": "approval",
+          "required": true,
+          "status": "open",
+          "detail": "0 of 2 signatures",
+          "missing": [
+            "needs an approval signature as owner and as quality, by two different people, neither of them an author of the work"
+          ]
+        }
+      ],
+      "ready": {
+        "work": false,
+        "approval": false,
+        "close": false
+      },
+      "currency": "manifest",
+      "manifest": {
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "files": 0
+      },
+      "authors": [],
+      "requirements": [
+        {
+          "id": "CR-0008.R1",
+          "text": "The sequence goes only to QA managers at sites that review on paper.",
+          "acceptance": "A run over the list shows the filter.",
+          "priority": "must",
+          "sources": [
+            "HS-0007"
+          ],
+          "refs": [],
+          "retired": false,
+          "retired_reason": null,
+          "evidence": {
+            "status": "none",
+            "id": null
+          },
+          "unattested_sources": [
+            "HS-0007"
+          ],
+          "unknown_refs": []
+        }
+      ],
+      "risk": null,
+      "plan": null,
+      "work": [],
+      "evidence": [],
+      "reviews": [],
+      "signatures": [],
+      "deviations": [],
+      "closed": null,
+      "events": 2,
+      "head": "4273b9085eb83b15cf2094350973af39c5e2c131d4d96671e2516f9e17e3c586",
+      "timeline": [
+        {
+          "seq": 1,
+          "at": "2026-02-15T10:47:00.000Z",
+          "type": "cr.opened",
+          "by": "agent:crm-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Opened: Outreach sequence for QA managers"
+        },
+        {
+          "seq": 2,
+          "at": "2026-02-15T10:48:00.000Z",
+          "type": "requirement.added",
+          "by": "agent:crm-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Requirement R1: The sequence goes only to QA managers at sites that review on paper."
+        }
+      ],
+      "below_tier": null
+    },
+    {
+      "id": "CR-0009",
+      "title": "One-page guide for reviewers",
+      "kind": "docs",
+      "tier": "T3",
+      "reason": "Reviewers asked for a guide.",
+      "requested_by": "agent:requirements-analyst",
+      "opened_at": "2026-02-15T10:49:00.000Z",
+      "opened_by": "agent:requirements-analyst",
+      "updated_at": "2026-02-15T10:51:00.000Z",
+      "days_open": 0,
+      "scope": [
+        "content/guide.md"
+      ],
+      "sources": [
+        "HS-0006"
+      ],
+      "corrects": null,
+      "external_ref": null,
+      "status": "cancelled",
+      "phase": "closed",
+      "awaiting": null,
+      "next_step": null,
+      "next_note": null,
+      "gates": [
+        {
+          "label": "Change record",
+          "key": "record",
+          "required": true,
+          "status": "done",
+          "detail": "docs change, tier T3",
+          "missing": []
+        },
+        {
+          "label": "Requirements",
+          "key": "requirements",
+          "required": true,
+          "status": "done",
+          "detail": "1 requirement",
+          "missing": []
+        },
+        {
+          "label": "Requirements approval",
+          "key": "requirements_approval",
+          "required": true,
+          "status": "open",
+          "detail": "awaiting signature",
+          "missing": [
+            "needs a requirements-approval signature (owner)"
+          ]
+        },
+        {
+          "label": "Risk assessment",
+          "key": "risk",
+          "required": true,
+          "status": "open",
+          "detail": "not assessed",
+          "missing": [
+            "record a risk assessment"
+          ]
+        },
+        {
+          "label": "Plan",
+          "key": "plan",
+          "required": true,
+          "status": "open",
+          "detail": "no plan recorded",
+          "missing": [
+            "record a plan"
+          ]
+        },
+        {
+          "label": "Implementation",
+          "key": "implementation",
+          "required": true,
+          "status": "open",
+          "detail": "0 work entries",
+          "missing": [
+            "record the work that was done"
+          ]
+        },
+        {
+          "label": "Verification evidence",
+          "key": "evidence",
+          "required": true,
+          "status": "open",
+          "detail": "0 passing, 0 failing",
+          "missing": [
+            "needs 1 passing evidence item for the current content; has 0",
+            "CR-0009.R1 has no current evidence",
+            "needs at least one passing run executed by the engine"
+          ]
+        },
+        {
+          "label": "Independent review",
+          "key": "review",
+          "required": true,
+          "status": "open",
+          "detail": "0 approvals, 0 rejections",
+          "missing": [
+            "needs 1 approval from a reviewer who did not do the work"
+          ]
+        },
+        {
+          "label": "Human approval",
+          "key": "approval",
+          "required": true,
+          "status": "open",
+          "detail": "0 of 2 signatures",
+          "missing": [
+            "needs an approval signature as owner and as quality, by two different people, neither of them an author of the work"
+          ]
+        }
+      ],
+      "ready": {
+        "work": false,
+        "approval": false,
+        "close": false
+      },
+      "currency": "sequence",
+      "manifest": null,
+      "authors": [],
+      "requirements": [
+        {
+          "id": "CR-0009.R1",
+          "text": "A reviewer can follow the guide without help.",
+          "acceptance": "A run checks the guide covers each screen.",
+          "priority": "must",
+          "sources": [
+            "HS-0006"
+          ],
+          "refs": [],
+          "retired": false,
+          "retired_reason": null,
+          "evidence": {
+            "status": "none",
+            "id": null
+          },
+          "unattested_sources": [],
+          "unknown_refs": []
+        }
+      ],
+      "risk": null,
+      "plan": null,
+      "work": [],
+      "evidence": [],
+      "reviews": [],
+      "signatures": [],
+      "deviations": [],
+      "closed": {
+        "outcome": "cancelled",
+        "note": "Folded into the training plan; no separate change needed.",
+        "commit": null,
+        "at": "2026-02-15T10:51:00.000Z",
+        "by": "agent:eng-director"
+      },
+      "events": 3,
+      "head": "58246fedf9fa8f8043fd5a97c2de7c6e5471be26638e71fdcf15f409909734a1",
+      "timeline": [
+        {
+          "seq": 1,
+          "at": "2026-02-15T10:49:00.000Z",
+          "type": "cr.opened",
+          "by": "agent:requirements-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Opened: One-page guide for reviewers"
+        },
+        {
+          "seq": 2,
+          "at": "2026-02-15T10:50:00.000Z",
+          "type": "requirement.added",
+          "by": "agent:requirements-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Requirement R1: A reviewer can follow the guide without help."
+        },
+        {
+          "seq": 3,
+          "at": "2026-02-15T10:51:00.000Z",
+          "type": "cr.closed",
+          "by": "agent:eng-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Closed: cancelled (Folded into the training plan; no separate change needed.)"
+        }
+      ],
+      "below_tier": null
+    },
+    {
+      "id": "CR-0010",
+      "title": "Filter the review queue by shift",
+      "kind": "code",
+      "tier": "T3",
+      "reason": "Night-shift reviews pile up.",
+      "requested_by": "agent:requirements-analyst",
+      "opened_at": "2026-02-17T10:52:00.000Z",
+      "opened_by": "agent:requirements-analyst",
+      "updated_at": "2026-02-17T11:00:00.000Z",
+      "days_open": 27,
+      "scope": [
+        "code/queue.js"
+      ],
+      "sources": [
+        "HS-0001"
+      ],
+      "corrects": null,
+      "external_ref": null,
+      "status": "rejected",
+      "phase": "review",
+      "awaiting": "agent",
+      "next_step": "./franken work CR-0010 --summary \"<what was reworked>\" --files <path>",
+      "next_note": "By someone other than agent:skeptic; then the reviewer reviews again.",
+      "gates": [
+        {
+          "label": "Change record",
+          "key": "record",
+          "required": true,
+          "status": "done",
+          "detail": "code change, tier T3",
+          "missing": []
+        },
+        {
+          "label": "Requirements",
+          "key": "requirements",
+          "required": true,
+          "status": "done",
+          "detail": "1 requirement",
+          "missing": []
+        },
+        {
+          "label": "Requirements approval",
+          "key": "requirements_approval",
+          "required": true,
+          "status": "done",
+          "detail": "signed by Ana Rivera",
+          "missing": []
+        },
+        {
+          "label": "Risk assessment",
+          "key": "risk",
+          "required": true,
+          "status": "done",
+          "detail": "1 risk, overall medium",
+          "missing": []
+        },
+        {
+          "label": "Plan",
+          "key": "plan",
+          "required": true,
+          "status": "done",
+          "detail": "3 steps",
+          "missing": []
+        },
+        {
+          "label": "Implementation",
+          "key": "implementation",
+          "required": true,
+          "status": "done",
+          "detail": "1 work entry",
+          "missing": []
+        },
+        {
+          "label": "Verification evidence",
+          "key": "evidence",
+          "required": true,
+          "status": "done",
+          "detail": "1 passing, 0 failing",
+          "missing": []
+        },
+        {
+          "label": "Independent review",
+          "key": "review",
+          "required": true,
+          "status": "rejected",
+          "detail": "0 approvals, 1 rejection",
+          "missing": [
+            "CR-0010.V1 by agent:skeptic (correctness lens) rejected: Records with no shift vanish from every view. (it stands until agent:skeptic records a later approve or reject in the correctness lens)"
+          ]
+        },
+        {
+          "label": "Human approval",
+          "key": "approval",
+          "required": true,
+          "status": "open",
+          "detail": "0 of 2 signatures",
+          "missing": [
+            "needs an approval signature as owner and as quality, by two different people, neither of them an author of the work"
+          ]
+        }
+      ],
+      "ready": {
+        "work": true,
+        "approval": false,
+        "close": false
+      },
+      "currency": "manifest",
+      "manifest": {
+        "sha256": "3e0f30ebdb91bfa2da29951fc61c602f9c68da58cbe181f011b786f2e95937da",
+        "files": 1
+      },
+      "authors": [
+        "agent:implementer"
+      ],
+      "requirements": [
+        {
+          "id": "CR-0010.R1",
+          "text": "A reviewer can filter the queue by shift.",
+          "acceptance": "A run shows only the chosen shift.",
+          "priority": "must",
+          "sources": [
+            "HS-0001"
+          ],
+          "refs": [],
+          "retired": false,
+          "retired_reason": null,
+          "evidence": {
+            "status": "pass",
+            "id": "CR-0010.E1"
+          },
+          "unattested_sources": [],
+          "unknown_refs": []
+        }
+      ],
+      "risk": {
+        "method": "fmea",
+        "overall": "medium",
+        "rationale": null,
+        "items": [
+          {
+            "residual": "low",
+            "hazard": "A record is hidden by the filter",
+            "cause": "A missed case",
+            "effect": "A wrong release decision",
+            "severity": 4,
+            "probability": 2,
+            "detectability": 3,
+            "mitigation": "A run over known records",
+            "id": "K1"
+          }
+        ],
+        "by": "agent:risk-analyst",
+        "at": "2026-02-17T10:55:00.000Z"
+      },
+      "plan": {
+        "summary": "Small change behind a check.",
+        "steps": [
+          "write it",
+          "run the check",
+          "hand to review"
+        ],
+        "rollback": "Revert the commit.",
+        "test_strategy": "Run over the known records.",
+        "by": "agent:eng-director",
+        "at": "2026-02-17T10:56:00.000Z"
+      },
+      "work": [
+        {
+          "summary": "Added the shift filter.",
+          "files": [
+            "code/queue.js"
+          ],
+          "commit": null,
+          "by": "agent:implementer",
+          "agent_version": "1.0.0",
+          "at": "2026-02-17T10:57:00.000Z"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "CR-0010.E1",
+          "kind": "run",
+          "title": "Shift filter",
+          "result": "pass",
+          "covers": [
+            "CR-0010.R1"
+          ],
+          "command": "node -e \"process.exit(0)\"",
+          "exit_code": 0,
+          "artifact": "qms/change-control/evidence/CR-0010/E1.log",
+          "text": null,
+          "current": true,
+          "by": "agent:test-engineer",
+          "at": "2026-02-17T10:59:00.000Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "CR-0010.V1",
+          "role": "skeptic",
+          "lens": "correctness",
+          "verdict": "reject",
+          "reasoning": "Records with no shift vanish from every view.",
+          "findings": [
+            {
+              "severity": "major",
+              "claim": "A record with shift unset is in no filtered view.",
+              "proof": "byShift(queue, \"day\") and byShift(queue, \"night\") both drop it."
+            }
+          ],
+          "current": true,
+          "by": "agent:skeptic",
+          "model": "claude-sonnet-5-5",
+          "at": "2026-02-17T11:00:00.000Z",
+          "inherited_from": null
+        }
+      ],
+      "signatures": [
+        {
+          "id": "CR-0010.S1",
+          "signer": "ana",
+          "name": "Ana Rivera",
+          "role": "owner",
+          "meaning": "requirements-approval",
+          "method": "simulated",
+          "statement": "Ana Rivera, as owner, approves the requirements of CR-0010 \"Filter the review queue by shift\".",
+          "reason": null,
+          "at": "2026-02-17T10:54:00.000Z"
+        }
+      ],
+      "deviations": [],
+      "closed": null,
+      "events": 8,
+      "head": "a0cba977a2bed8516b656eaa42d4d84b4f315850250d49defe4db395b95c73fc",
+      "timeline": [
+        {
+          "seq": 1,
+          "at": "2026-02-17T10:52:00.000Z",
+          "type": "cr.opened",
+          "by": "agent:requirements-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Opened: Filter the review queue by shift"
+        },
+        {
+          "seq": 2,
+          "at": "2026-02-17T10:53:00.000Z",
+          "type": "requirement.added",
+          "by": "agent:requirements-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Requirement R1: A reviewer can filter the queue by shift."
+        },
+        {
+          "seq": 3,
+          "at": "2026-02-17T10:54:00.000Z",
+          "type": "signature",
+          "by": "human:ana",
+          "model": null,
+          "summary": "Ana Rivera signed requirements-approval as owner"
+        },
+        {
+          "seq": 4,
+          "at": "2026-02-17T10:55:00.000Z",
+          "type": "risk.assessed",
+          "by": "agent:risk-analyst",
+          "model": "claude-sonnet-5-5",
+          "summary": "Risk assessed: 1 risk(s), overall medium"
+        },
+        {
+          "seq": 5,
+          "at": "2026-02-17T10:56:00.000Z",
+          "type": "plan.recorded",
+          "by": "agent:eng-director",
+          "model": "claude-sonnet-5-5",
+          "summary": "Plan: Small change behind a check."
+        },
+        {
+          "seq": 6,
+          "at": "2026-02-17T10:57:00.000Z",
+          "type": "work.recorded",
+          "by": "agent:implementer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Work: Added the shift filter."
+        },
+        {
+          "seq": 7,
+          "at": "2026-02-17T10:59:00.000Z",
+          "type": "evidence.added",
+          "by": "agent:test-engineer",
+          "model": "claude-sonnet-5-5",
+          "summary": "Evidence E1 passed: Shift filter"
+        },
+        {
+          "seq": 8,
+          "at": "2026-02-17T11:00:00.000Z",
+          "type": "review.recorded",
+          "by": "agent:skeptic",
+          "model": "claude-sonnet-5-5",
+          "summary": "Review V1, reject: Records with no shift vanish from every view."
+        }
+      ],
+      "below_tier": null
+    }
+  ],
+  "human": {
+    "records": [
+      {
+        "id": "HR-0001",
+        "title": "Kickoff call with the QA lead",
+        "kind": "meeting-transcript",
+        "occurred_at": "2026-01-05",
+        "participants": [
+          "Ana Rivera",
+          "Luis Ortiz"
+        ],
+        "note": "Auto-transcribed. Small talk left out.",
+        "opened_by": "agent:requirements-analyst",
+        "opened_at": "2026-01-05T09:01:00.000Z",
+        "statements": [
+          {
+            "id": "HS-0001",
+            "text": "The reviewer must see every field of the batch record without opening the PDF.",
+            "speaker": "Ana Rivera",
+            "at": "02:10",
+            "lang": null,
+            "kind": "directive",
+            "origin": "transcribed",
+            "recorded_by": "agent:requirements-analyst",
+            "recorded_at": "2026-01-05T09:02:00.000Z",
+            "attested": true,
+            "attested_by": "ana",
+            "attested_at": "2026-01-05T09:08:00.000Z",
+            "withdrawn": false
+          },
+          {
+            "id": "HS-0002",
+            "text": "No deviation can be missed at release. List them all on one screen.",
+            "speaker": "Ana Rivera",
+            "at": "04:32",
+            "lang": null,
+            "kind": "directive",
+            "origin": "transcribed",
+            "recorded_by": "agent:requirements-analyst",
+            "recorded_at": "2026-01-05T09:03:00.000Z",
+            "attested": true,
+            "attested_by": "ana",
+            "attested_at": "2026-01-05T09:08:00.000Z",
+            "withdrawn": false
+          },
+          {
+            "id": "HS-0003",
+            "text": "Release needs an electronic signature that says who, when and what it means.",
+            "speaker": "Ana Rivera",
+            "at": "07:05",
+            "lang": null,
+            "kind": "directive",
+            "origin": "transcribed",
+            "recorded_by": "agent:requirements-analyst",
+            "recorded_at": "2026-01-05T09:04:00.000Z",
+            "attested": true,
+            "attested_by": "ana",
+            "attested_at": "2026-01-05T09:08:00.000Z",
+            "withdrawn": false
+          },
+          {
+            "id": "HS-0004",
+            "text": "Marketing never states what the product achieves without a source behind the number.",
+            "speaker": "Ana Rivera",
+            "at": "11:48",
+            "lang": null,
+            "kind": "directive",
+            "origin": "transcribed",
+            "recorded_by": "agent:requirements-analyst",
+            "recorded_at": "2026-01-05T09:05:00.000Z",
+            "attested": true,
+            "attested_by": "ana",
+            "attested_at": "2026-01-05T09:08:00.000Z",
+            "withdrawn": false
+          },
+          {
+            "id": "HS-0005",
+            "text": "We run two shifts, so reviews pile up overnight.",
+            "speaker": "Ana Rivera",
+            "at": "13:20",
+            "lang": null,
+            "kind": "context",
+            "origin": "transcribed",
+            "recorded_by": "agent:requirements-analyst",
+            "recorded_at": "2026-01-05T09:06:00.000Z",
+            "attested": true,
+            "attested_by": "ana",
+            "attested_at": "2026-01-05T09:08:00.000Z",
+            "withdrawn": false
+          },
+          {
+            "id": "HS-0006",
+            "text": "Every reviewer gets a one-page guide before they use it.",
+            "speaker": "Ana Rivera",
+            "at": "15:02",
+            "lang": null,
+            "kind": "directive",
+            "origin": "transcribed",
+            "recorded_by": "agent:requirements-analyst",
+            "recorded_at": "2026-01-05T09:07:00.000Z",
+            "attested": true,
+            "attested_by": "ana",
+            "attested_at": "2026-01-05T09:08:00.000Z",
+            "withdrawn": false
+          }
+        ]
+      },
+      {
+        "id": "HR-0002",
+        "title": "Message from the owner about outreach",
+        "kind": "message",
+        "occurred_at": "2026-02-20",
+        "participants": [
+          "Ana Rivera"
+        ],
+        "note": "Pasted from chat.",
+        "opened_by": "agent:crm-director",
+        "opened_at": "2026-01-05T09:09:00.000Z",
+        "statements": [
+          {
+            "id": "HS-0007",
+            "text": "Start outreach with QA managers at sites that still review on paper.",
+            "speaker": "Ana Rivera",
+            "at": null,
+            "lang": null,
+            "kind": "directive",
+            "origin": "typed-to-agent",
+            "recorded_by": "agent:crm-director",
+            "recorded_at": "2026-01-05T09:10:00.000Z",
+            "attested": false,
+            "attested_by": null,
+            "attested_at": null,
+            "withdrawn": false
+          }
+        ]
+      }
+    ],
+    "totals": {
+      "statements": 7,
+      "attested": 6
+    }
+  },
+  "trace": {
+    "rows": [
+      {
+        "requirement": "CR-0001.R1",
+        "text": "Every field of a batch record is shown on the review screen.",
+        "acceptance": "A run over three known records shows every field.",
+        "change": "CR-0001",
+        "change_title": "Show batch record fields on the review screen",
+        "change_status": "released",
+        "sources": [
+          {
+            "id": "HS-0001",
+            "text": "The reviewer must see every field of the batch record without opening the PDF.",
+            "attested": true,
+            "record": "HR-0001"
+          }
+        ],
+        "refs": [],
+        "evidence": {
+          "status": "pass",
+          "id": "CR-0001.E1"
+        },
+        "complete": true
+      },
+      {
+        "requirement": "CR-0002.R1",
+        "text": "Every deviation in a batch record is listed on the review screen.",
+        "acceptance": "A run over a record with three deviations lists all three.",
+        "change": "CR-0002",
+        "change_title": "List every deviation on one screen",
+        "change_status": "released",
+        "sources": [
+          {
+            "id": "HS-0002",
+            "text": "No deviation can be missed at release. List them all on one screen.",
+            "attested": true,
+            "record": "HR-0001"
+          }
+        ],
+        "refs": [],
+        "evidence": {
+          "status": "pass",
+          "id": "CR-0002.E2"
+        },
+        "complete": true
+      },
+      {
+        "requirement": "CR-0003.R1",
+        "text": "A release records who signed, when, and the meaning of the signature.",
+        "acceptance": "A run shows all three on a released record.",
+        "change": "CR-0003",
+        "change_title": "Electronic signature on release",
+        "change_status": "released",
+        "sources": [
+          {
+            "id": "HS-0003",
+            "text": "Release needs an electronic signature that says who, when and what it means.",
+            "attested": true,
+            "record": "HR-0001"
+          }
+        ],
+        "refs": [],
+        "evidence": {
+          "status": "pass",
+          "id": "CR-0003.E2"
+        },
+        "complete": true
+      },
+      {
+        "requirement": "CR-0004.R1",
+        "text": "Every number in the post has a source a reader can open.",
+        "acceptance": "A run checks each number against the sources file.",
+        "change": "CR-0004",
+        "change_title": "LinkedIn post: launch announcement",
+        "change_status": "released",
+        "sources": [
+          {
+            "id": "HS-0004",
+            "text": "Marketing never states what the product achieves without a source behind the number.",
+            "attested": true,
+            "record": "HR-0001"
+          }
+        ],
+        "refs": [],
+        "evidence": {
+          "status": "pass",
+          "id": "CR-0004.E3"
+        },
+        "complete": true
+      },
+      {
+        "requirement": "CR-0005.R1",
+        "text": "The content writer states where each number comes from, in the draft itself.",
+        "acceptance": "A run over three drafts finds a source next to every number.",
+        "change": "CR-0005",
+        "change_title": "Content writer: state the basis of every number",
+        "change_status": "released",
+        "sources": [
+          {
+            "id": "HS-0004",
+            "text": "Marketing never states what the product achieves without a source behind the number.",
+            "attested": true,
+            "record": "HR-0001"
+          }
+        ],
+        "refs": [],
+        "evidence": {
+          "status": "pass",
+          "id": "CR-0005.E1"
+        },
+        "complete": true
+      },
+      {
+        "requirement": "CR-0006.R1",
+        "text": "Release times are recorded in UTC.",
+        "acceptance": "A run with two time zones sorts releases correctly.",
+        "change": "CR-0006",
+        "change_title": "Release time in UTC, not local time",
+        "change_status": "in-review",
+        "sources": [
+          {
+            "id": "HS-0003",
+            "text": "Release needs an electronic signature that says who, when and what it means.",
+            "attested": true,
+            "record": "HR-0001"
+          }
+        ],
+        "refs": [],
+        "evidence": {
+          "status": "pass",
+          "id": "CR-0006.E1"
+        },
+        "complete": false
+      },
+      {
+        "requirement": "CR-0007.R1",
+        "text": "Every number on the landing page has a source a reader can open.",
+        "acceptance": "A run checks each number against the sources file.",
+        "change": "CR-0007",
+        "change_title": "Landing page: what the pilot showed",
+        "change_status": "in-review",
+        "sources": [
+          {
+            "id": "HS-0004",
+            "text": "Marketing never states what the product achieves without a source behind the number.",
+            "attested": true,
+            "record": "HR-0001"
+          }
+        ],
+        "refs": [],
+        "evidence": {
+          "status": "pass",
+          "id": "CR-0007.E1"
+        },
+        "complete": false
+      },
+      {
+        "requirement": "CR-0008.R1",
+        "text": "The sequence goes only to QA managers at sites that review on paper.",
+        "acceptance": "A run over the list shows the filter.",
+        "change": "CR-0008",
+        "change_title": "Outreach sequence for QA managers",
+        "change_status": "defining",
+        "sources": [
+          {
+            "id": "HS-0007",
+            "text": "Start outreach with QA managers at sites that still review on paper.",
+            "attested": false,
+            "record": "HR-0002"
+          }
+        ],
+        "refs": [],
+        "evidence": {
+          "status": "none",
+          "id": null
+        },
+        "complete": false
+      },
+      {
+        "requirement": "CR-0010.R1",
+        "text": "A reviewer can filter the queue by shift.",
+        "acceptance": "A run shows only the chosen shift.",
+        "change": "CR-0010",
+        "change_title": "Filter the review queue by shift",
+        "change_status": "rejected",
+        "sources": [
+          {
+            "id": "HS-0001",
+            "text": "The reviewer must see every field of the batch record without opening the PDF.",
+            "attested": true,
+            "record": "HR-0001"
+          }
+        ],
+        "refs": [],
+        "evidence": {
+          "status": "pass",
+          "id": "CR-0010.E1"
+        },
+        "complete": false
+      }
+    ],
+    "unaddressed": [
+      {
+        "id": "HS-0006",
+        "record": "HR-0001",
+        "text": "Every reviewer gets a one-page guide before they use it.",
+        "attested": true
+      }
+    ],
+    "totals": {
+      "requirements": 9,
+      "complete": 5,
+      "statements": 7,
+      "unaddressed": 1
+    }
+  },
+  "references": [
+    {
+      "id": "test-std",
+      "title": "Test standard",
+      "short": "TEST",
+      "publisher": "Test body",
+      "edition": "1",
+      "kind": "standard",
+      "jurisdiction": null,
+      "url": null,
+      "license": null,
+      "status": "current",
+      "clauses": [
+        {
+          "id": "test-std:1.1",
+          "locator": "1.1",
+          "title": "Control of changes",
+          "summary": "Changes are controlled.",
+          "verification": {
+            "status": "unverified"
+          },
+          "used_by": []
+        },
+        {
+          "id": "test-std:1.2",
+          "locator": "1.2",
+          "title": "Records",
+          "summary": "Records are kept.",
+          "verification": {
+            "status": "human-verified",
+            "by": "human:ana",
+            "at": "2026-01-01"
+          },
+          "used_by": []
+        }
+      ]
+    }
+  ],
+  "controls": [],
+  "org": {
+    "departments": [
+      {
+        "id": "executive",
+        "name": "Executive",
+        "mission": "Keep the whole org pointed at what matters now.",
+        "director": "chief-of-staff",
+        "agents": [
+          "chief-of-staff"
+        ]
+      },
+      {
+        "id": "engineering",
+        "name": "Engineering",
+        "mission": "Build the product and prove it works.",
+        "director": "eng-director",
+        "agents": [
+          "eng-director",
+          "implementer",
+          "requirements-analyst",
+          "test-engineer"
+        ]
+      },
+      {
+        "id": "quality",
+        "name": "Quality",
+        "mission": "Make an approval mean something.",
+        "director": "quality-director",
+        "agents": [
+          "fact-checker",
+          "quality-director",
+          "risk-analyst",
+          "skeptic"
+        ]
+      },
+      {
+        "id": "marketing",
+        "name": "Marketing",
+        "mission": "Say true things about the product to the people who need it.",
+        "director": "marketing-director",
+        "agents": [
+          "content-writer",
+          "marketing-director"
+        ]
+      },
+      {
+        "id": "crm",
+        "name": "CRM",
+        "mission": "Turn interest into customers and keep them.",
+        "director": "crm-director",
+        "agents": [
+          "crm-director",
+          "outreach-specialist"
+        ]
+      }
+    ],
+    "agents": [
+      {
+        "id": "chief-of-staff",
+        "name": "Chief of Staff",
+        "department": "executive",
+        "role": "director",
+        "reports_to": null,
+        "version": "1.0.0",
+        "status": "active",
+        "model": "opus",
+        "effort": "medium",
+        "mission": "Chief of Staff for the executive department.",
+        "responsibilities": [
+          "Do the chief of staff work and hand it to the next step."
+        ],
+        "never": [
+          "Sign anything."
+        ],
+        "tools": [
+          "Read",
+          "Grep",
+          "Glob"
+        ],
+        "qualification": [],
+        "kpis": [
+          "first_pass_yield"
+        ],
+        "compiled": false,
+        "scorecard": null
+      },
+      {
+        "id": "content-writer",
+        "name": "Content Writer",
+        "department": "marketing",
+        "role": "specialist",
+        "reports_to": "marketing-director",
+        "version": "1.1.0",
+        "status": "active",
+        "model": "sonnet",
+        "effort": "medium",
+        "mission": "Content Writer for the marketing department.",
+        "responsibilities": [
+          "Do the content writer work and hand it to the next step."
+        ],
+        "never": [
+          "Sign anything."
+        ],
+        "tools": [
+          "Read",
+          "Grep",
+          "Glob"
+        ],
+        "qualification": [],
+        "kpis": [
+          "first_pass_yield"
+        ],
+        "compiled": false,
+        "scorecard": {
+          "id": "content-writer",
+          "changes": 2,
+          "decided": 1,
+          "first_pass": 0,
+          "first_pass_yield": 0,
+          "work_entries": 4,
+          "evidence_added": 0,
+          "reviews_given": {
+            "approve": 0,
+            "reject": 0,
+            "comment": 0
+          },
+          "approvals_received": 3,
+          "rejections_received": 2,
+          "deviations": 0,
+          "activity": 4,
+          "by_version": {
+            "1.0.0": {
+              "changes": 1,
+              "decided": 1,
+              "first_pass": 0,
+              "rejected": 2
+            },
+            "1.1.0": {
+              "changes": 1,
+              "decided": 0,
+              "first_pass": 0,
+              "rejected": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "crm-director",
+        "name": "CRM Director",
+        "department": "crm",
+        "role": "director",
+        "reports_to": null,
+        "version": "1.0.0",
+        "status": "active",
+        "model": "opus",
+        "effort": "medium",
+        "mission": "CRM Director for the crm department.",
+        "responsibilities": [
+          "Do the crm director work and hand it to the next step."
+        ],
+        "never": [
+          "Sign anything."
+        ],
+        "tools": [
+          "Read",
+          "Grep",
+          "Glob"
+        ],
+        "qualification": [],
+        "kpis": [
+          "first_pass_yield"
+        ],
+        "compiled": false,
+        "scorecard": {
+          "id": "crm-director",
+          "changes": 0,
+          "decided": 0,
+          "first_pass": 0,
+          "first_pass_yield": null,
+          "work_entries": 0,
+          "evidence_added": 0,
+          "reviews_given": {
+            "approve": 0,
+            "reject": 0,
+            "comment": 0
+          },
+          "approvals_received": 0,
+          "rejections_received": 0,
+          "deviations": 0,
+          "activity": 2,
+          "by_version": {}
+        }
+      },
+      {
+        "id": "eng-director",
+        "name": "Engineering Director",
+        "department": "engineering",
+        "role": "director",
+        "reports_to": null,
+        "version": "1.0.0",
+        "status": "active",
+        "model": "opus",
+        "effort": "medium",
+        "mission": "Engineering Director for the engineering department.",
+        "responsibilities": [
+          "Do the engineering director work and hand it to the next step."
+        ],
+        "never": [
+          "Sign anything."
+        ],
+        "tools": [
+          "Read",
+          "Grep",
+          "Glob"
+        ],
+        "qualification": [],
+        "kpis": [
+          "first_pass_yield"
+        ],
+        "compiled": false,
+        "scorecard": {
+          "id": "eng-director",
+          "changes": 0,
+          "decided": 0,
+          "first_pass": 0,
+          "first_pass_yield": null,
+          "work_entries": 0,
+          "evidence_added": 0,
+          "reviews_given": {
+            "approve": 0,
+            "reject": 0,
+            "comment": 0
+          },
+          "approvals_received": 0,
+          "rejections_received": 0,
+          "deviations": 0,
+          "activity": 10,
+          "by_version": {}
+        }
+      },
+      {
+        "id": "fact-checker",
+        "name": "Fact Checker",
+        "department": "quality",
+        "role": "verifier",
+        "reports_to": "quality-director",
+        "version": "1.0.0",
+        "status": "active",
+        "model": "opus",
+        "effort": "medium",
+        "mission": "Fact Checker for the quality department.",
+        "responsibilities": [
+          "Do the fact checker work and hand it to the next step."
+        ],
+        "never": [
+          "Sign anything."
+        ],
+        "tools": [
+          "Read",
+          "Grep",
+          "Glob"
+        ],
+        "qualification": [],
+        "kpis": [
+          "first_pass_yield"
+        ],
+        "compiled": false,
+        "scorecard": {
+          "id": "fact-checker",
+          "changes": 0,
+          "decided": 0,
+          "first_pass": 0,
+          "first_pass_yield": null,
+          "work_entries": 0,
+          "evidence_added": 0,
+          "reviews_given": {
+            "approve": 3,
+            "reject": 1,
+            "comment": 0
+          },
+          "approvals_received": 0,
+          "rejections_received": 0,
+          "deviations": 0,
+          "activity": 4,
+          "by_version": {}
+        }
+      },
+      {
+        "id": "implementer",
+        "name": "Implementer",
+        "department": "engineering",
+        "role": "specialist",
+        "reports_to": "eng-director",
+        "version": "1.0.0",
+        "status": "active",
+        "model": "sonnet",
+        "effort": "medium",
+        "mission": "Implementer for the engineering department.",
+        "responsibilities": [
+          "Do the implementer work and hand it to the next step."
+        ],
+        "never": [
+          "Sign anything."
+        ],
+        "tools": [
+          "Read",
+          "Grep",
+          "Glob"
+        ],
+        "qualification": [],
+        "kpis": [
+          "first_pass_yield"
+        ],
+        "compiled": false,
+        "scorecard": {
+          "id": "implementer",
+          "changes": 5,
+          "decided": 3,
+          "first_pass": 2,
+          "first_pass_yield": 66.7,
+          "work_entries": 7,
+          "evidence_added": 0,
+          "reviews_given": {
+            "approve": 0,
+            "reject": 0,
+            "comment": 0
+          },
+          "approvals_received": 4,
+          "rejections_received": 2,
+          "deviations": 0,
+          "activity": 7,
+          "by_version": {
+            "1.0.0": {
+              "changes": 5,
+              "decided": 3,
+              "first_pass": 2,
+              "rejected": 2
+            }
+          }
+        }
+      },
+      {
+        "id": "marketing-director",
+        "name": "Marketing Director",
+        "department": "marketing",
+        "role": "director",
+        "reports_to": null,
+        "version": "1.0.0",
+        "status": "active",
+        "model": "opus",
+        "effort": "medium",
+        "mission": "Marketing Director for the marketing department.",
+        "responsibilities": [
+          "Do the marketing director work and hand it to the next step."
+        ],
+        "never": [
+          "Sign anything."
+        ],
+        "tools": [
+          "Read",
+          "Grep",
+          "Glob"
+        ],
+        "qualification": [],
+        "kpis": [
+          "first_pass_yield"
+        ],
+        "compiled": false,
+        "scorecard": {
+          "id": "marketing-director",
+          "changes": 0,
+          "decided": 0,
+          "first_pass": 0,
+          "first_pass_yield": null,
+          "work_entries": 0,
+          "evidence_added": 4,
+          "reviews_given": {
+            "approve": 0,
+            "reject": 0,
+            "comment": 0
+          },
+          "approvals_received": 0,
+          "rejections_received": 0,
+          "deviations": 0,
+          "activity": 11,
+          "by_version": {}
+        }
+      },
+      {
+        "id": "outreach-specialist",
+        "name": "Outreach Specialist",
+        "department": "crm",
+        "role": "specialist",
+        "reports_to": "crm-director",
+        "version": "1.0.0",
+        "status": "active",
+        "model": "sonnet",
+        "effort": "medium",
+        "mission": "Outreach Specialist for the crm department.",
+        "responsibilities": [
+          "Do the outreach specialist work and hand it to the next step."
+        ],
+        "never": [
+          "Sign anything."
+        ],
+        "tools": [
+          "Read",
+          "Grep",
+          "Glob"
+        ],
+        "qualification": [],
+        "kpis": [
+          "first_pass_yield"
+        ],
+        "compiled": false,
+        "scorecard": null
+      },
+      {
+        "id": "quality-director",
+        "name": "Quality Director",
+        "department": "quality",
+        "role": "director",
+        "reports_to": null,
+        "version": "1.0.0",
+        "status": "active",
+        "model": "opus",
+        "effort": "medium",
+        "mission": "Quality Director for the quality department.",
+        "responsibilities": [
+          "Do the quality director work and hand it to the next step."
+        ],
+        "never": [
+          "Sign anything."
+        ],
+        "tools": [
+          "Read",
+          "Grep",
+          "Glob"
+        ],
+        "qualification": [],
+        "kpis": [
+          "first_pass_yield"
+        ],
+        "compiled": false,
+        "scorecard": {
+          "id": "quality-director",
+          "changes": 1,
+          "decided": 1,
+          "first_pass": 1,
+          "first_pass_yield": 100,
+          "work_entries": 1,
+          "evidence_added": 0,
+          "reviews_given": {
+            "approve": 0,
+            "reject": 0,
+            "comment": 0
+          },
+          "approvals_received": 1,
+          "rejections_received": 0,
+          "deviations": 0,
+          "activity": 5,
+          "by_version": {
+            "1.0.0": {
+              "changes": 1,
+              "decided": 1,
+              "first_pass": 1,
+              "rejected": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "requirements-analyst",
+        "name": "Requirements Analyst",
+        "department": "engineering",
+        "role": "specialist",
+        "reports_to": "eng-director",
+        "version": "1.0.0",
+        "status": "active",
+        "model": "sonnet",
+        "effort": "medium",
+        "mission": "Requirements Analyst for the engineering department.",
+        "responsibilities": [
+          "Do the requirements analyst work and hand it to the next step."
+        ],
+        "never": [
+          "Sign anything."
+        ],
+        "tools": [
+          "Read",
+          "Grep",
+          "Glob"
+        ],
+        "qualification": [],
+        "kpis": [
+          "first_pass_yield"
+        ],
+        "compiled": false,
+        "scorecard": {
+          "id": "requirements-analyst",
+          "changes": 0,
+          "decided": 0,
+          "first_pass": 0,
+          "first_pass_yield": null,
+          "work_entries": 0,
+          "evidence_added": 0,
+          "reviews_given": {
+            "approve": 0,
+            "reject": 0,
+            "comment": 0
+          },
+          "approvals_received": 0,
+          "rejections_received": 0,
+          "deviations": 0,
+          "activity": 11,
+          "by_version": {}
+        }
+      },
+      {
+        "id": "risk-analyst",
+        "name": "Risk Analyst",
+        "department": "quality",
+        "role": "specialist",
+        "reports_to": "quality-director",
+        "version": "1.0.0",
+        "status": "active",
+        "model": "sonnet",
+        "effort": "medium",
+        "mission": "Risk Analyst for the quality department.",
+        "responsibilities": [
+          "Do the risk analyst work and hand it to the next step."
+        ],
+        "never": [
+          "Sign anything."
+        ],
+        "tools": [
+          "Read",
+          "Grep",
+          "Glob"
+        ],
+        "qualification": [],
+        "kpis": [
+          "first_pass_yield"
+        ],
+        "compiled": false,
+        "scorecard": {
+          "id": "risk-analyst",
+          "changes": 0,
+          "decided": 0,
+          "first_pass": 0,
+          "first_pass_yield": null,
+          "work_entries": 0,
+          "evidence_added": 0,
+          "reviews_given": {
+            "approve": 0,
+            "reject": 0,
+            "comment": 0
+          },
+          "approvals_received": 0,
+          "rejections_received": 0,
+          "deviations": 0,
+          "activity": 8,
+          "by_version": {}
+        }
+      },
+      {
+        "id": "skeptic",
+        "name": "Skeptic",
+        "department": "quality",
+        "role": "verifier",
+        "reports_to": "quality-director",
+        "version": "1.0.0",
+        "status": "active",
+        "model": "opus",
+        "effort": "medium",
+        "mission": "Skeptic for the quality department.",
+        "responsibilities": [
+          "Do the skeptic work and hand it to the next step."
+        ],
+        "never": [
+          "Sign anything."
+        ],
+        "tools": [
+          "Read",
+          "Grep",
+          "Glob"
+        ],
+        "qualification": [],
+        "kpis": [
+          "first_pass_yield"
+        ],
+        "compiled": false,
+        "scorecard": {
+          "id": "skeptic",
+          "changes": 0,
+          "decided": 0,
+          "first_pass": 0,
+          "first_pass_yield": null,
+          "work_entries": 0,
+          "evidence_added": 0,
+          "reviews_given": {
+            "approve": 5,
+            "reject": 2,
+            "comment": 0
+          },
+          "approvals_received": 0,
+          "rejections_received": 0,
+          "deviations": 0,
+          "activity": 8,
+          "by_version": {}
+        }
+      },
+      {
+        "id": "test-engineer",
+        "name": "Test Engineer",
+        "department": "engineering",
+        "role": "specialist",
+        "reports_to": "eng-director",
+        "version": "1.0.0",
+        "status": "active",
+        "model": "sonnet",
+        "effort": "medium",
+        "mission": "Test Engineer for the engineering department.",
+        "responsibilities": [
+          "Do the test engineer work and hand it to the next step."
+        ],
+        "never": [
+          "Sign anything."
+        ],
+        "tools": [
+          "Read",
+          "Grep",
+          "Glob"
+        ],
+        "qualification": [],
+        "kpis": [
+          "first_pass_yield"
+        ],
+        "compiled": false,
+        "scorecard": {
+          "id": "test-engineer",
+          "changes": 0,
+          "decided": 0,
+          "first_pass": 0,
+          "first_pass_yield": null,
+          "work_entries": 0,
+          "evidence_added": 8,
+          "reviews_given": {
+            "approve": 0,
+            "reject": 0,
+            "comment": 0
+          },
+          "approvals_received": 0,
+          "rejections_received": 0,
+          "deviations": 1,
+          "activity": 8,
+          "by_version": {}
+        }
+      }
+    ],
+    "unregistered": []
+  },
+  "scorecards": {
+    "agents": [
+      {
+        "id": "requirements-analyst",
+        "changes": 0,
+        "decided": 0,
+        "first_pass": 0,
+        "first_pass_yield": null,
+        "work_entries": 0,
+        "evidence_added": 0,
+        "reviews_given": {
+          "approve": 0,
+          "reject": 0,
+          "comment": 0
+        },
+        "approvals_received": 0,
+        "rejections_received": 0,
+        "deviations": 0,
+        "activity": 11,
+        "by_version": {}
+      },
+      {
+        "id": "marketing-director",
+        "changes": 0,
+        "decided": 0,
+        "first_pass": 0,
+        "first_pass_yield": null,
+        "work_entries": 0,
+        "evidence_added": 4,
+        "reviews_given": {
+          "approve": 0,
+          "reject": 0,
+          "comment": 0
+        },
+        "approvals_received": 0,
+        "rejections_received": 0,
+        "deviations": 0,
+        "activity": 11,
+        "by_version": {}
+      },
+      {
+        "id": "eng-director",
+        "changes": 0,
+        "decided": 0,
+        "first_pass": 0,
+        "first_pass_yield": null,
+        "work_entries": 0,
+        "evidence_added": 0,
+        "reviews_given": {
+          "approve": 0,
+          "reject": 0,
+          "comment": 0
+        },
+        "approvals_received": 0,
+        "rejections_received": 0,
+        "deviations": 0,
+        "activity": 10,
+        "by_version": {}
+      },
+      {
+        "id": "risk-analyst",
+        "changes": 0,
+        "decided": 0,
+        "first_pass": 0,
+        "first_pass_yield": null,
+        "work_entries": 0,
+        "evidence_added": 0,
+        "reviews_given": {
+          "approve": 0,
+          "reject": 0,
+          "comment": 0
+        },
+        "approvals_received": 0,
+        "rejections_received": 0,
+        "deviations": 0,
+        "activity": 8,
+        "by_version": {}
+      },
+      {
+        "id": "test-engineer",
+        "changes": 0,
+        "decided": 0,
+        "first_pass": 0,
+        "first_pass_yield": null,
+        "work_entries": 0,
+        "evidence_added": 8,
+        "reviews_given": {
+          "approve": 0,
+          "reject": 0,
+          "comment": 0
+        },
+        "approvals_received": 0,
+        "rejections_received": 0,
+        "deviations": 1,
+        "activity": 8,
+        "by_version": {}
+      },
+      {
+        "id": "skeptic",
+        "changes": 0,
+        "decided": 0,
+        "first_pass": 0,
+        "first_pass_yield": null,
+        "work_entries": 0,
+        "evidence_added": 0,
+        "reviews_given": {
+          "approve": 5,
+          "reject": 2,
+          "comment": 0
+        },
+        "approvals_received": 0,
+        "rejections_received": 0,
+        "deviations": 0,
+        "activity": 8,
+        "by_version": {}
+      },
+      {
+        "id": "implementer",
+        "changes": 5,
+        "decided": 3,
+        "first_pass": 2,
+        "first_pass_yield": 66.7,
+        "work_entries": 7,
+        "evidence_added": 0,
+        "reviews_given": {
+          "approve": 0,
+          "reject": 0,
+          "comment": 0
+        },
+        "approvals_received": 4,
+        "rejections_received": 2,
+        "deviations": 0,
+        "activity": 7,
+        "by_version": {
+          "1.0.0": {
+            "changes": 5,
+            "decided": 3,
+            "first_pass": 2,
+            "rejected": 2
+          }
+        }
+      },
+      {
+        "id": "quality-director",
+        "changes": 1,
+        "decided": 1,
+        "first_pass": 1,
+        "first_pass_yield": 100,
+        "work_entries": 1,
+        "evidence_added": 0,
+        "reviews_given": {
+          "approve": 0,
+          "reject": 0,
+          "comment": 0
+        },
+        "approvals_received": 1,
+        "rejections_received": 0,
+        "deviations": 0,
+        "activity": 5,
+        "by_version": {
+          "1.0.0": {
+            "changes": 1,
+            "decided": 1,
+            "first_pass": 1,
+            "rejected": 0
+          }
+        }
+      },
+      {
+        "id": "content-writer",
+        "changes": 2,
+        "decided": 1,
+        "first_pass": 0,
+        "first_pass_yield": 0,
+        "work_entries": 4,
+        "evidence_added": 0,
+        "reviews_given": {
+          "approve": 0,
+          "reject": 0,
+          "comment": 0
+        },
+        "approvals_received": 3,
+        "rejections_received": 2,
+        "deviations": 0,
+        "activity": 4,
+        "by_version": {
+          "1.0.0": {
+            "changes": 1,
+            "decided": 1,
+            "first_pass": 0,
+            "rejected": 2
+          },
+          "1.1.0": {
+            "changes": 1,
+            "decided": 0,
+            "first_pass": 0,
+            "rejected": 0
+          }
+        }
+      },
+      {
+        "id": "fact-checker",
+        "changes": 0,
+        "decided": 0,
+        "first_pass": 0,
+        "first_pass_yield": null,
+        "work_entries": 0,
+        "evidence_added": 0,
+        "reviews_given": {
+          "approve": 3,
+          "reject": 1,
+          "comment": 0
+        },
+        "approvals_received": 0,
+        "rejections_received": 0,
+        "deviations": 0,
+        "activity": 4,
+        "by_version": {}
+      },
+      {
+        "id": "crm-director",
+        "changes": 0,
+        "decided": 0,
+        "first_pass": 0,
+        "first_pass_yield": null,
+        "work_entries": 0,
+        "evidence_added": 0,
+        "reviews_given": {
+          "approve": 0,
+          "reject": 0,
+          "comment": 0
+        },
+        "approvals_received": 0,
+        "rejections_received": 0,
+        "deviations": 0,
+        "activity": 2,
+        "by_version": {}
+      }
+    ],
+    "humans": [
+      {
+        "id": "ana",
+        "name": "Ana Rivera",
+        "signatures": 15,
+        "by_meaning": {
+          "approval": 6,
+          "requirements-approval": 8,
+          "rejection": 1
+        },
+        "attestations": 6,
+        "changes": 8,
+        "median_hours_to_sign": 0
+      },
+      {
+        "id": "luis",
+        "name": "Luis Ortiz",
+        "signatures": 5,
+        "by_meaning": {
+          "approval": 5,
+          "requirements-approval": 0,
+          "rejection": 0
+        },
+        "attestations": 0,
+        "changes": 5,
+        "median_hours_to_sign": 24
+      }
+    ]
+  },
+  "allocation": {
+    "unit": "tokens",
+    "weeks": [
+      {
+        "key": "2026-W02",
+        "start": "2026-01-05",
+        "departments": {
+          "executive": {
+            "tokens": 72000,
+            "runs": 3,
+            "activity": 0
+          },
+          "marketing": {
+            "tokens": 120000,
+            "runs": 6,
+            "activity": 0
+          },
+          "crm": {
+            "tokens": 48000,
+            "runs": 6,
+            "activity": 0
+          },
+          "engineering": {
+            "tokens": 1776001,
+            "runs": 12,
+            "activity": 6
+          },
+          "quality": {
+            "tokens": 383999,
+            "runs": 12,
+            "activity": 2
+          }
+        },
+        "agents": {
+          "chief-of-staff": {
+            "tokens": 72000,
+            "runs": 3,
+            "activity": 0
+          },
+          "content-writer": {
+            "tokens": 48000,
+            "runs": 3,
+            "activity": 0
+          },
+          "crm-director": {
+            "tokens": 28800,
+            "runs": 3,
+            "activity": 0
+          },
+          "eng-director": {
+            "tokens": 592000,
+            "runs": 3,
+            "activity": 2
+          },
+          "fact-checker": {
+            "tokens": 85333,
+            "runs": 3,
+            "activity": 0
+          },
+          "implementer": {
+            "tokens": 394667,
+            "runs": 3,
+            "activity": 1
+          },
+          "marketing-director": {
+            "tokens": 72000,
+            "runs": 3,
+            "activity": 0
+          },
+          "outreach-specialist": {
+            "tokens": 19200,
+            "runs": 3,
+            "activity": 0
+          },
+          "quality-director": {
+            "tokens": 128000,
+            "runs": 3,
+            "activity": 0
+          },
+          "requirements-analyst": {
+            "tokens": 394667,
+            "runs": 3,
+            "activity": 2
+          },
+          "risk-analyst": {
+            "tokens": 85333,
+            "runs": 3,
+            "activity": 1
+          },
+          "skeptic": {
+            "tokens": 85333,
+            "runs": 3,
+            "activity": 1
+          },
+          "test-engineer": {
+            "tokens": 394667,
+            "runs": 3,
+            "activity": 1
+          }
+        }
+      },
+      {
+        "key": "2026-W03",
+        "start": "2026-01-12",
+        "departments": {
+          "executive": {
+            "tokens": 74667,
+            "runs": 4,
+            "activity": 0
+          },
+          "marketing": {
+            "tokens": 200000,
+            "runs": 8,
+            "activity": 0
+          },
+          "crm": {
+            "tokens": 82667,
+            "runs": 8,
+            "activity": 0
+          },
+          "engineering": {
+            "tokens": 1664001,
+            "runs": 16,
+            "activity": 8
+          },
+          "quality": {
+            "tokens": 378666,
+            "runs": 16,
+            "activity": 3
+          }
+        },
+        "agents": {
+          "chief-of-staff": {
+            "tokens": 74667,
+            "runs": 4,
+            "activity": 0
+          },
+          "content-writer": {
+            "tokens": 80000,
+            "runs": 4,
+            "activity": 0
+          },
+          "crm-director": {
+            "tokens": 49600,
+            "runs": 4,
+            "activity": 0
+          },
+          "eng-director": {
+            "tokens": 554667,
+            "runs": 4,
+            "activity": 2
+          },
+          "fact-checker": {
+            "tokens": 84148,
+            "runs": 4,
+            "activity": 0
+          },
+          "implementer": {
+            "tokens": 369778,
+            "runs": 4,
+            "activity": 2
+          },
+          "marketing-director": {
+            "tokens": 120000,
+            "runs": 4,
+            "activity": 0
+          },
+          "outreach-specialist": {
+            "tokens": 33067,
+            "runs": 4,
+            "activity": 0
+          },
+          "quality-director": {
+            "tokens": 126222,
+            "runs": 4,
+            "activity": 0
+          },
+          "requirements-analyst": {
+            "tokens": 369778,
+            "runs": 4,
+            "activity": 2
+          },
+          "risk-analyst": {
+            "tokens": 84148,
+            "runs": 4,
+            "activity": 1
+          },
+          "skeptic": {
+            "tokens": 84148,
+            "runs": 4,
+            "activity": 2
+          },
+          "test-engineer": {
+            "tokens": 369778,
+            "runs": 4,
+            "activity": 2
+          }
+        }
+      },
+      {
+        "key": "2026-W04",
+        "start": "2026-01-19",
+        "departments": {
+          "executive": {
+            "tokens": 77333,
+            "runs": 5,
+            "activity": 0
+          },
+          "marketing": {
+            "tokens": 280000,
+            "runs": 10,
+            "activity": 0
+          },
+          "crm": {
+            "tokens": 117333,
+            "runs": 10,
+            "activity": 0
+          },
+          "engineering": {
+            "tokens": 1552000,
+            "runs": 20,
+            "activity": 8
+          },
+          "quality": {
+            "tokens": 373333,
+            "runs": 20,
+            "activity": 2
+          }
+        },
+        "agents": {
+          "chief-of-staff": {
+            "tokens": 77333,
+            "runs": 5,
+            "activity": 0
+          },
+          "content-writer": {
+            "tokens": 112000,
+            "runs": 5,
+            "activity": 0
+          },
+          "crm-director": {
+            "tokens": 70400,
+            "runs": 5,
+            "activity": 0
+          },
+          "eng-director": {
+            "tokens": 517333,
+            "runs": 5,
+            "activity": 2
+          },
+          "fact-checker": {
+            "tokens": 82963,
+            "runs": 5,
+            "activity": 0
+          },
+          "implementer": {
+            "tokens": 344889,
+            "runs": 5,
+            "activity": 2
+          },
+          "marketing-director": {
+            "tokens": 168000,
+            "runs": 5,
+            "activity": 0
+          },
+          "outreach-specialist": {
+            "tokens": 46933,
+            "runs": 5,
+            "activity": 0
+          },
+          "quality-director": {
+            "tokens": 124444,
+            "runs": 5,
+            "activity": 0
+          },
+          "requirements-analyst": {
+            "tokens": 344889,
+            "runs": 5,
+            "activity": 2
+          },
+          "risk-analyst": {
+            "tokens": 82963,
+            "runs": 5,
+            "activity": 1
+          },
+          "skeptic": {
+            "tokens": 82963,
+            "runs": 5,
+            "activity": 1
+          },
+          "test-engineer": {
+            "tokens": 344889,
+            "runs": 5,
+            "activity": 2
+          }
+        }
+      },
+      {
+        "key": "2026-W05",
+        "start": "2026-01-26",
+        "departments": {
+          "executive": {
+            "tokens": 80000,
+            "runs": 3,
+            "activity": 0
+          },
+          "marketing": {
+            "tokens": 360000,
+            "runs": 6,
+            "activity": 10
+          },
+          "crm": {
+            "tokens": 152000,
+            "runs": 6,
+            "activity": 0
+          },
+          "engineering": {
+            "tokens": 1440000,
+            "runs": 12,
+            "activity": 0
+          },
+          "quality": {
+            "tokens": 368001,
+            "runs": 12,
+            "activity": 4
+          }
+        },
+        "agents": {
+          "chief-of-staff": {
+            "tokens": 80000,
+            "runs": 3,
+            "activity": 0
+          },
+          "content-writer": {
+            "tokens": 144000,
+            "runs": 3,
+            "activity": 3
+          },
+          "crm-director": {
+            "tokens": 91200,
+            "runs": 3,
+            "activity": 0
+          },
+          "eng-director": {
+            "tokens": 480000,
+            "runs": 3,
+            "activity": 0
+          },
+          "fact-checker": {
+            "tokens": 81778,
+            "runs": 3,
+            "activity": 3
+          },
+          "implementer": {
+            "tokens": 320000,
+            "runs": 3,
+            "activity": 0
+          },
+          "marketing-director": {
+            "tokens": 216000,
+            "runs": 3,
+            "activity": 7
+          },
+          "outreach-specialist": {
+            "tokens": 60800,
+            "runs": 3,
+            "activity": 0
+          },
+          "quality-director": {
+            "tokens": 122667,
+            "runs": 3,
+            "activity": 0
+          },
+          "requirements-analyst": {
+            "tokens": 320000,
+            "runs": 3,
+            "activity": 0
+          },
+          "risk-analyst": {
+            "tokens": 81778,
+            "runs": 3,
+            "activity": 1
+          },
+          "skeptic": {
+            "tokens": 81778,
+            "runs": 3,
+            "activity": 0
+          },
+          "test-engineer": {
+            "tokens": 320000,
+            "runs": 3,
+            "activity": 0
+          }
+        }
+      },
+      {
+        "key": "2026-W06",
+        "start": "2026-02-02",
+        "departments": {
+          "executive": {
+            "tokens": 82667,
+            "runs": 4,
+            "activity": 0
+          },
+          "marketing": {
+            "tokens": 440000,
+            "runs": 8,
+            "activity": 0
+          },
+          "crm": {
+            "tokens": 186667,
+            "runs": 8,
+            "activity": 0
+          },
+          "engineering": {
+            "tokens": 1328000,
+            "runs": 16,
+            "activity": 6
+          },
+          "quality": {
+            "tokens": 362668,
+            "runs": 16,
+            "activity": 10
+          }
+        },
+        "agents": {
+          "chief-of-staff": {
+            "tokens": 82667,
+            "runs": 4,
+            "activity": 0
+          },
+          "content-writer": {
+            "tokens": 176000,
+            "runs": 4,
+            "activity": 0
+          },
+          "crm-director": {
+            "tokens": 112000,
+            "runs": 4,
+            "activity": 0
+          },
+          "eng-director": {
+            "tokens": 442667,
+            "runs": 4,
+            "activity": 2
+          },
+          "fact-checker": {
+            "tokens": 80593,
+            "runs": 4,
+            "activity": 0
+          },
+          "implementer": {
+            "tokens": 295111,
+            "runs": 4,
+            "activity": 1
+          },
+          "marketing-director": {
+            "tokens": 264000,
+            "runs": 4,
+            "activity": 0
+          },
+          "outreach-specialist": {
+            "tokens": 74667,
+            "runs": 4,
+            "activity": 0
+          },
+          "quality-director": {
+            "tokens": 120889,
+            "runs": 4,
+            "activity": 5
+          },
+          "requirements-analyst": {
+            "tokens": 295111,
+            "runs": 4,
+            "activity": 1
+          },
+          "risk-analyst": {
+            "tokens": 80593,
+            "runs": 4,
+            "activity": 2
+          },
+          "skeptic": {
+            "tokens": 80593,
+            "runs": 4,
+            "activity": 3
+          },
+          "test-engineer": {
+            "tokens": 295111,
+            "runs": 4,
+            "activity": 2
+          }
+        }
+      },
+      {
+        "key": "2026-W07",
+        "start": "2026-02-09",
+        "departments": {
+          "executive": {
+            "tokens": 85333,
+            "runs": 5,
+            "activity": 0
+          },
+          "marketing": {
+            "tokens": 520000,
+            "runs": 10,
+            "activity": 5
+          },
+          "crm": {
+            "tokens": 221333,
+            "runs": 10,
+            "activity": 2
+          },
+          "engineering": {
+            "tokens": 1215999,
+            "runs": 20,
+            "activity": 3
+          },
+          "quality": {
+            "tokens": 357332,
+            "runs": 20,
+            "activity": 2
+          }
+        },
+        "agents": {
+          "chief-of-staff": {
+            "tokens": 85333,
+            "runs": 5,
+            "activity": 0
+          },
+          "content-writer": {
+            "tokens": 208000,
+            "runs": 5,
+            "activity": 1
+          },
+          "crm-director": {
+            "tokens": 132800,
+            "runs": 5,
+            "activity": 2
+          },
+          "eng-director": {
+            "tokens": 405333,
+            "runs": 5,
+            "activity": 1
+          },
+          "fact-checker": {
+            "tokens": 79407,
+            "runs": 5,
+            "activity": 1
+          },
+          "implementer": {
+            "tokens": 270222,
+            "runs": 5,
+            "activity": 0
+          },
+          "marketing-director": {
+            "tokens": 312000,
+            "runs": 5,
+            "activity": 4
+          },
+          "outreach-specialist": {
+            "tokens": 88533,
+            "runs": 5,
+            "activity": 0
+          },
+          "quality-director": {
+            "tokens": 119111,
+            "runs": 5,
+            "activity": 0
+          },
+          "requirements-analyst": {
+            "tokens": 270222,
+            "runs": 5,
+            "activity": 2
+          },
+          "risk-analyst": {
+            "tokens": 79407,
+            "runs": 5,
+            "activity": 1
+          },
+          "skeptic": {
+            "tokens": 79407,
+            "runs": 5,
+            "activity": 0
+          },
+          "test-engineer": {
+            "tokens": 270222,
+            "runs": 5,
+            "activity": 0
+          }
+        }
+      },
+      {
+        "key": "2026-W08",
+        "start": "2026-02-16",
+        "departments": {
+          "executive": {
+            "tokens": 88000,
+            "runs": 3,
+            "activity": 0
+          },
+          "marketing": {
+            "tokens": 600000,
+            "runs": 6,
+            "activity": 0
+          },
+          "crm": {
+            "tokens": 256000,
+            "runs": 6,
+            "activity": 0
+          },
+          "engineering": {
+            "tokens": 1103999,
+            "runs": 12,
+            "activity": 5
+          },
+          "quality": {
+            "tokens": 351999,
+            "runs": 12,
+            "activity": 2
+          }
+        },
+        "agents": {
+          "chief-of-staff": {
+            "tokens": 88000,
+            "runs": 3,
+            "activity": 0
+          },
+          "content-writer": {
+            "tokens": 240000,
+            "runs": 3,
+            "activity": 0
+          },
+          "crm-director": {
+            "tokens": 153600,
+            "runs": 3,
+            "activity": 0
+          },
+          "eng-director": {
+            "tokens": 368000,
+            "runs": 3,
+            "activity": 1
+          },
+          "fact-checker": {
+            "tokens": 78222,
+            "runs": 3,
+            "activity": 0
+          },
+          "implementer": {
+            "tokens": 245333,
+            "runs": 3,
+            "activity": 1
+          },
+          "marketing-director": {
+            "tokens": 360000,
+            "runs": 3,
+            "activity": 0
+          },
+          "outreach-specialist": {
+            "tokens": 102400,
+            "runs": 3,
+            "activity": 0
+          },
+          "quality-director": {
+            "tokens": 117333,
+            "runs": 3,
+            "activity": 0
+          },
+          "requirements-analyst": {
+            "tokens": 245333,
+            "runs": 3,
+            "activity": 2
+          },
+          "risk-analyst": {
+            "tokens": 78222,
+            "runs": 3,
+            "activity": 1
+          },
+          "skeptic": {
+            "tokens": 78222,
+            "runs": 3,
+            "activity": 1
+          },
+          "test-engineer": {
+            "tokens": 245333,
+            "runs": 3,
+            "activity": 1
+          }
+        }
+      },
+      {
+        "key": "2026-W09",
+        "start": "2026-02-23",
+        "departments": {
+          "executive": {
+            "tokens": 90667,
+            "runs": 4,
+            "activity": 0
+          },
+          "marketing": {
+            "tokens": 680000,
+            "runs": 8,
+            "activity": 0
+          },
+          "crm": {
+            "tokens": 290667,
+            "runs": 8,
+            "activity": 0
+          },
+          "engineering": {
+            "tokens": 991999,
+            "runs": 16,
+            "activity": 0
+          },
+          "quality": {
+            "tokens": 346667,
+            "runs": 16,
+            "activity": 0
+          }
+        },
+        "agents": {
+          "chief-of-staff": {
+            "tokens": 90667,
+            "runs": 4,
+            "activity": 0
+          },
+          "content-writer": {
+            "tokens": 272000,
+            "runs": 4,
+            "activity": 0
+          },
+          "crm-director": {
+            "tokens": 174400,
+            "runs": 4,
+            "activity": 0
+          },
+          "eng-director": {
+            "tokens": 330667,
+            "runs": 4,
+            "activity": 0
+          },
+          "fact-checker": {
+            "tokens": 77037,
+            "runs": 4,
+            "activity": 0
+          },
+          "implementer": {
+            "tokens": 220444,
+            "runs": 4,
+            "activity": 0
+          },
+          "marketing-director": {
+            "tokens": 408000,
+            "runs": 4,
+            "activity": 0
+          },
+          "outreach-specialist": {
+            "tokens": 116267,
+            "runs": 4,
+            "activity": 0
+          },
+          "quality-director": {
+            "tokens": 115556,
+            "runs": 4,
+            "activity": 0
+          },
+          "requirements-analyst": {
+            "tokens": 220444,
+            "runs": 4,
+            "activity": 0
+          },
+          "risk-analyst": {
+            "tokens": 77037,
+            "runs": 4,
+            "activity": 0
+          },
+          "skeptic": {
+            "tokens": 77037,
+            "runs": 4,
+            "activity": 0
+          },
+          "test-engineer": {
+            "tokens": 220444,
+            "runs": 4,
+            "activity": 0
+          }
+        }
+      },
+      {
+        "key": "2026-W10",
+        "start": "2026-03-02",
+        "departments": {
+          "executive": {
+            "tokens": 93333,
+            "runs": 5,
+            "activity": 0
+          },
+          "marketing": {
+            "tokens": 760000,
+            "runs": 10,
+            "activity": 0
+          },
+          "crm": {
+            "tokens": 325333,
+            "runs": 10,
+            "activity": 0
+          },
+          "engineering": {
+            "tokens": 880001,
+            "runs": 20,
+            "activity": 0
+          },
+          "quality": {
+            "tokens": 341334,
+            "runs": 20,
+            "activity": 0
+          }
+        },
+        "agents": {
+          "chief-of-staff": {
+            "tokens": 93333,
+            "runs": 5,
+            "activity": 0
+          },
+          "content-writer": {
+            "tokens": 304000,
+            "runs": 5,
+            "activity": 0
+          },
+          "crm-director": {
+            "tokens": 195200,
+            "runs": 5,
+            "activity": 0
+          },
+          "eng-director": {
+            "tokens": 293333,
+            "runs": 5,
+            "activity": 0
+          },
+          "fact-checker": {
+            "tokens": 75852,
+            "runs": 5,
+            "activity": 0
+          },
+          "implementer": {
+            "tokens": 195556,
+            "runs": 5,
+            "activity": 0
+          },
+          "marketing-director": {
+            "tokens": 456000,
+            "runs": 5,
+            "activity": 0
+          },
+          "outreach-specialist": {
+            "tokens": 130133,
+            "runs": 5,
+            "activity": 0
+          },
+          "quality-director": {
+            "tokens": 113778,
+            "runs": 5,
+            "activity": 0
+          },
+          "requirements-analyst": {
+            "tokens": 195556,
+            "runs": 5,
+            "activity": 0
+          },
+          "risk-analyst": {
+            "tokens": 75852,
+            "runs": 5,
+            "activity": 0
+          },
+          "skeptic": {
+            "tokens": 75852,
+            "runs": 5,
+            "activity": 0
+          },
+          "test-engineer": {
+            "tokens": 195556,
+            "runs": 5,
+            "activity": 0
+          }
+        }
+      },
+      {
+        "key": "2026-W11",
+        "start": "2026-03-09",
+        "departments": {
+          "executive": {
+            "tokens": 96000,
+            "runs": 3,
+            "activity": 0
+          },
+          "marketing": {
+            "tokens": 840000,
+            "runs": 6,
+            "activity": 0
+          },
+          "crm": {
+            "tokens": 360000,
+            "runs": 6,
+            "activity": 0
+          },
+          "engineering": {
+            "tokens": 768001,
+            "runs": 12,
+            "activity": 0
+          },
+          "quality": {
+            "tokens": 336001,
+            "runs": 12,
+            "activity": 0
+          }
+        },
+        "agents": {
+          "chief-of-staff": {
+            "tokens": 96000,
+            "runs": 3,
+            "activity": 0
+          },
+          "content-writer": {
+            "tokens": 336000,
+            "runs": 3,
+            "activity": 0
+          },
+          "crm-director": {
+            "tokens": 216000,
+            "runs": 3,
+            "activity": 0
+          },
+          "eng-director": {
+            "tokens": 256000,
+            "runs": 3,
+            "activity": 0
+          },
+          "fact-checker": {
+            "tokens": 74667,
+            "runs": 3,
+            "activity": 0
+          },
+          "implementer": {
+            "tokens": 170667,
+            "runs": 3,
+            "activity": 0
+          },
+          "marketing-director": {
+            "tokens": 504000,
+            "runs": 3,
+            "activity": 0
+          },
+          "outreach-specialist": {
+            "tokens": 144000,
+            "runs": 3,
+            "activity": 0
+          },
+          "quality-director": {
+            "tokens": 112000,
+            "runs": 3,
+            "activity": 0
+          },
+          "requirements-analyst": {
+            "tokens": 170667,
+            "runs": 3,
+            "activity": 0
+          },
+          "risk-analyst": {
+            "tokens": 74667,
+            "runs": 3,
+            "activity": 0
+          },
+          "skeptic": {
+            "tokens": 74667,
+            "runs": 3,
+            "activity": 0
+          },
+          "test-engineer": {
+            "tokens": 170667,
+            "runs": 3,
+            "activity": 0
+          }
+        }
+      }
+    ],
+    "totals": {
+      "departments": {
+        "executive": {
+          "tokens": 840000,
+          "runs": 39,
+          "activity": 0
+        },
+        "marketing": {
+          "tokens": 4800000,
+          "runs": 78,
+          "activity": 15
+        },
+        "crm": {
+          "tokens": 2040000,
+          "runs": 78,
+          "activity": 2
+        },
+        "engineering": {
+          "tokens": 12720001,
+          "runs": 156,
+          "activity": 36
+        },
+        "quality": {
+          "tokens": 3600000,
+          "runs": 156,
+          "activity": 25
+        }
+      },
+      "agents": {
+        "chief-of-staff": {
+          "tokens": 840000,
+          "runs": 39,
+          "activity": 0
+        },
+        "content-writer": {
+          "tokens": 1920000,
+          "runs": 39,
+          "activity": 4
+        },
+        "crm-director": {
+          "tokens": 1224000,
+          "runs": 39,
+          "activity": 2
+        },
+        "eng-director": {
+          "tokens": 4240000,
+          "runs": 39,
+          "activity": 10
+        },
+        "fact-checker": {
+          "tokens": 800000,
+          "runs": 39,
+          "activity": 4
+        },
+        "implementer": {
+          "tokens": 2826667,
+          "runs": 39,
+          "activity": 7
+        },
+        "marketing-director": {
+          "tokens": 2880000,
+          "runs": 39,
+          "activity": 11
+        },
+        "outreach-specialist": {
+          "tokens": 816000,
+          "runs": 39,
+          "activity": 0
+        },
+        "quality-director": {
+          "tokens": 1200000,
+          "runs": 39,
+          "activity": 5
+        },
+        "requirements-analyst": {
+          "tokens": 2826667,
+          "runs": 39,
+          "activity": 11
+        },
+        "risk-analyst": {
+          "tokens": 800000,
+          "runs": 39,
+          "activity": 8
+        },
+        "skeptic": {
+          "tokens": 800000,
+          "runs": 39,
+          "activity": 8
+        },
+        "test-engineer": {
+          "tokens": 2826667,
+          "runs": 39,
+          "activity": 8
+        }
+      }
+    },
+    "department_order": [
+      "executive",
+      "engineering",
+      "quality",
+      "marketing",
+      "crm"
+    ]
+  },
+  "critique": [
+    {
+      "level": "warn",
+      "title": "A lot of effort goes into rework",
+      "text": "41% of recorded activity is on changes that were rejected at least once (3 of 10). Look at the agent scorecards: the step before the rejection is where the instructions need work."
+    },
+    {
+      "level": "warn",
+      "title": "Changes are waiting on a human",
+      "text": "CR-0006, CR-0007 have been ready for a signature for more than 3 days. The agents are idle on these until someone signs or rejects."
+    },
+    {
+      "level": "info",
+      "title": "How the effort moved",
+      "text": "Engineering went from 69.3% to 36.7%; Marketing went from 8.3% to 31.7%; CRM went from 3.4% to 13.6% between the first and last 3 weeks."
+    }
+  ],
+  "workflows": [],
+  "signers": [
+    {
+      "id": "ana",
+      "name": "Ana Rivera",
+      "roles": [
+        "owner"
+      ],
+      "status": "active",
+      "has_ssh_key": false,
+      "github": null
+    },
+    {
+      "id": "luis",
+      "name": "Luis Ortiz",
+      "roles": [
+        "quality"
+      ],
+      "status": "active",
+      "has_ssh_key": false,
+      "github": null
+    },
+    {
+      "id": "eva",
+      "name": "Eva Soto",
+      "roles": [
+        "owner",
+        "quality"
+      ],
+      "status": "active",
+      "has_ssh_key": false,
+      "github": null
+    }
+  ],
+  "tier_rank": 3
+}

@@ -1,0 +1,221 @@
+{
+  "schema": "frankenrepo.reference.v1",
+  "id": "21-cfr-11",
+  "title": "Electronic Records; Electronic Signatures",
+  "short": "21 CFR Part 11",
+  "publisher": "U.S. Food and Drug Administration",
+  "edition": "Current eCFR text (in force since 1997)",
+  "kind": "regulation",
+  "jurisdiction": "United States",
+  "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11",
+  "license": "U.S. federal regulation; public domain.",
+  "status": "current",
+  "clauses": [
+    {
+      "id": "21-cfr-11:11.10(a)",
+      "locator": "11.10(a)",
+      "title": "Controls for closed systems: validation",
+      "summary": "Systems are validated for accuracy, reliability and consistent intended performance, and can show when a record is invalid or altered.",
+      "url": "https://www.ecfr.gov/current/title-21/section-11.10",
+      "topics": [
+        "verification-validation",
+        "records"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Paragraph 11.10(a) read in the current text of 21 CFR 11.10 published by the Legal Information Institute; the paragraph has no title of its own, so the title here is our label.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.law.cornell.edu/cfr/text/21/11.10"
+      }
+    },
+    {
+      "id": "21-cfr-11:11.10(c)",
+      "locator": "11.10(c)",
+      "title": "Controls for closed systems: protection of records",
+      "summary": "Records are protected so they stay accurate and retrievable for as long as they must be kept.",
+      "url": "https://www.ecfr.gov/current/title-21/section-11.10",
+      "topics": [
+        "records"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Paragraph 11.10(c) read in the current text of 21 CFR 11.10 published by the Legal Information Institute; the paragraph has no title of its own, so the title here is our label.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.law.cornell.edu/cfr/text/21/11.10"
+      }
+    },
+    {
+      "id": "21-cfr-11:11.10(d)",
+      "locator": "11.10(d)",
+      "title": "Controls for closed systems: limiting system access",
+      "summary": "Only authorized individuals can get into the system.",
+      "url": "https://www.ecfr.gov/current/title-21/section-11.10",
+      "topics": [
+        "access-control",
+        "security"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Paragraph 11.10(d) read in the current text of 21 CFR 11.10 published by the Legal Information Institute; the paragraph has no title of its own, so the title here is our label.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.law.cornell.edu/cfr/text/21/11.10"
+      }
+    },
+    {
+      "id": "21-cfr-11:11.10(e)",
+      "locator": "11.10(e)",
+      "title": "Controls for closed systems: audit trails",
+      "summary": "Secure, computer-generated, time-stamped audit trails record who created, changed or deleted a record and when, without hiding earlier entries, and are kept as long as the records.",
+      "url": "https://www.ecfr.gov/current/title-21/section-11.10",
+      "topics": [
+        "audit-trail",
+        "records"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Paragraph 11.10(e) read in the current text of 21 CFR 11.10 published by the Legal Information Institute; the paragraph has no title of its own, so the title here is our label.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.law.cornell.edu/cfr/text/21/11.10"
+      }
+    },
+    {
+      "id": "21-cfr-11:11.10(f)",
+      "locator": "11.10(f)",
+      "title": "Controls for closed systems: operational system checks",
+      "summary": "The system enforces the permitted order of steps and events where order matters.",
+      "url": "https://www.ecfr.gov/current/title-21/section-11.10",
+      "topics": [
+        "change-control",
+        "verification-validation"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Paragraph 11.10(f) read in the current text of 21 CFR 11.10 published by the Legal Information Institute; the paragraph has no title of its own, so the title here is our label.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.law.cornell.edu/cfr/text/21/11.10"
+      }
+    },
+    {
+      "id": "21-cfr-11:11.10(g)",
+      "locator": "11.10(g)",
+      "title": "Controls for closed systems: authority checks",
+      "summary": "The system checks that only authorized individuals can sign, use the system, change a record or perform an operation.",
+      "url": "https://www.ecfr.gov/current/title-21/section-11.10",
+      "topics": [
+        "access-control",
+        "e-signatures"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Paragraph 11.10(g) read in the current text of 21 CFR 11.10 published by the Legal Information Institute; the paragraph has no title of its own, so the title here is our label.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.law.cornell.edu/cfr/text/21/11.10"
+      }
+    },
+    {
+      "id": "21-cfr-11:11.10(k)",
+      "locator": "11.10(k)",
+      "title": "Controls for closed systems: control of system documentation",
+      "summary": "Documentation for operating and maintaining the system is controlled, and its changes are traced over time.",
+      "url": "https://www.ecfr.gov/current/title-21/section-11.10",
+      "topics": [
+        "documented-information",
+        "change-control"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Paragraph 11.10(k) read in the current text of 21 CFR 11.10 published by the Legal Information Institute; the paragraph has no title of its own, so the title here is our label.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.law.cornell.edu/cfr/text/21/11.10"
+      }
+    },
+    {
+      "id": "21-cfr-11:11.50",
+      "locator": "11.50",
+      "title": "Signature manifestations",
+      "summary": "A signed electronic record shows the signer's printed name, when it was signed, and what the signature means, including in any human-readable form of the record.",
+      "url": "https://www.ecfr.gov/current/title-21/section-11.50",
+      "topics": [
+        "e-signatures"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the current text of 21 CFR 11.50 published by the Legal Information Institute (eCFR refuses automated reads).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.law.cornell.edu/cfr/text/21/11.50"
+      }
+    },
+    {
+      "id": "21-cfr-11:11.70",
+      "locator": "11.70",
+      "title": "Signature/record linking",
+      "summary": "Signatures are linked to their records so they cannot be removed, copied or moved to falsify another record.",
+      "url": "https://www.ecfr.gov/current/title-21/section-11.70",
+      "topics": [
+        "e-signatures",
+        "records"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the current text of 21 CFR 11.70 published by the Legal Information Institute (eCFR refuses automated reads).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.law.cornell.edu/cfr/text/21/11.70"
+      }
+    },
+    {
+      "id": "21-cfr-11:11.100",
+      "locator": "11.100",
+      "title": "General requirements",
+      "summary": "Each electronic signature belongs to one person, is never reused by or given to another, and the person's identity is confirmed before it is issued.",
+      "url": "https://www.ecfr.gov/current/title-21/section-11.100",
+      "topics": [
+        "e-signatures"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the current text of 21 CFR 11.100 published by the Legal Information Institute (eCFR refuses automated reads).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.law.cornell.edu/cfr/text/21/11.100"
+      }
+    },
+    {
+      "id": "21-cfr-11:11.200",
+      "locator": "11.200",
+      "title": "Electronic signature components and controls",
+      "summary": "A non-biometric signature uses at least two distinct identification components, can only be used by its owner, and needs collusion of two or more people to misuse.",
+      "url": "https://www.ecfr.gov/current/title-21/section-11.200",
+      "topics": [
+        "e-signatures",
+        "access-control"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the current text of 21 CFR 11.200 published by the Legal Information Institute (eCFR refuses automated reads).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.law.cornell.edu/cfr/text/21/11.200"
+      }
+    }
+  ]
+}

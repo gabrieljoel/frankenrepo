@@ -1,0 +1,274 @@
+{
+  "schema": "frankenrepo.reference.v1",
+  "id": "iso-iec-42001-2023",
+  "title": "Information technology: Artificial intelligence: Management system",
+  "short": "ISO/IEC 42001",
+  "publisher": "ISO/IEC",
+  "edition": "2023 (first edition)",
+  "kind": "standard",
+  "jurisdiction": "international",
+  "url": "https://www.iso.org/standard/81230.html",
+  "license": "Copyrighted. Only locators, titles and our own summaries are kept here; read the licensed text for the requirement itself.",
+  "status": "current",
+  "clauses": [
+    {
+      "id": "iso-iec-42001-2023:5.3",
+      "locator": "5.3",
+      "title": "Roles, responsibilities and authorities",
+      "summary": "Top management assigns and communicates responsibility and authority for the AI management system and for reporting on how it performs.",
+      "url": "https://www.iso.org/standard/81230.html",
+      "topics": [
+        "roles"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Clause number and title compared with the table of contents in the official ISO/IEC 42001:2023 preview distributed through VDE Verlag.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf"
+      }
+    },
+    {
+      "id": "iso-iec-42001-2023:6.1.2",
+      "locator": "6.1.2",
+      "title": "AI risk assessment",
+      "summary": "Define and run a repeatable process to identify, analyse and evaluate the risks of the AI systems in scope.",
+      "url": "https://www.iso.org/standard/81230.html",
+      "topics": [
+        "ai-risk",
+        "risk"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Clause number and title compared with the table of contents in the official ISO/IEC 42001:2023 preview distributed through VDE Verlag.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf"
+      }
+    },
+    {
+      "id": "iso-iec-42001-2023:6.1.3",
+      "locator": "6.1.3",
+      "title": "AI risk treatment",
+      "summary": "Choose treatment options for the assessed AI risks, decide the controls that implement them, and keep the result as documented information.",
+      "url": "https://www.iso.org/standard/81230.html",
+      "topics": [
+        "ai-risk",
+        "risk"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Clause number and title compared with the table of contents in the official ISO/IEC 42001:2023 preview distributed through VDE Verlag.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf"
+      }
+    },
+    {
+      "id": "iso-iec-42001-2023:6.3",
+      "locator": "6.3",
+      "title": "Planning of changes",
+      "summary": "Changes to the AI management system are carried out in a planned way.",
+      "url": "https://www.iso.org/standard/81230.html",
+      "topics": [
+        "change-control"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Clause number and title compared with the table of contents in the official ISO/IEC 42001:2023 preview distributed through VDE Verlag.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf"
+      }
+    },
+    {
+      "id": "iso-iec-42001-2023:7.2",
+      "locator": "7.2",
+      "title": "Competence",
+      "summary": "Decide the competence needed by those whose work affects AI performance, make sure they have it, and keep evidence.",
+      "url": "https://www.iso.org/standard/81230.html",
+      "topics": [
+        "competence"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Clause number and title compared with the table of contents in the official ISO/IEC 42001:2023 preview distributed through VDE Verlag.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf"
+      }
+    },
+    {
+      "id": "iso-iec-42001-2023:7.3",
+      "locator": "7.3",
+      "title": "Awareness",
+      "summary": "People working under the organization know the AI policy, their contribution, and what follows from not conforming.",
+      "url": "https://www.iso.org/standard/81230.html",
+      "topics": [
+        "competence",
+        "roles"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Clause number and title compared with the table of contents in the official ISO/IEC 42001:2023 preview distributed through VDE Verlag.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf"
+      }
+    },
+    {
+      "id": "iso-iec-42001-2023:7.5",
+      "locator": "7.5",
+      "title": "Documented information",
+      "summary": "Create, update and control the documented information the AI management system needs, so it is available and protected.",
+      "url": "https://www.iso.org/standard/81230.html",
+      "topics": [
+        "documented-information",
+        "records"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Clause number and title compared with the table of contents in the official ISO/IEC 42001:2023 preview distributed through VDE Verlag.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf"
+      }
+    },
+    {
+      "id": "iso-iec-42001-2023:8.2",
+      "locator": "8.2",
+      "title": "AI risk assessment",
+      "summary": "Run the AI risk assessment at planned intervals and when significant changes are proposed or occur, and keep the results.",
+      "url": "https://www.iso.org/standard/81230.html",
+      "topics": [
+        "ai-risk",
+        "risk"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Clause number and title compared with the table of contents in the official ISO/IEC 42001:2023 preview distributed through VDE Verlag.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf"
+      }
+    },
+    {
+      "id": "iso-iec-42001-2023:9.1",
+      "locator": "9.1",
+      "title": "Monitoring, measurement, analysis and evaluation",
+      "summary": "Decide what to monitor and measure about the AI management system, and evaluate its performance and effectiveness.",
+      "url": "https://www.iso.org/standard/81230.html",
+      "topics": [
+        "periodic-review",
+        "logging"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Clause number and title compared with the table of contents in the official ISO/IEC 42001:2023 preview distributed through VDE Verlag.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf"
+      }
+    },
+    {
+      "id": "iso-iec-42001-2023:9.2",
+      "locator": "9.2",
+      "title": "Internal audit",
+      "summary": "Audit the AI management system at planned intervals under an audit programme, and keep the results.",
+      "url": "https://www.iso.org/standard/81230.html",
+      "topics": [
+        "internal-audit"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Clause number and title compared with the table of contents in the official ISO/IEC 42001:2023 preview distributed through VDE Verlag.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf"
+      }
+    },
+    {
+      "id": "iso-iec-42001-2023:9.3",
+      "locator": "9.3",
+      "title": "Management review",
+      "summary": "Top management reviews the AI management system at planned intervals, on set inputs, and records the results.",
+      "url": "https://www.iso.org/standard/81230.html",
+      "topics": [
+        "management-review"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Clause number and title compared with the table of contents in the official ISO/IEC 42001:2023 preview distributed through VDE Verlag.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf"
+      }
+    },
+    {
+      "id": "iso-iec-42001-2023:10.2",
+      "locator": "10.2",
+      "title": "Nonconformity and corrective action",
+      "summary": "React to a nonconformity, find its cause, take corrective action, check that it worked, and keep records.",
+      "url": "https://www.iso.org/standard/81230.html",
+      "topics": [
+        "deviations-capa"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Clause number and title compared with the table of contents in the official ISO/IEC 42001:2023 preview distributed through VDE Verlag.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec42001%7Bed1.0%7Den.pdf"
+      }
+    },
+    {
+      "id": "iso-iec-42001-2023:A.6.2.8",
+      "locator": "A.6.2.8",
+      "title": "AI system recording of event logs",
+      "summary": "Decide at which life cycle phases event logging is enabled for an AI system, at least while it is in use.",
+      "url": "https://www.iso.org/standard/81230.html",
+      "topics": [
+        "logging",
+        "audit-trail"
+      ],
+      "verification": {
+        "status": "unverified",
+        "reason": "Annex A control titles are not in the public preview, and the public secondary listings found disagree on this title. Check against the licensed text.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://opensecurityarchitecture.org/frameworks/iso-42001-2023"
+      }
+    },
+    {
+      "id": "iso-iec-42001-2023:A.9",
+      "locator": "A.9",
+      "title": "Use of AI systems",
+      "summary": "Control objectives for using AI systems responsibly and as intended inside the organization.",
+      "url": "https://www.iso.org/standard/81230.html",
+      "topics": [
+        "human-oversight"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Annex A group number and title compared with the ISO/IEC 42001 Annex A index published by ISMS.online; the official preview lists Annex A only as a whole.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.isms.online/iso-42001/"
+      }
+    }
+  ]
+}

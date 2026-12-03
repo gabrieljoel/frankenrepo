@@ -1,0 +1,39 @@
+{
+  "schema": "frankenrepo.project.v1",
+  "name": "frankenrepo",
+  "title": "frankenrepo",
+  "description": "A repo skeleton for work that agents do and humans sign for: a QMS, an LLM wiki, an org of agents, workflows and code in one place.",
+  "type": "governance-template",
+  "tier": "T2",
+  "classification": {
+    "regime": "none",
+    "data": "public",
+    "impact": "legal-or-contractual",
+    "ai_autonomy": "acts-with-approval"
+  },
+  "stage": "build",
+  "owners": [],
+  "governed": [
+    "code/**",
+    "org/**",
+    "workflows/**",
+    "tools/**",
+    "qms/README.md",
+    "qms/project.json",
+    "qms/taxonomy.json",
+    "qms/controls.json",
+    "qms/signers.json",
+    "qms/procedures/**",
+    "qms/references/**",
+    ".claude/**",
+    ".github/**",
+    "CLAUDE.md",
+    "README.md",
+    "package.json",
+    "franken",
+    ".gitattributes",
+    ".gitignore"
+  ],
+  "demo": false,
+  "template": { "name": "frankenrepo", "version": "0.1.0" }
+}

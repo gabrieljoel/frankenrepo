@@ -1,0 +1,89 @@
+{
+  "schema": "frankenrepo.workflow.v1",
+  "name": "agent-performance-review",
+  "title": "Agent performance review",
+  "description": "Read the agent scorecards, find the agents whose work gets rejected or causes deviations, work out why from the findings, and propose instruction changes as one change of kind agent for a person to approve.",
+  "whenToUse": "At a regular interval, or when the control room shows an agent's first-pass yield falling. Refinement after rejections is part of the agent life cycle in SOP-006.",
+  "owner": "quality-director",
+  "args": [
+    {
+      "name": "since",
+      "required": false,
+      "description": "only look at work from this ISO week on, like 2026-W40; everything if left out"
+    },
+    {
+      "name": "agents",
+      "required": false,
+      "description": "only these agent ids; every agent with a scorecard if left out"
+    }
+  ],
+  "steps": [
+    {
+      "id": "scorecards",
+      "title": "Read the scorecards",
+      "kind": "task",
+      "phase": "Find",
+      "agent": "quality-director",
+      "detail": "Pick the agents whose work is rejected or causes deviations more than the rest.",
+      "instructions": "Run `./franken state --no-manifests` and read scorecards: work approved on the first pass, rejections, deviations attributed, reviews given, each by agent version. Pick the agents that stand out for the wrong reasons, and state the threshold you used and why (a count compared with the rest of the org, not a feeling). Leave out agents with too little work to judge, and say which. Return one item per agent picked: title is the agent id and version, detail gives its numbers next to the org's, sources lists the change ids of its rejections and deviations.",
+      "output": "items: one per agent that needs a closer look"
+    },
+    {
+      "id": "diagnose",
+      "title": "Find the pattern and propose a fix",
+      "kind": "task",
+      "phase": "Diagnose",
+      "agent": "quality-director",
+      "foreach": "scorecards",
+      "detail": "One reader per agent: the findings against it, its instructions, the smallest change that would have prevented them.",
+      "instructions": "For your agent only: read every rejection finding and every deviation against it (`./franken show <change id>` for each source), and its definition in org/agents/<id>.json. Find what the findings share. Propose the smallest change to its instructions, its never list or its qualification scenarios that would have prevented them, and a new qualification scenario that reproduces the failure. If the findings share nothing, or the fault lay with whoever briefed the agent, say so and propose no change. Return one item if you propose a change: title is the agent id and the change in a few words, detail is the exact proposed text, proof lists the findings that motivate it with their change ids.",
+      "output": "items: at most one proposal for this agent"
+    },
+    {
+      "id": "challenge",
+      "title": "A skeptic challenges each proposal",
+      "kind": "review",
+      "phase": "Diagnose",
+      "agent": "skeptic",
+      "foreach": "diagnose",
+      "votes": 1,
+      "lenses": [
+        "evidence"
+      ],
+      "detail": "Does the pattern hold, and would the proposed text have prevented the findings?",
+      "instructions": "Read the findings the proposal cites, yourself. Refuted if the pattern rests on one bad change, if the findings do not share the cause claimed, or if the proposed text would not have changed what the agent did. A proposal that only adds words without changing a decision the agent makes is refuted."
+    },
+    {
+      "id": "raise",
+      "title": "Raise one change of kind agent",
+      "kind": "task",
+      "raises": true,
+      "phase": "Propose",
+      "agent": "chief-of-staff",
+      "detail": "The upheld proposals become requirements of one change; no change if none was upheld.",
+      "instructions": "If no proposal was upheld, open nothing: leave change empty and say in your summary that no agent needs a change, listing what was refuted and why. Otherwise open one change: `./franken open --kind agent --title \"Refine agent instructions after review\" --reason \"<the patterns found>\" --scope \"org/agents/<id>.json\" --scope \".claude/agents/<id>.md\"` (a pair for each agent). For each upheld proposal add a requirement: `./franken req add <change> --text \"<agent id>: <the instruction change>\" --acceptance \"The definition carries the change and the new qualification scenario, its version is bumped, and ./franken agents check passes\" --ref <clause id>`. Every requirement needs a trace: from T2 one with neither --ref nor --source stops at the requirements gate. Cite the clause on nonconformity and corrective action that `./franken refs list` shows (in this repo iso-iec-42001-2023:10.2). If a person asked for this review, also cite their statement with --source <statement id>. If `./franken refs list` shows no such clause and no statement asked for the review, open nothing: set blocked and say so. Add a note for each refuted proposal: `./franken note <change> --text \"...\"`. Return the change id in change."
+    },
+    {
+      "id": "gate-requirements",
+      "title": "Gate: requirements complete",
+      "kind": "gate",
+      "phase": "Propose",
+      "when": "has-change",
+      "check": "requirements"
+    },
+    {
+      "id": "decide",
+      "title": "A person approves the proposals",
+      "kind": "human",
+      "phase": "Decide",
+      "when": "has-change",
+      "agent": "chief-of-staff",
+      "roles": [
+        "owner"
+      ],
+      "meaning": "requirements-approval",
+      "detail": "Signing the requirements accepts the proposals; the edits then run through change control.",
+      "instructions": "For each agent show its numbers, the findings that motivate the change, the proposed text and the new qualification scenario. Say that the edits themselves, the version bump and `./franken agents build` run through the change-control workflow with this change id."
+    }
+  ]
+}

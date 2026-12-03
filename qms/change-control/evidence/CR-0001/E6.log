@@ -1,0 +1,7 @@
+# frankenrepo evidence CR-0001.E6
+# command:   'python3 /Users/gabriel/.claude/plugins/cache/agricidaniel-claude-obsidian/claude-obsidian/3.0.1/scripts/claude-obsidian.py lint --vault . --strict > /var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-C1ZaJA/lint.json && python3 -c "import json,sys; d=json.load(open('\''/var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-C1ZaJA/lint.json'\'')); print('\''issues found:'\'', d['\''summary'\'']['\''issues_found'\''], '\''pages scanned:'\'', d['\''summary'\'']['\''pages_scanned'\'']); sys.exit(1 if d['\''summary'\'']['\''issues_found'\''] else 0)" && ./franken wiki export' --json
+# started:   2026-12-02T13:42:26.312Z
+# exit code: 127
+# duration:  3 ms
+# ---
+/bin/sh: python3 /Users/gabriel/.claude/plugins/cache/agricidaniel-claude-obsidian/claude-obsidian/3.0.1/scripts/claude-obsidian.py lint --vault . --strict > /var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-C1ZaJA/lint.json && python3 -c "import json,sys; d=json.load(open('/var/folders/6v/m7jv6y3n6b3cc30xgqy47cg40000gn/T/franken-evidence-C1ZaJA/lint.json')); print('issues found:', d['summary']['issues_found'], 'pages scanned:', d['summary']['pages_scanned']); sys.exit(1 if d['summary']['issues_found'] else 0)" && ./franken wiki export: No such file or directory

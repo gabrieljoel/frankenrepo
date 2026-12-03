@@ -1,0 +1,7 @@
+# frankenrepo evidence CR-0001.E3
+# command:   './franken check' --json
+# started:   2026-12-02T13:42:25.971Z
+# exit code: 127
+# duration:  3 ms
+# ---
+/bin/sh: ./franken check: No such file or directory

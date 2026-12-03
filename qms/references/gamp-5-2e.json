@@ -1,0 +1,146 @@
+{
+  "schema": "frankenrepo.reference.v1",
+  "id": "gamp-5-2e",
+  "title": "ISPE GAMP 5 Guide: A Risk-Based Approach to Compliant GxP Computerized Systems",
+  "short": "GAMP 5 (2nd ed.)",
+  "publisher": "ISPE",
+  "edition": "Second Edition, July 2022",
+  "kind": "guidance",
+  "jurisdiction": "international",
+  "url": "https://ispe.org/publications/guidance-documents/gamp-5-guide-2nd-edition",
+  "license": "Copyrighted. Only locators, titles and our own summaries are kept here; read the licensed text for the guidance itself.",
+  "status": "current",
+  "clauses": [
+    {
+      "id": "gamp-5-2e:3.1",
+      "locator": "3.1",
+      "title": "Computerized System Life Cycle",
+      "summary": "A computerized system is managed through a life cycle from concept through project and operation to retirement, scaled to its risk, complexity and novelty.",
+      "url": "https://ispe.org/publications/guidance-documents/gamp-5-guide-2nd-edition",
+      "topics": [
+        "verification-validation",
+        "change-control"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the official table of contents of the GAMP 5 Second Edition published by ISPE.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://ispewebassets.org/files/publications/guidance-documents/2022-TOC/ISPE-GAMP5-Ed2_TOC.pdf"
+      }
+    },
+    {
+      "id": "gamp-5-2e:3.2",
+      "locator": "3.2",
+      "title": "Specification and Verification",
+      "summary": "Requirements and specifications are written so they can be verified, and verification shows the system meets them, with the effort scaled to risk.",
+      "url": "https://ispe.org/publications/guidance-documents/gamp-5-guide-2nd-edition",
+      "topics": [
+        "verification-validation"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the official table of contents of the GAMP 5 Second Edition published by ISPE.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://ispewebassets.org/files/publications/guidance-documents/2022-TOC/ISPE-GAMP5-Ed2_TOC.pdf"
+      }
+    },
+    {
+      "id": "gamp-5-2e:3.4",
+      "locator": "3.4",
+      "title": "Critical Thinking Through the Life Cycle",
+      "summary": "Effort goes where it matters for patient safety, product quality and data integrity, decided by thinking it through rather than by producing documents for their own sake.",
+      "url": "https://ispe.org/publications/guidance-documents/gamp-5-guide-2nd-edition",
+      "topics": [
+        "risk",
+        "verification-validation"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the official table of contents of the GAMP 5 Second Edition published by ISPE.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://ispewebassets.org/files/publications/guidance-documents/2022-TOC/ISPE-GAMP5-Ed2_TOC.pdf"
+      }
+    },
+    {
+      "id": "gamp-5-2e:4.3",
+      "locator": "4.3",
+      "title": "Operation",
+      "summary": "In operation the system is kept in a state of control: changes, incidents, periodic review, backup, continuity and security are managed.",
+      "url": "https://ispe.org/publications/guidance-documents/gamp-5-guide-2nd-edition",
+      "topics": [
+        "change-control",
+        "periodic-review",
+        "business-continuity"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the official table of contents of the GAMP 5 Second Edition published by ISPE.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://ispewebassets.org/files/publications/guidance-documents/2022-TOC/ISPE-GAMP5-Ed2_TOC.pdf"
+      }
+    },
+    {
+      "id": "gamp-5-2e:5.3",
+      "locator": "5.3",
+      "title": "Quality Risk Management Process",
+      "summary": "A quality risk management process is applied to computerized systems: identify what affects patient safety, product quality and data integrity, assess and control those risks, and review them.",
+      "url": "https://ispe.org/publications/guidance-documents/gamp-5-guide-2nd-edition",
+      "topics": [
+        "risk"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the official table of contents of the GAMP 5 Second Edition published by ISPE.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://ispewebassets.org/files/publications/guidance-documents/2022-TOC/ISPE-GAMP5-Ed2_TOC.pdf"
+      }
+    },
+    {
+      "id": "gamp-5-2e:6.1",
+      "locator": "6.1",
+      "title": "Governance for Achieving Compliance",
+      "summary": "The regulated company sets up the policies, roles, procedures and oversight that keep its computerized systems compliant.",
+      "url": "https://ispe.org/publications/guidance-documents/gamp-5-guide-2nd-edition",
+      "topics": [
+        "roles",
+        "documented-information"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the official table of contents of the GAMP 5 Second Edition published by ISPE.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://ispewebassets.org/files/publications/guidance-documents/2022-TOC/ISPE-GAMP5-Ed2_TOC.pdf"
+      }
+    },
+    {
+      "id": "gamp-5-2e:O8",
+      "locator": "O8",
+      "title": "Appendix O8: Periodic Review",
+      "summary": "Guidance on reviewing an operational system at intervals to confirm it is still fit for use and compliant.",
+      "url": "https://ispe.org/publications/guidance-documents/gamp-5-guide-2nd-edition",
+      "topics": [
+        "periodic-review"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Appendix number and title compared with the official table of contents of the GAMP 5 Second Edition published by ISPE, which lists the operation appendices O1 to O13 with O8 as Periodic Review.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://ispewebassets.org/files/publications/guidance-documents/2022-TOC/ISPE-GAMP5-Ed2_TOC.pdf"
+      }
+    }
+  ]
+}

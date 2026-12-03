@@ -1,0 +1,230 @@
+{
+  "schema": "frankenrepo.reference.v1",
+  "id": "iso-9001-2015",
+  "title": "Quality management systems: Requirements",
+  "short": "ISO 9001",
+  "publisher": "ISO",
+  "edition": "2015 (fifth edition). Superseded by ISO 9001:2026, published 16 September 2026; certification bodies report a transition to September 2029.",
+  "kind": "standard",
+  "jurisdiction": "international",
+  "url": "https://www.iso.org/standard/62085.html",
+  "license": "Copyrighted. Only locators, titles and our own summaries are kept here; read the licensed text for the requirement itself.",
+  "status": "superseded",
+  "note": "Status checked on the web on 2026-12-02: ISO lists ISO 9001:2026 (ISO 88464) as the new edition; NSF, LRQA and others report publication on 16 September 2026 with a three-year transition. Reported changes keep the clause structure, so these locators still point at the right places, but re-check each one against the 2026 text before relying on it.",
+  "clauses": [
+    {
+      "id": "iso-9001-2015:4.4",
+      "locator": "4.4",
+      "title": "Quality management system and its processes",
+      "summary": "Define the processes the quality system needs, how they interact, who owns them, and how they are run, measured and improved.",
+      "url": "https://www.iso.org/standard/62085.html",
+      "topics": [
+        "documented-information"
+      ],
+      "verification": {
+        "status": "unverified",
+        "reason": "Edition superseded by ISO 9001:2026; re-check the locator and title against the 2026 text.",
+        "previous": "web-checked"
+      }
+    },
+    {
+      "id": "iso-9001-2015:5.3",
+      "locator": "5.3",
+      "title": "Organizational roles, responsibilities and authorities",
+      "summary": "Top management assigns and communicates who is responsible for what in the quality system, including keeping the system intact while changes are made.",
+      "url": "https://www.iso.org/standard/62085.html",
+      "topics": [
+        "roles"
+      ],
+      "verification": {
+        "status": "unverified",
+        "reason": "Edition superseded by ISO 9001:2026; re-check the locator and title against the 2026 text.",
+        "previous": "web-checked"
+      }
+    },
+    {
+      "id": "iso-9001-2015:6.1",
+      "locator": "6.1",
+      "title": "Actions to address risks and opportunities",
+      "summary": "Plan actions on the risks and opportunities that could affect what the system achieves, in proportion to their effect, and check that the actions work.",
+      "url": "https://www.iso.org/standard/62085.html",
+      "topics": [
+        "risk"
+      ],
+      "verification": {
+        "status": "unverified",
+        "reason": "Edition superseded by ISO 9001:2026; re-check the locator and title against the 2026 text.",
+        "previous": "web-checked"
+      }
+    },
+    {
+      "id": "iso-9001-2015:6.3",
+      "locator": "6.3",
+      "title": "Planning of changes",
+      "summary": "Changes to the quality system are made in a planned way, considering their purpose, consequences, resources and who is responsible.",
+      "url": "https://www.iso.org/standard/62085.html",
+      "topics": [
+        "change-control"
+      ],
+      "verification": {
+        "status": "unverified",
+        "reason": "Edition superseded by ISO 9001:2026; re-check the locator and title against the 2026 text.",
+        "previous": "web-checked"
+      }
+    },
+    {
+      "id": "iso-9001-2015:7.2",
+      "locator": "7.2",
+      "title": "Competence",
+      "summary": "Decide what competence each role needs, make sure people have it through education, training or experience, act on gaps, and keep evidence.",
+      "url": "https://www.iso.org/standard/62085.html",
+      "topics": [
+        "competence"
+      ],
+      "verification": {
+        "status": "unverified",
+        "reason": "Edition superseded by ISO 9001:2026; re-check the locator and title against the 2026 text.",
+        "previous": "web-checked"
+      }
+    },
+    {
+      "id": "iso-9001-2015:7.3",
+      "locator": "7.3",
+      "title": "Awareness",
+      "summary": "People doing the work know the policy and objectives, how they contribute, and what follows from not conforming.",
+      "url": "https://www.iso.org/standard/62085.html",
+      "topics": [
+        "competence",
+        "roles"
+      ],
+      "verification": {
+        "status": "unverified",
+        "reason": "Edition superseded by ISO 9001:2026; re-check the locator and title against the 2026 text.",
+        "previous": "web-checked"
+      }
+    },
+    {
+      "id": "iso-9001-2015:7.5",
+      "locator": "7.5",
+      "title": "Documented information",
+      "summary": "Keep the documented information the system needs, created with proper identification and approval, and controlled so it is available, protected and changed only in a controlled way.",
+      "url": "https://www.iso.org/standard/62085.html",
+      "topics": [
+        "documented-information",
+        "records"
+      ],
+      "verification": {
+        "status": "unverified",
+        "reason": "Edition superseded by ISO 9001:2026; re-check the locator and title against the 2026 text.",
+        "previous": "web-checked"
+      }
+    },
+    {
+      "id": "iso-9001-2015:8.3.6",
+      "locator": "8.3.6",
+      "title": "Design and development changes",
+      "summary": "Changes made during or after design are identified, reviewed and controlled, with records of the change, its review, who authorized it and what was done to prevent harm.",
+      "url": "https://www.iso.org/standard/62085.html",
+      "topics": [
+        "change-control",
+        "records"
+      ],
+      "verification": {
+        "status": "unverified",
+        "reason": "Edition superseded by ISO 9001:2026; re-check the locator and title against the 2026 text.",
+        "previous": "web-checked"
+      }
+    },
+    {
+      "id": "iso-9001-2015:8.5.6",
+      "locator": "8.5.6",
+      "title": "Control of changes",
+      "summary": "Changes to production or service provision are reviewed and controlled, and records show the result of the review, who authorized the change and the actions that followed.",
+      "url": "https://www.iso.org/standard/62085.html",
+      "topics": [
+        "change-control",
+        "records"
+      ],
+      "verification": {
+        "status": "unverified",
+        "reason": "Edition superseded by ISO 9001:2026; re-check the locator and title against the 2026 text.",
+        "previous": "web-checked"
+      }
+    },
+    {
+      "id": "iso-9001-2015:8.7",
+      "locator": "8.7",
+      "title": "Control of nonconforming outputs",
+      "summary": "Outputs that do not meet requirements are identified and controlled so they are not used by mistake, and the action taken is recorded.",
+      "url": "https://www.iso.org/standard/62085.html",
+      "topics": [
+        "deviations-capa"
+      ],
+      "verification": {
+        "status": "unverified",
+        "reason": "Edition superseded by ISO 9001:2026; re-check the locator and title against the 2026 text.",
+        "previous": "web-checked"
+      }
+    },
+    {
+      "id": "iso-9001-2015:9.1",
+      "locator": "9.1",
+      "title": "Monitoring, measurement, analysis and evaluation",
+      "summary": "Decide what to monitor and measure, how and when, and analyse the results to judge how well the system performs.",
+      "url": "https://www.iso.org/standard/62085.html",
+      "topics": [
+        "periodic-review"
+      ],
+      "verification": {
+        "status": "unverified",
+        "reason": "Edition superseded by ISO 9001:2026; re-check the locator and title against the 2026 text.",
+        "previous": "web-checked"
+      }
+    },
+    {
+      "id": "iso-9001-2015:9.2",
+      "locator": "9.2",
+      "title": "Internal audit",
+      "summary": "Audit the system at planned intervals against its own requirements and the standard, with set criteria and scope and objective auditors, and keep the results.",
+      "url": "https://www.iso.org/standard/62085.html",
+      "topics": [
+        "internal-audit"
+      ],
+      "verification": {
+        "status": "unverified",
+        "reason": "Edition superseded by ISO 9001:2026; re-check the locator and title against the 2026 text.",
+        "previous": "web-checked"
+      }
+    },
+    {
+      "id": "iso-9001-2015:9.3",
+      "locator": "9.3",
+      "title": "Management review",
+      "summary": "Top management reviews the system at planned intervals to confirm it is still suitable and effective, and records the decisions and actions.",
+      "url": "https://www.iso.org/standard/62085.html",
+      "topics": [
+        "management-review"
+      ],
+      "verification": {
+        "status": "unverified",
+        "reason": "Edition superseded by ISO 9001:2026; re-check the locator and title against the 2026 text.",
+        "previous": "web-checked"
+      }
+    },
+    {
+      "id": "iso-9001-2015:10.2",
+      "locator": "10.2",
+      "title": "Nonconformity and corrective action",
+      "summary": "When something does not conform, contain it, find the cause, act so it does not recur, check that the action worked, and keep records.",
+      "url": "https://www.iso.org/standard/62085.html",
+      "topics": [
+        "deviations-capa"
+      ],
+      "verification": {
+        "status": "unverified",
+        "reason": "Edition superseded by ISO 9001:2026; re-check the locator and title against the 2026 text.",
+        "previous": "web-checked"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "frankenrepo.signers.v1",
+  "signers": [
+    {
+      "id": "gabriel",
+      "name": "Gabriel J. Pérez Irizarry",
+      "email": "21247437+gabrieljoel@users.noreply.github.com",
+      "roles": [
+        "owner"
+      ],
+      "status": "active",
+      "added": "2026-12-02"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+# The QMS gate: the status check named "qms" that the default branch's ruleset requires
+# (.github/rulesets/main.json). On every pull request it runs the base branch's engine against the pull
+# request's tree: every record's hash chain and the config (./franken verify), then the check that no recorded
+# history was rewritten and that every changed governed file is covered by an approved change (./franken check
+# --base). The tests run in tests.yml, a separate workflow.
+#
+# Why pull_request_target. Under the pull_request event GitHub reads the workflow file from the pull request's
+# merge commit, so a pull request could rewrite this file (or the engine it runs) and still report a green
+# "qms". Under pull_request_target GitHub reads this file from the default branch and runs it "in the context
+# of the default branch of the base repository" (docs.github.com, Events that trigger workflows). A pull
+# request cannot change what this job does until it is merged.
+#
+# Why it is safe. pull_request_target runs with the base repository's token, so it must never run code from
+# the pull request. This job:
+#   - checks out the base commit (base/) and runs only the engine from there;
+#   - fetches the pull request's commits into a second folder (pr/) as data, with git, and never executes a
+#     file from it: no npm install, no npm or package script, no franken script from pr/, no hook (core.hooksPath
+#     is emptied), no Git LFS download (GIT_LFS_SKIP_SMUDGE);
+#   - the engine loads its commands and its extra checks (tools/franken/checks/) only from its own folder,
+#     never from FRANKEN_ROOT, so a check planted in the pull request does not run;
+#   - asks for a read-only token (contents: read) and keeps it out of git's config (persist-credentials: false;
+#     the one fetch that needs it passes it for that command only);
+#   - uses no secrets and no cache (setup-node's automatic npm cache is turned off).
+# The one exception is a base branch with no engine at all: see "Choose the engine" below.
+#
+# Not run on GitHub yet. Nothing here has run on a real pull request; the behavior above comes from GitHub's
+# documentation and from running the same commands locally (README, "What is enforced, and what is not").
+name: qms
+
+on:
+  pull_request_target:
+    # edited: the pull request's base branch was changed, so the rules it is judged by changed too.
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qms-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  qms:
+    # The ruleset requires the status check by this name, from the GitHub Actions app. Rename both together.
+    name: qms
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    steps:
+      - name: Check out the base commit (the engine that judges)
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+
+      - name: Check out the base repository's history (the records the pull request is compared with)
+        # check --base reads the base's records and policy and walks the history, so it needs every commit.
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch the pull request's commits as data
+        # refs/pull/<n>/head lives in the base repository, also for a pull request from a fork, so no fork is
+        # contacted. The files are checked out to be read, never run.
+        working-directory: pr
+        env:
+          TOKEN: ${{ github.token }}
+          SERVER: ${{ github.server_url }}
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          git -c "http.$SERVER/.extraheader=$auth" fetch --no-tags --quiet origin "+refs/pull/$PR_NUMBER/head:refs/remotes/pull/$PR_NUMBER/head"
+          if ! git -c core.hooksPath=/dev/null checkout --quiet --detach "$HEAD_SHA"; then
+            echo "::error title=qms gate::Commit $HEAD_SHA of pull request #$PR_NUMBER is no longer on the pull request (it was pushed over). The run for its newest commit checks it."
+            exit 1
+          fi
+          echo "Pull request tree: $(git rev-parse HEAD), compared with base $BASE_SHA."
+
+      - name: Choose the engine
+        # The base commit's engine judges. A base with no engine at all (the workflow file is there, the engine
+        # is not) can only fall back to the pull request's own engine, which runs the pull request's code: it is
+        # allowed only for a pull request from this repository, never from a fork, and it says so loudly.
+        id: engine
+        run: |
+          if [ -f base/tools/franken/cli.mjs ]; then
+            echo "cli=$GITHUB_WORKSPACE/base/tools/franken/cli.mjs" >> "$GITHUB_OUTPUT"
+            echo "The gate runs the engine from the base commit $BASE_SHA against the pull request's tree."
+          elif [ "$SAME_REPO" = "true" ] && [ -f pr/tools/franken/cli.mjs ]; then
+            message="The base commit $BASE_SHA has no engine (tools/franken/cli.mjs), so this run uses the pull request's own engine. A pull request can rewrite that engine, so this gate proves nothing until the engine is on the base branch. Review tools/franken in this pull request by hand."
+            echo "::warning title=qms gate runs the pull request's own engine::$message"
+            { echo "## The gate ran the pull request's own engine"; echo; echo "$message"; } >> "$GITHUB_STEP_SUMMARY"
+            echo "cli=$GITHUB_WORKSPACE/pr/tools/franken/cli.mjs" >> "$GITHUB_OUTPUT"
+          elif [ "$SAME_REPO" = "true" ]; then
+            echo "::error title=qms gate::Neither the base commit $BASE_SHA nor the pull request has an engine (tools/franken/cli.mjs). Put the engine on the base branch first."
+            exit 1
+          else
+            echo "::error title=qms gate::The base commit $BASE_SHA has no engine (tools/franken/cli.mjs), and a pull request from a fork is never judged by its own engine. Put the engine on the base branch first."
+            exit 1
+          fi
+
+      - name: Set up Node
+        # The engine has no dependencies and runs on Node 20 or later; this is the newest line the tests run on.
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      - name: Verify every record (with the pull request's signers)
+        # verify reads the pull request's qms/signers.json, so a replaced SSH key that has already signed fails
+        # here. check --base below reads the base's signers instead (SOP-003, "A new key orphans old signatures").
+        env:
+          FRANKEN_ROOT: ${{ github.workspace }}/pr
+          CLI: ${{ steps.engine.outputs.cli }}
+        run: node "$CLI" verify
+
+      - name: Check the pull request against its base
+        if: ${{ !cancelled() && steps.engine.outcome == 'success' }}
+        env:
+          FRANKEN_ROOT: ${{ github.workspace }}/pr
+          CLI: ${{ steps.engine.outputs.cli }}
+        run: node "$CLI" check --base "$BASE_SHA" --require approved --no-working
+
+      - name: Build the control room
+        if: ${{ !cancelled() && steps.engine.outcome == 'success' }}
+        env:
+          FRANKEN_ROOT: ${{ github.workspace }}/pr
+          CLI: ${{ steps.engine.outputs.cli }}
+        run: node "$CLI" dashboard --out "$RUNNER_TEMP/control-room/index.html"
+
+      - name: Attach the control room
+        if: ${{ !cancelled() && steps.engine.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: control-room
+          path: ${{ runner.temp }}/control-room/
+          if-no-files-found: warn
+          retention-days: 30

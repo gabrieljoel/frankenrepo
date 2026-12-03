@@ -1,0 +1,163 @@
+{
+  "schema": "frankenrepo.reference.v1",
+  "id": "fda-data-integrity-2018",
+  "title": "Data Integrity and Compliance With Drug CGMP: Questions and Answers (Guidance for Industry)",
+  "short": "FDA Data Integrity Q&A",
+  "publisher": "U.S. Food and Drug Administration",
+  "edition": "Final guidance, December 2018",
+  "kind": "guidance",
+  "jurisdiction": "United States",
+  "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers",
+  "license": "U.S. government work; public domain. Contains nonbinding recommendations.",
+  "status": "current",
+  "clauses": [
+    {
+      "id": "fda-data-integrity-2018:Q1.a",
+      "locator": "Question 1.a",
+      "title": "What is \"data integrity\"?",
+      "summary": "Data is complete, consistent and accurate across its life cycle: attributable, legible, recorded at the time, original or a true copy, and accurate.",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers",
+      "topics": [
+        "records",
+        "audit-trail"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Question number and wording compared with the official guidance PDF published by FDA.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.fda.gov/media/119267/download"
+      }
+    },
+    {
+      "id": "fda-data-integrity-2018:Q1.c",
+      "locator": "Question 1.c",
+      "title": "What is an \"audit trail\"?",
+      "summary": "A secure, computer-generated, time-stamped record that lets the history of a record be rebuilt: who did what, when, and why.",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers",
+      "topics": [
+        "audit-trail"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Question number and wording compared with the official guidance PDF published by FDA.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.fda.gov/media/119267/download"
+      }
+    },
+    {
+      "id": "fda-data-integrity-2018:Q3",
+      "locator": "Question 3",
+      "title": "Does each CGMP workflow on a computer system need to be validated?",
+      "summary": "A workflow is an intended use of the system and is validated as such, with the extent of validation following the risk.",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers",
+      "topics": [
+        "verification-validation"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Question number and wording compared with the official guidance PDF published by FDA.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.fda.gov/media/119267/download"
+      }
+    },
+    {
+      "id": "fda-data-integrity-2018:Q4",
+      "locator": "Question 4",
+      "title": "How should access to CGMP computer systems be restricted?",
+      "summary": "Only authorized people can change records or settings, their privileges are documented, and administrator rights sit with people independent of the record content.",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers",
+      "topics": [
+        "access-control",
+        "security"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Question number and wording compared with the official guidance PDF published by FDA.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.fda.gov/media/119267/download"
+      }
+    },
+    {
+      "id": "fda-data-integrity-2018:Q5",
+      "locator": "Question 5",
+      "title": "Why is FDA concerned with the use of shared login accounts for computer systems?",
+      "summary": "Shared logins make it impossible to tell who did what, so each action must be attributable to one person.",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers",
+      "topics": [
+        "access-control",
+        "audit-trail"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Question number and wording compared with the official guidance PDF published by FDA.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.fda.gov/media/119267/download"
+      }
+    },
+    {
+      "id": "fda-data-integrity-2018:Q7",
+      "locator": "Question 7",
+      "title": "Who should review audit trails?",
+      "summary": "Audit trails are reviewed by the people who review the records they belong to, as part of approving those records.",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers",
+      "topics": [
+        "audit-trail",
+        "verification-validation"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Question number and wording compared with the official guidance PDF published by FDA.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.fda.gov/media/119267/download"
+      }
+    },
+    {
+      "id": "fda-data-integrity-2018:Q11",
+      "locator": "Question 11",
+      "title": "Can electronic signatures be used instead of handwritten signatures for master production and control records?",
+      "summary": "Yes, when the electronic signature has controls that securely link it to its record, and the firm documents the controls it uses to identify the specific person who signed.",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers",
+      "topics": [
+        "e-signatures"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Question number and wording compared with the official guidance PDF published by FDA.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.fda.gov/media/119267/download"
+      }
+    },
+    {
+      "id": "fda-data-integrity-2018:Q18",
+      "locator": "Question 18",
+      "title": "How does FDA recommend data integrity problems be addressed?",
+      "summary": "Find the scope and root cause of the problem, assess its effect, and put corrective actions in place across the affected systems.",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers",
+      "topics": [
+        "deviations-capa"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Question number and wording compared with the official guidance PDF published by FDA.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://www.fda.gov/media/119267/download"
+      }
+    }
+  ]
+}

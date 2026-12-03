@@ -1,0 +1,164 @@
+{
+  "schema": "frankenrepo.reference.v1",
+  "id": "eu-ai-act",
+  "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+  "short": "EU AI Act",
+  "publisher": "European Parliament and Council of the European Union",
+  "edition": "OJ L, 12 July 2024; in force 1 August 2024 and applying in stages. Amended by the Digital Omnibus on AI, which law firms report as Regulation (EU) 2026/1744, in force 27 July 2026, moving the high-risk obligations to 2 December 2027 (Annex III) and 2 August 2028 (Annex I).",
+  "kind": "regulation",
+  "jurisdiction": "European Union",
+  "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+  "license": "EU legislation; reuse allowed under the EUR-Lex legal notice.",
+  "status": "current",
+  "note": "The 2026 amendment was checked only through secondary sources (law firm and Council press summaries), not against the Official Journal. Article titles here are from the 2024 text; re-check any article the amendment touched before relying on it.",
+  "clauses": [
+    {
+      "id": "eu-ai-act:art9",
+      "locator": "Art. 9",
+      "title": "Risk management system",
+      "summary": "A high-risk AI system has a risk management system that runs over its whole life: identify, estimate, evaluate and treat the risks, and test the system.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "topics": [
+        "ai-risk",
+        "risk"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Article number and title compared with the AI Act Explorer published by the Future of Life Institute, which reproduces the Official Journal text.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://artificialintelligenceact.eu/ai-act-explorer/"
+      }
+    },
+    {
+      "id": "eu-ai-act:art11",
+      "locator": "Art. 11",
+      "title": "Technical documentation",
+      "summary": "The technical documentation of a high-risk AI system is drawn up before it is placed on the market and kept up to date, showing how it complies.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "topics": [
+        "documented-information"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Article number and title compared with the AI Act Explorer published by the Future of Life Institute, which reproduces the Official Journal text.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://artificialintelligenceact.eu/ai-act-explorer/"
+      }
+    },
+    {
+      "id": "eu-ai-act:art12",
+      "locator": "Art. 12",
+      "title": "Record-keeping",
+      "summary": "High-risk AI systems allow events to be logged automatically over their lifetime, so their operation can be traced.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "topics": [
+        "logging",
+        "audit-trail"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Article number and title compared with the AI Act Explorer published by the Future of Life Institute, which reproduces the Official Journal text.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://artificialintelligenceact.eu/ai-act-explorer/"
+      }
+    },
+    {
+      "id": "eu-ai-act:art14",
+      "locator": "Art. 14",
+      "title": "Human oversight",
+      "summary": "High-risk AI systems are designed so that people can oversee them effectively while in use, understand their limits, and decide not to use or to override their output.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "topics": [
+        "human-oversight"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Article number and title compared with the AI Act Explorer published by the Future of Life Institute, which reproduces the Official Journal text.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://artificialintelligenceact.eu/ai-act-explorer/"
+      }
+    },
+    {
+      "id": "eu-ai-act:art17",
+      "locator": "Art. 17",
+      "title": "Quality management system",
+      "summary": "Providers of high-risk AI systems run a documented quality management system, including procedures for design, changes, testing, data, risk and record-keeping.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "topics": [
+        "change-control",
+        "documented-information"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Article number and title compared with the AI Act Explorer published by the Future of Life Institute, which reproduces the Official Journal text.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://artificialintelligenceact.eu/ai-act-explorer/"
+      }
+    },
+    {
+      "id": "eu-ai-act:art26",
+      "locator": "Art. 26",
+      "title": "Obligations of deployers of high-risk AI systems",
+      "summary": "Deployers use high-risk systems as instructed, assign human oversight to competent people, monitor operation, and keep the logs the system generates.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "topics": [
+        "human-oversight",
+        "logging"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Article number and title compared with the AI Act Explorer published by the Future of Life Institute, which reproduces the Official Journal text.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://artificialintelligenceact.eu/ai-act-explorer/"
+      }
+    },
+    {
+      "id": "eu-ai-act:art72",
+      "locator": "Art. 72",
+      "title": "Post-market monitoring by providers and post-market monitoring plan for high-risk AI systems",
+      "summary": "Providers collect and analyse data on how their high-risk systems perform in use, under a documented plan, to keep checking compliance.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "topics": [
+        "periodic-review"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Article number and title compared with the AI Act Explorer published by the Future of Life Institute, which reproduces the Official Journal text.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://artificialintelligenceact.eu/ai-act-explorer/"
+      }
+    },
+    {
+      "id": "eu-ai-act:art73",
+      "locator": "Art. 73",
+      "title": "Reporting of serious incidents",
+      "summary": "Providers report serious incidents to the market surveillance authorities within set time limits and investigate them.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "topics": [
+        "deviations-capa"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Article number and title compared with the AI Act Explorer published by the Future of Life Institute, which reproduces the Official Journal text.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://artificialintelligenceact.eu/ai-act-explorer/"
+      }
+    }
+  ]
+}

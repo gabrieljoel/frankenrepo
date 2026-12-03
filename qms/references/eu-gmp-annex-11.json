@@ -1,0 +1,236 @@
+{
+  "schema": "frankenrepo.reference.v1",
+  "id": "eu-gmp-annex-11",
+  "title": "EudraLex Volume 4, Annex 11: Computerised Systems",
+  "short": "EU GMP Annex 11",
+  "publisher": "European Commission",
+  "edition": "Revision January 2011, in force since 30 June 2011. A revised draft was published for consultation on 7 July 2025 (closed 7 October 2025) together with a revised Chapter 4 and a new Annex 22 on AI; no final text was adopted as of 2026-12-02.",
+  "kind": "guidance",
+  "jurisdiction": "European Union",
+  "url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+  "license": "European Commission publication; reuse is allowed with acknowledgement.",
+  "status": "current",
+  "note": "Revision status checked on 2026-12-02: the EudraLex Volume 4 page still lists Annex 11 as \"revision January 2011\" and lists no Annex 22. When the revision is adopted, its numbering differs from 2011 and every clause here must be re-checked.",
+  "clauses": [
+    {
+      "id": "eu-gmp-annex-11:1",
+      "locator": "1",
+      "title": "Risk Management",
+      "summary": "Apply risk management over the whole life of the system, with patient safety, data integrity and product quality in mind; the depth of validation and of data integrity controls follows a documented risk assessment.",
+      "url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+      "topics": [
+        "risk"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and heading read in the official Annex 11 text published by the European Commission (EudraLex Volume 4).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf"
+      }
+    },
+    {
+      "id": "eu-gmp-annex-11:4",
+      "locator": "4",
+      "title": "Validation",
+      "summary": "Validation covers the relevant life cycle steps and is justified by risk; it includes change control and deviation records, traceable user requirements and evidence of suitable tests.",
+      "url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+      "topics": [
+        "verification-validation",
+        "change-control"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and heading read in the official Annex 11 text published by the European Commission (EudraLex Volume 4).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf"
+      }
+    },
+    {
+      "id": "eu-gmp-annex-11:7",
+      "locator": "7",
+      "title": "Data Storage",
+      "summary": "Data is protected against damage, checked for accessibility and accuracy, and backed up regularly with restores tested.",
+      "url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+      "topics": [
+        "records",
+        "business-continuity"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and heading read in the official Annex 11 text published by the European Commission (EudraLex Volume 4).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf"
+      }
+    },
+    {
+      "id": "eu-gmp-annex-11:9",
+      "locator": "9",
+      "title": "Audit Trails",
+      "summary": "Based on risk, the system records GMP-relevant changes and deletions with a reason, and the audit trail can be read and is reviewed regularly.",
+      "url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+      "topics": [
+        "audit-trail"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and heading read in the official Annex 11 text published by the European Commission (EudraLex Volume 4).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf"
+      }
+    },
+    {
+      "id": "eu-gmp-annex-11:10",
+      "locator": "10",
+      "title": "Change and Configuration Management",
+      "summary": "Any change to the system, configuration included, is made in a controlled way under a defined procedure.",
+      "url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+      "topics": [
+        "change-control"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and heading read in the official Annex 11 text published by the European Commission (EudraLex Volume 4).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf"
+      }
+    },
+    {
+      "id": "eu-gmp-annex-11:11",
+      "locator": "11",
+      "title": "Periodic evaluation",
+      "summary": "Systems are evaluated periodically to confirm they are still valid and compliant, looking at deviations, incidents, changes, performance and security.",
+      "url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+      "topics": [
+        "periodic-review"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and heading read in the official Annex 11 text published by the European Commission (EudraLex Volume 4).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf"
+      }
+    },
+    {
+      "id": "eu-gmp-annex-11:12",
+      "locator": "12",
+      "title": "Security",
+      "summary": "Physical or logical controls limit access to authorized people, in proportion to how critical the system is, and changes to access rights are recorded.",
+      "url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+      "topics": [
+        "access-control",
+        "security"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and heading read in the official Annex 11 text published by the European Commission (EudraLex Volume 4).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf"
+      }
+    },
+    {
+      "id": "eu-gmp-annex-11:12.4",
+      "locator": "12.4",
+      "title": "Security: identity of operators",
+      "summary": "Data and document systems record who entered, changed, confirmed or deleted data, with date and time.",
+      "url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+      "topics": [
+        "audit-trail",
+        "access-control"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Paragraph 12.4 read in the official Annex 11 text published by the European Commission; the paragraph has no heading of its own, so the title here is our label.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf"
+      }
+    },
+    {
+      "id": "eu-gmp-annex-11:13",
+      "locator": "13",
+      "title": "Incident Management",
+      "summary": "All incidents are reported and assessed, and the root cause of a critical one drives corrective and preventive action.",
+      "url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+      "topics": [
+        "deviations-capa"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and heading read in the official Annex 11 text published by the European Commission (EudraLex Volume 4).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf"
+      }
+    },
+    {
+      "id": "eu-gmp-annex-11:14",
+      "locator": "14",
+      "title": "Electronic Signature",
+      "summary": "Electronic signatures carry the weight of handwritten ones inside the company, stay linked to their record, and show when they were applied.",
+      "url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+      "topics": [
+        "e-signatures"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and heading read in the official Annex 11 text published by the European Commission (EudraLex Volume 4).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf"
+      }
+    },
+    {
+      "id": "eu-gmp-annex-11:16",
+      "locator": "16",
+      "title": "Business Continuity",
+      "summary": "Critical processes have a documented and tested fallback if the system breaks down, ready within a time set by risk.",
+      "url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+      "topics": [
+        "business-continuity"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and heading read in the official Annex 11 text published by the European Commission (EudraLex Volume 4).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf"
+      }
+    },
+    {
+      "id": "eu-gmp-annex-11:17",
+      "locator": "17",
+      "title": "Archiving",
+      "summary": "Archived data is checked for accessibility, readability and integrity, and stays retrievable when the system changes.",
+      "url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf",
+      "topics": [
+        "records"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and heading read in the official Annex 11 text published by the European Commission (EudraLex Volume 4).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf"
+      }
+    }
+  ]
+}

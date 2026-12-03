@@ -1,0 +1,55 @@
+{
+  "schema": "frankenrepo.workflow.v1",
+  "name": "allocation-critique",
+  "title": "Allocation critique",
+  "description": "The chief of staff reads where the effort went, department by department and agent by agent, and writes whether it is going where the project's stage needs it; a skeptic checks each proposed shift against the numbers before a person decides.",
+  "whenToUse": "Weekly, or when the project moves to a new stage (qms/taxonomy.json lists them). It proposes; a person decides whether to act.",
+  "owner": "chief-of-staff",
+  "args": [
+    {
+      "name": "weeks",
+      "required": false,
+      "description": "how many recent weeks to weigh most; all of them if left out"
+    }
+  ],
+  "steps": [
+    {
+      "id": "critique",
+      "title": "Write the critique",
+      "kind": "task",
+      "phase": "Critique",
+      "agent": "chief-of-staff",
+      "detail": "Is the effort going where the stage needs it?",
+      "instructions": "Run `./franken state --no-manifests`. Read allocation (effort per department per week, and per agent, in tokens, runs and activity) and the critique the engine already derived, the project's stage in qms/project.json, and what that stage expects in qms/taxonomy.json (stages). Write whether the effort is going where the stage needs it: which departments carry more or less than the stage calls for, which agents carry the most, how that moved over the weeks, and what the engine's critique gets right or misses. Every claim cites the numbers. Usage counts are best effort (no hook reports tokens for certain), so say when a conclusion rests on runs or activity alone. Return one item per proposed shift: title is the shift, detail is why, proof is the numbers.",
+      "output": "items: one per proposed shift of effort"
+    },
+    {
+      "id": "challenge",
+      "title": "A skeptic checks each shift",
+      "kind": "review",
+      "phase": "Challenge",
+      "agent": "skeptic",
+      "foreach": "critique",
+      "votes": 1,
+      "lenses": [
+        "numbers"
+      ],
+      "detail": "Each proposed shift is tested against the numbers.",
+      "instructions": "Run `./franken state --no-manifests` yourself and find the numbers the shift cites. Refuted if the numbers say something else, if the trend rests on a single week, or if the stage in qms/taxonomy.json does not ask for what the shift claims."
+    },
+    {
+      "id": "decide",
+      "title": "A person decides",
+      "kind": "human",
+      "phase": "Decide",
+      "agent": "chief-of-staff",
+      "roles": [
+        "owner"
+      ],
+      "meaning": "decision",
+      "command": "./franken open --kind decision --title \"Rebalance effort\" --reason \"<the shifts you accept, from the allocation critique>\"",
+      "detail": "Nothing changes until a person decides. To act, they open a decision change and it runs through change control.",
+      "instructions": "Lead with the critique in three sentences, then the upheld shifts with their numbers, then the refuted ones and why. Say that doing nothing is a valid decision."
+    }
+  ]
+}

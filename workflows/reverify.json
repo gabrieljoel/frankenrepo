@@ -1,0 +1,88 @@
+{
+  "schema": "frankenrepo.workflow.v1",
+  "name": "reverify",
+  "title": "Re-verify the repo against what people said",
+  "description": "With the current model, re-check the repo against the human record and the reference library: one reader per cluster of requirements, skeptics on every finding, and a decision change that records the result for a person to approve.",
+  "whenToUse": "When a new model arrives, at each periodic review (SOP-007), or when someone doubts the repo still does what was asked. Pass the model id doing the check.",
+  "owner": "quality-director",
+  "args": [
+    {
+      "name": "model",
+      "required": true,
+      "description": "the model id doing this re-check, recorded with the result"
+    },
+    {
+      "name": "focus",
+      "required": false,
+      "description": "limit the check to some human records, changes or requirement ids; everything if left out"
+    }
+  ],
+  "steps": [
+    {
+      "id": "map",
+      "title": "Map the requirements into clusters",
+      "kind": "task",
+      "phase": "Map",
+      "agent": "chief-of-staff",
+      "detail": "Group every requirement with the statements and clauses it cites.",
+      "instructions": "Run `./franken human list`, `./franken list --all`, `./franken refs list` and `./franken state --no-manifests`. Take every requirement of every change that is not cancelled (within the focus, if one is given), with the statements and the clauses it cites, and the statements that no requirement cites (the state lists those directives). Group them by subject into clusters one reader can check in one sitting, about five to ten requirements each. Return one item per cluster: title is the subject, detail lists the requirement ids, statement ids and clause ids, sources lists the same ids. Put the uncited statements in a cluster of their own.",
+      "output": "items: one per cluster"
+    },
+    {
+      "id": "read",
+      "title": "Read each cluster against the repo",
+      "kind": "task",
+      "phase": "Read",
+      "agent": "fact-checker",
+      "foreach": "map",
+      "detail": "One reader per cluster: statements word for word, requirements, clauses, files, evidence.",
+      "instructions": "For your cluster only: read each statement word for word (`./franken human list <record id>`), each requirement with its acceptance criterion (`./franken show <change id>`), each cited clause in qms/references/, and the files that implement it. Re-run the evidence command where one exists. Report a finding wherever the repo does not do what the person said, a requirement drifted from its statement, a clause is cited for more than it says, a summary in the library misstates its clause, or a statement nothing addresses. Each finding is an item: title is the claim in one sentence, detail says what you expected and what you saw, proof is the command and its output or file:line, sources are the ids. No finding without proof. An empty list is a valid answer.",
+      "output": "items: one per finding, each with proof"
+    },
+    {
+      "id": "refute",
+      "title": "Skeptics on each finding",
+      "kind": "review",
+      "phase": "Read",
+      "agent": "skeptic",
+      "foreach": "read",
+      "votes": 2,
+      "lenses": [
+        "refute"
+      ],
+      "detail": "Two skeptics try to refute each finding; it stands only if both uphold it.",
+      "instructions": "Re-run the proof yourself and read the statement and the files with your own eyes. The finding is refuted if the proof does not reproduce, if the repo in fact does what the statement asks, or if the statement does not say what the finding claims. Say which, with the command or file:line."
+    },
+    {
+      "id": "record",
+      "title": "Record the result as a decision change",
+      "kind": "task",
+      "raises": true,
+      "phase": "Record",
+      "agent": "chief-of-staff",
+      "detail": "One change of kind decision holds what was checked, what stands, and what was refuted.",
+      "instructions": "Open the record of this re-verification: `./franken open --kind decision --title \"Re-verification with <model>\" --reason \"Re-check of the repo against the human record and the reference library\" --source <each statement id that was checked>`. For each finding the skeptics upheld, add a requirement that says what must become true, with its sources: `./franken req add <change> --text \"...\" --acceptance \"...\" --source <statement id> --ref <clause id>`. If nothing was upheld, add one requirement saying the repo matched every cluster checked, citing the statements. Add a note for each refuted finding and each cluster nobody finished, with why: `./franken note <change> --text \"...\"`. Return the change id in change.",
+      "output": "the change id, and how many findings were upheld, refuted and not checked"
+    },
+    {
+      "id": "gate-requirements",
+      "title": "Gate: requirements complete",
+      "kind": "gate",
+      "phase": "Record",
+      "check": "requirements"
+    },
+    {
+      "id": "decide",
+      "title": "A person approves the findings",
+      "kind": "human",
+      "phase": "Decide",
+      "agent": "chief-of-staff",
+      "roles": [
+        "owner"
+      ],
+      "meaning": "requirements-approval",
+      "detail": "Signing the requirements accepts the findings as the work to do; each one then goes through change control.",
+      "instructions": "List the upheld findings first, each with its statement quoted word for word and the proof, then the refuted ones with the reason, then any cluster not checked. Say that the corrections themselves run through the change-control workflow with this change id."
+    }
+  ]
+}

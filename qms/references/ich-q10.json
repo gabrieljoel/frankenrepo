@@ -1,0 +1,142 @@
+{
+  "schema": "frankenrepo.reference.v1",
+  "id": "ich-q10",
+  "title": "Pharmaceutical Quality System Q10",
+  "short": "ICH Q10",
+  "publisher": "ICH",
+  "edition": "Step 4, 4 June 2008",
+  "kind": "guidance",
+  "jurisdiction": "international",
+  "url": "https://www.ich.org/page/quality-guidelines",
+  "license": "ICH guideline; may be reproduced with acknowledgement of ICH.",
+  "status": "current",
+  "clauses": [
+    {
+      "id": "ich-q10:1.6.1",
+      "locator": "1.6.1",
+      "title": "Knowledge Management",
+      "summary": "Knowledge about products and processes is gathered, analysed, stored and shared over the whole life cycle.",
+      "url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+      "topics": [
+        "documented-information"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the table of contents of the official ICH Q10 Step 4 guideline.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf"
+      }
+    },
+    {
+      "id": "ich-q10:1.6.2",
+      "locator": "1.6.2",
+      "title": "Quality Risk Management",
+      "summary": "Quality risk management is part of the quality system and gives a proactive way to find, evaluate and control risks to quality.",
+      "url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+      "topics": [
+        "risk"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the table of contents of the official ICH Q10 Step 4 guideline.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf"
+      }
+    },
+    {
+      "id": "ich-q10:2.1",
+      "locator": "2.1",
+      "title": "Management Commitment",
+      "summary": "Senior management is accountable for the quality system, provides resources, and defines roles, responsibilities and authorities.",
+      "url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+      "topics": [
+        "roles",
+        "management-review"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the table of contents of the official ICH Q10 Step 4 guideline.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf"
+      }
+    },
+    {
+      "id": "ich-q10:2.6",
+      "locator": "2.6",
+      "title": "Management Review",
+      "summary": "Senior management reviews the quality system to confirm it remains suitable and effective.",
+      "url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+      "topics": [
+        "management-review"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the table of contents of the official ICH Q10 Step 4 guideline.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf"
+      }
+    },
+    {
+      "id": "ich-q10:3.2.2",
+      "locator": "3.2.2",
+      "title": "Corrective Action and Preventive Action (CAPA) System",
+      "summary": "Complaints, deviations, audit findings and other signals are investigated to their root cause, with corrective and preventive actions whose effectiveness is checked.",
+      "url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+      "topics": [
+        "deviations-capa"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the table of contents of the official ICH Q10 Step 4 guideline.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf"
+      }
+    },
+    {
+      "id": "ich-q10:3.2.3",
+      "locator": "3.2.3",
+      "title": "Change Management System",
+      "summary": "Proposed changes are evaluated by people with the right expertise, using risk management, and checked after they are made.",
+      "url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+      "topics": [
+        "change-control"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the table of contents of the official ICH Q10 Step 4 guideline.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf"
+      }
+    },
+    {
+      "id": "ich-q10:4.1",
+      "locator": "4.1",
+      "title": "Management Review of the Pharmaceutical Quality System",
+      "summary": "Management reviews the quality system on a regular basis, with defined inputs, and acts on what it finds.",
+      "url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf",
+      "topics": [
+        "management-review"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Section number and title compared with the table of contents of the official ICH Q10 Step 4 guideline.",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://database.ich.org/sites/default/files/Q10%20Guideline.pdf"
+      }
+    }
+  ]
+}

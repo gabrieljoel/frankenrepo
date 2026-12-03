@@ -1,0 +1,169 @@
+{
+  "schema": "frankenrepo.workflow.v1",
+  "name": "change-control",
+  "title": "Change control, from request to signature",
+  "description": "Take one change from a request to the point where a person signs it: raise, requirements, risk, plan, work, evidence, independent review with a fix loop, then the human approval.",
+  "whenToUse": "Any change to a governed file. Pass a request to raise a new change, or a change id to carry an open one forward from wherever it stands. At T3 the run stops for the requirements approval before risk and plan; once a person has signed, run it again with the change id. A standing rejection in a lens its review does not ask for still blocks approval, so on a change that holds one the run stops at the approval gate; clear it in that lens first.",
+  "owner": "chief-of-staff",
+  "args": [
+    {
+      "name": "request",
+      "required": false,
+      "description": "what should change and why, in the requester's words; needed when no change is given"
+    },
+    {
+      "name": "change",
+      "required": false,
+      "description": "an open change to carry forward, like CR-0007"
+    },
+    {
+      "name": "scope",
+      "required": false,
+      "description": "the paths the change may touch, if the requester named them"
+    },
+    {
+      "name": "sources",
+      "required": false,
+      "description": "the human statements the request comes from, like HS-0012"
+    }
+  ],
+  "steps": [
+    {
+      "id": "raise",
+      "title": "Raise the change",
+      "kind": "task",
+      "raises": true,
+      "phase": "Define",
+      "when": "no-change",
+      "agent": "chief-of-staff",
+      "detail": "Open the change record with what and why, before any work.",
+      "instructions": "Read the request in the inputs. Find the human statements it comes from with `./franken human list`; if the requester said something new that the change rests on, record it word for word with `./franken human add` before you go on. Choose the kind (code, docs, agent, workflow, governance, content, decision, infra) and the narrowest scope the request allows, then open the change: `./franken open --title \"<what>\" --reason \"<why>\" --kind <kind> --scope \"<path>\" --source <statement id>`. Return the new change id in change. If the request does not say what should change or why, set blocked and write the question to ask the requester."
+    },
+    {
+      "id": "requirements",
+      "title": "Write the requirements",
+      "kind": "task",
+      "phase": "Define",
+      "agent": "requirements-analyst",
+      "detail": "One requirement per thing that must be true, each with a test.",
+      "instructions": "Read the change with `./franken show <change>` and the statements it cites. This step runs again when the workflow is run again on an existing change: keep what is already recorded. Add a requirement only for something no current requirement says, and retire one that no longer applies with `./franken req retire <change> --id <R> --reason \"<why>\"`. Never add one again: every requirement added puts the risk assessment, the plan and the reviews out of date, and at T3 the signed requirements approval too. Write one requirement for each thing that must be true when the change is done, with an acceptance criterion a command can prove: `./franken req add <change> --text \"<what must be true>\" --acceptance \"<the command or check that proves it>\" --source <statement id>`. Cite a clause with --ref only if `./franken refs list` shows it. Never invent a source: a requirement with no statement behind it is named as such in your summary so a person can confirm it. Finish with `./franken status <change>`."
+    },
+    {
+      "id": "gate-requirements",
+      "title": "Gate: requirements complete",
+      "kind": "gate",
+      "phase": "Define",
+      "check": "requirements",
+      "on_fail": "stop",
+      "detail": "The engine decides whether the requirements meet the tier."
+    },
+    {
+      "id": "approve-requirements",
+      "title": "Requirements approval, where the tier asks for it",
+      "kind": "human",
+      "phase": "Define",
+      "when": "unsigned",
+      "agent": "chief-of-staff",
+      "roles": [
+        "owner"
+      ],
+      "meaning": "requirements-approval",
+      "detail": "At T3 a person signs the requirements before risk, plan and work. The run stops here; once they have signed, run the workflow again with the change id and it goes on. Below T3, or once signed, the engine says no signature is missing and this step is skipped.",
+      "instructions": "Put the requirements first, each with its acceptance criterion and the statement or clause it comes from. Say that once the requirements are signed, the workflow is run again with this change id and goes on from here, keeping what is already recorded."
+    },
+    {
+      "id": "risk",
+      "title": "Assess the risk",
+      "kind": "task",
+      "phase": "Define",
+      "agent": "risk-analyst",
+      "detail": "What could go wrong, how bad, how likely, and what is done about it.",
+      "instructions": "Read the requirements and the files in scope. If `./franken status <change>` shows the risk gate done, keep the assessment already recorded: record nothing and say so in your summary. Otherwise record one that covers every risk, kept and new. List what could go wrong if this change is wrong or incomplete, with severity, probability and, where the tier uses the FMEA method, detectability (1 to 5 each), and the mitigation that the plan or the evidence will carry: `./franken risk <change> --item \"hazard=...; cause=...; severity=3; probability=2; detectability=2; mitigation=...\"`. Leave --method out so the engine uses what the tier asks for. If there is no real risk, say why with --rationale instead of inventing one."
+    },
+    {
+      "id": "plan",
+      "title": "Plan the work",
+      "kind": "task",
+      "phase": "Define",
+      "agent": "eng-director",
+      "detail": "Steps, the way back, and the command that proves each requirement.",
+      "instructions": "Read the requirements and the risks. This step runs again when the workflow is run again on an existing change: if the change already holds a plan that `./franken status <change>` does not show as out of date, keep it, record nothing and say so in your summary. Otherwise record the plan: `./franken plan <change> --summary \"<approach>\" --step \"<step>\" --rollback \"<how to undo it>\" --test-strategy \"<the command that proves each requirement>\"`. Every mitigation in the risk assessment appears as a step or a test. Then brief the implementer in your summary: which files, in what order, what to run. If the scope is too narrow for the plan, do not record the plan: set blocked and name each path to add and why. The chief of staff widens the scope with `./franken scope <change> --add \"<path>\" --reason \"<why>\"` and runs the workflow again on this change."
+    },
+    {
+      "id": "gate-work",
+      "title": "Gate: ready for work",
+      "kind": "gate",
+      "phase": "Define",
+      "check": "ready-for-work",
+      "detail": "The engine refuses work until the change is defined as far as its tier demands."
+    },
+    {
+      "id": "implement",
+      "title": "Implement",
+      "kind": "task",
+      "phase": "Build",
+      "agent": "implementer",
+      "detail": "Make the change inside its scope and record the work.",
+      "instructions": "Follow the plan and the director's brief from the earlier steps. Touch only files inside the scope of the change. Run the project's own checks as you go (`npm run test:code` for the product code, `./franken check`; `npm test` runs only the engine's own tests). Record what you did: `./franken work <change> --summary \"<what was done>\" --files <path>`. If the work needs a file outside the scope, stop and set blocked: widening the scope is the director's decision."
+    },
+    {
+      "id": "evidence",
+      "title": "Run the evidence",
+      "kind": "task",
+      "phase": "Build",
+      "agent": "test-engineer",
+      "detail": "Every requirement gets a passing run through the engine.",
+      "instructions": "For each requirement, run the command its acceptance criterion names through the engine, so the output and exit code are kept: `./franken evidence run <change> --covers R1 --title \"<what it proves>\" -- <command>`; for product code that is usually `-- npm run test:code`. Write a test first where none exists, and record that as work with `./franken work`. A failing run stays in the record: report it, do not hide it or retry until it passes by luck. Finish with `./franken status <change>` and list any requirement still without current passing evidence."
+    },
+    {
+      "id": "gate-evidence",
+      "title": "Gate: evidence current",
+      "kind": "gate",
+      "phase": "Build",
+      "check": "evidence",
+      "detail": "Passing evidence for the current content, covering every requirement."
+    },
+    {
+      "id": "review",
+      "title": "Skeptic review",
+      "kind": "review",
+      "phase": "Verify",
+      "agent": "skeptic",
+      "role": "skeptic",
+      "lenses": [
+        "correctness",
+        "requirements"
+      ],
+      "votes": 1,
+      "detail": "Reviewers who did not do the work try to refute it; a rejection goes back to the implementer.",
+      "instructions": "Read the requirements and the statements behind them, the files in scope, the plan and the evidence (`./franken show <change>`). Re-run at least one evidence command yourself and compare the output. Through your lens, try to prove the work wrong: a requirement not met, an acceptance criterion that does not prove what it claims, a file changed outside the plan, a risk with no mitigation. Approve only what you could not break. Every finding is a claim plus the proof someone else can repeat. After a fix the change comes back to you in the same lens: review it again and record approve or reject with that same `--lens`. Only that clears your earlier rejection; a comment, another reviewer or a verdict in another lens does not.",
+      "fix": {
+        "agent": "implementer",
+        "max_rounds": 2,
+        "gate": "evidence",
+        "instructions": "Fix the cause of each finding inside the scope of the change. Record it with `./franken work`, then re-run every evidence command the fix touches with `./franken evidence run` so none of it is out of date. If a finding is wrong, say why in your summary with proof instead of changing anything."
+      }
+    },
+    {
+      "id": "gate-approval",
+      "title": "Gate: ready for approval",
+      "kind": "gate",
+      "phase": "Verify",
+      "check": "ready-for-approval",
+      "detail": "Everything before the signature is done and current."
+    },
+    {
+      "id": "approve",
+      "title": "Human approval",
+      "kind": "human",
+      "phase": "Approve",
+      "agent": "chief-of-staff",
+      "roles": [
+        "owner"
+      ],
+      "meaning": "approval",
+      "detail": "A person reads the packet and signs or rejects. The tier decides which roles must sign; `./franken status` names them.",
+      "instructions": "If `./franken status` shows the tier needs more than one signature (for example owner and quality at T3), name each role and the command for it."
+    }
+  ]
+}

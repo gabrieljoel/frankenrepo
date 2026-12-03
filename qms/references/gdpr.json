@@ -1,0 +1,108 @@
+{
+  "schema": "frankenrepo.reference.v1",
+  "id": "gdpr",
+  "title": "Regulation (EU) 2016/679 (General Data Protection Regulation)",
+  "short": "GDPR",
+  "publisher": "European Parliament and Council of the European Union",
+  "edition": "OJ L 119, 4 May 2016; applies since 25 May 2018",
+  "kind": "regulation",
+  "jurisdiction": "European Union",
+  "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+  "license": "EU legislation; reuse allowed under the EUR-Lex legal notice.",
+  "status": "current",
+  "clauses": [
+    {
+      "id": "gdpr:art5",
+      "locator": "Art. 5",
+      "title": "Principles relating to processing of personal data",
+      "summary": "Personal data is processed lawfully, fairly and transparently, for set purposes, kept minimal, accurate, limited in time and secure, and the controller can show it complies.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "topics": [
+        "data-protection"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Article number and title compared with the article index of the GDPR text published by gdpr-info.eu (EUR-Lex returned an empty page to automated reads).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://gdpr-info.eu/"
+      }
+    },
+    {
+      "id": "gdpr:art22",
+      "locator": "Art. 22",
+      "title": "Automated individual decision-making, including profiling",
+      "summary": "A person has the right not to be subject to a decision based solely on automated processing that has legal or similarly significant effects, with stated exceptions and safeguards.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "topics": [
+        "human-oversight",
+        "data-protection"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Article number and title compared with the article index of the GDPR text published by gdpr-info.eu (EUR-Lex returned an empty page to automated reads).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://gdpr-info.eu/"
+      }
+    },
+    {
+      "id": "gdpr:art24",
+      "locator": "Art. 24",
+      "title": "Responsibility of the controller",
+      "summary": "The controller puts in place measures suited to the risk of its processing, can show it complies, and reviews and updates them.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "topics": [
+        "data-protection",
+        "roles"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Article number and title compared with the article index of the GDPR text published by gdpr-info.eu (EUR-Lex returned an empty page to automated reads).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://gdpr-info.eu/"
+      }
+    },
+    {
+      "id": "gdpr:art25",
+      "locator": "Art. 25",
+      "title": "Data protection by design and by default",
+      "summary": "Data protection is built into the design of processing from the start, and by default only the personal data each purpose needs is processed.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "topics": [
+        "data-protection"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Article number and title compared with the article index of the GDPR text published by gdpr-info.eu (EUR-Lex returned an empty page to automated reads).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://gdpr-info.eu/"
+      }
+    },
+    {
+      "id": "gdpr:art32",
+      "locator": "Art. 32",
+      "title": "Security of processing",
+      "summary": "Controllers and processors protect personal data with technical and organisational measures suited to the risk, and test them regularly.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "topics": [
+        "security",
+        "data-protection"
+      ],
+      "verification": {
+        "status": "web-checked",
+        "method": "Article number and title compared with the article index of the GDPR text published by gdpr-info.eu (EUR-Lex returned an empty page to automated reads).",
+        "by": "agent:reference-librarian",
+        "at": "2026-12-02",
+        "model": "claude-opus-5-5",
+        "source_url": "https://gdpr-info.eu/"
+      }
+    }
+  ]
+}

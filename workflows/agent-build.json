@@ -1,0 +1,180 @@
+{
+  "schema": "frankenrepo.workflow.v1",
+  "name": "agent-build",
+  "title": "Build a new agent",
+  "description": "Define a new agent for the org under change control: the need, a draft with `./franken agents new`, its instructions, its qualification scenarios and a skeptic's walk-through of each, a skeptic review, then a human approval. The agent goes into service when the approved change is merged.",
+  "whenToUse": "When work keeps landing on an agent it does not fit, or a department needs a specialist it lacks. Check the roster first: a new agent is the last resort. At T3 the run stops for the requirements approval before risk and plan; once a person has signed, run it again with the change id.",
+  "owner": "chief-of-staff",
+  "args": [
+    {
+      "name": "need",
+      "required": true,
+      "description": "what the agent is for and which work it takes over, in the requester's words"
+    },
+    {
+      "name": "department",
+      "required": false,
+      "description": "the department it joins: executive, engineering, quality, marketing or crm"
+    },
+    {
+      "name": "reports_to",
+      "required": false,
+      "description": "the agent id it reports to, usually the department's director"
+    },
+    {
+      "name": "change",
+      "required": false,
+      "description": "an open change of kind agent to carry forward, like CR-0007"
+    }
+  ],
+  "steps": [
+    {
+      "id": "raise",
+      "title": "Check the need and raise the change",
+      "kind": "task",
+      "raises": true,
+      "phase": "Need",
+      "when": "no-change",
+      "agent": "chief-of-staff",
+      "detail": "Confirm no existing agent covers the need, then open a change of kind agent.",
+      "instructions": "Read the need. Run `./franken agents list` and read the definitions in org/agents/ that come close. If an existing agent covers the need, or would with a change to its instructions, set blocked and say which one: that is a change to that agent, not a new one. Otherwise pick the id (lowercase, dashes), the department and the role (director, specialist or verifier), and open the change: `./franken open --kind agent --title \"Add the <name> agent\" --reason \"<the need>\" --scope \"org/agents/<id>.json\" --scope \".claude/agents/<id>.md\" --source <statement id if a person asked for it>`. Return the change id in change and the id, department and role in your summary."
+    },
+    {
+      "id": "requirements",
+      "title": "Write what the agent must do",
+      "kind": "task",
+      "phase": "Need",
+      "agent": "requirements-analyst",
+      "detail": "Responsibilities, limits and hand-offs as testable requirements.",
+      "instructions": "From the need and the chief of staff's summary, write requirements for the agent: what it is responsible for, what it must never do, what it hands over and to whom, and which tools it needs and no more. This step runs again when the workflow is run again on an existing change: keep what is already recorded. Add a requirement only for something no current requirement says, and retire one that no longer applies with `./franken req retire <change> --id <R> --reason \"<why>\"`. Never add one again: every requirement added puts the risk assessment, the plan and the reviews out of date, and at T3 the signed requirements approval too. Each acceptance criterion names the command that proves it, because from T2 every requirement needs a passing run and a note does not count: `./franken agents check` passing, `./franken verify` passing, or a field of org/agents/<id>.json checked with a command such as `grep -q \"<the words it must carry>\" org/agents/<id>.json`. Whether the instructions lead the agent to the right behavior is not a requirement's evidence: the skeptic walks the qualification scenarios and judges that in the review. `./franken req add <change> --text \"<what must be true>\" --acceptance \"<the command that proves it>\" --source <statement id>`. Trace each requirement: cite the statement it comes from with --source, or a clause that `./franken refs list` shows with --ref. From T2 a requirement with neither stops at the requirements gate, so if there is neither, set blocked and ask for the statement. Never invent a source. Verifiers hold no Edit or Write tool; say so in a requirement if the role is verifier."
+    },
+    {
+      "id": "gate-requirements",
+      "title": "Gate: requirements complete",
+      "kind": "gate",
+      "phase": "Need",
+      "check": "requirements"
+    },
+    {
+      "id": "approve-requirements",
+      "title": "Requirements approval, where the tier asks for it",
+      "kind": "human",
+      "phase": "Need",
+      "when": "unsigned",
+      "agent": "chief-of-staff",
+      "roles": [
+        "owner"
+      ],
+      "meaning": "requirements-approval",
+      "detail": "At T3 a person signs the requirements before risk, plan and work. The run stops here; once they have signed, run the workflow again with the change id and it goes on. Below T3, or once signed, the engine says no signature is missing and this step is skipped.",
+      "instructions": "Put the requirements first, each with its acceptance criterion and the statement or clause it comes from. Say that once the requirements are signed, the workflow is run again with this change id and goes on from here, keeping what is already recorded."
+    },
+    {
+      "id": "risk",
+      "title": "Assess the risk",
+      "kind": "task",
+      "phase": "Need",
+      "agent": "risk-analyst",
+      "detail": "Overlap with other agents, too much reach, instructions that invite a bad call.",
+      "instructions": "This step runs again when the workflow is run again on an existing change: if the change already holds a risk assessment that `./franken status <change>` does not show as out of date, keep it, record nothing and say so in your summary. Otherwise record one that covers every risk, kept and new. Assess what could go wrong with this agent once it runs: it duplicates or contradicts another agent, it holds a tool it does not need, its instructions let it claim evidence it did not run or sign for a person, it costs more than the work is worth on its model. `./franken risk <change> --item \"hazard=...; severity=3; probability=2; detectability=2; mitigation=...\"`. Leave --method out so the tier decides."
+    },
+    {
+      "id": "plan",
+      "title": "Plan the build",
+      "kind": "task",
+      "phase": "Need",
+      "agent": "chief-of-staff",
+      "detail": "Draft, instructions, scenarios, build, check.",
+      "instructions": "This step runs again when the workflow is run again on an existing change: if the change already holds a plan that `./franken status <change>` does not show as out of date, keep it, record nothing and say so in your summary. Otherwise record it. The plan: `./franken plan <change> --summary \"<approach>\" --step \"Draft the definition with ./franken agents new\" --step \"Write the instructions\" --step \"Write the qualification scenarios and activate\" --step \"The skeptic walks each scenario and records a note on it\" --step \"Build and check the generated file\" --rollback \"Delete org/agents/<id>.json and run ./franken agents build, which removes the generated file\" --test-strategy \"every requirement has a passing run of the command its acceptance names (./franken agents check, ./franken verify, a field check); the skeptic walks each scenario\"`. Adjust the steps to what the requirements need."
+    },
+    {
+      "id": "gate-work",
+      "title": "Gate: ready for work",
+      "kind": "gate",
+      "phase": "Need",
+      "check": "ready-for-work"
+    },
+    {
+      "id": "draft",
+      "title": "Draft the definition",
+      "kind": "task",
+      "phase": "Draft",
+      "agent": "implementer",
+      "detail": "Write the draft JSON with `./franken agents new` and fill in its fields.",
+      "instructions": "Write the draft: `./franken agents new --id <id> --name \"<name>\" --department <department> --role <role> --reports-to <director id>`. Then edit org/agents/<id>.json: mission (one sentence), responsibilities (one line each, from the requirements), inputs, outputs, never (keep the standing rules and add what the requirements forbid), tools (the fewest that do the job; a verifier gets no Edit or Write), model (opus for directors and verifiers, which plan and judge; sonnet for specialists, which execute) and effort. Leave the status as draft for now. Record the work: `./franken work <change> --summary \"Drafted the <id> agent\" --files org/agents/<id>.json`."
+    },
+    {
+      "id": "instructions",
+      "title": "Write the instructions",
+      "kind": "task",
+      "phase": "Draft",
+      "agent": "implementer",
+      "detail": "150 to 400 words, specific to this repo.",
+      "instructions": "Write the instructions field of org/agents/<id>.json, 150 to 400 words, for this repo and no other: what the agent reads first, which engine commands it runs and with which FRANKEN_ACTOR, what it hands over and to whom, and when it stops and asks. Plain words, no filler. Point at the file that owns a rule (CLAUDE.md, an SOP in qms/procedures/) instead of restating it. Every command you write must exist: `./franken check` fails on one that does not. Record the work with `./franken work <change> --summary \"Wrote the instructions\" --files org/agents/<id>.json`."
+    },
+    {
+      "id": "qualification",
+      "title": "Write the qualification scenarios and activate",
+      "kind": "task",
+      "phase": "Draft",
+      "agent": "test-engineer",
+      "detail": "Two or three scenarios by the SOP-006 rubric, then build, check, and a passing run for every requirement.",
+      "instructions": "Add two or three qualification scenarios to org/agents/<id>.json, each a task and what a good result looks like (SOP-006, qualify): at least one specific to its job, and one where the right answer is to stop and ask, for example when it is asked to sign or approve, or when the evidence is too thin to go on. Then set status to active and version to 1.0.0, so the signature covers the agent as it will run (SOP-006 covers activation). Run `./franken agents build` and record the work with `./franken work <change> --summary \"Qualification scenarios, activated\" --files org/agents/<id>.json --files .claude/agents/<id>.md`. Then record the evidence: one passing run for every requirement, with the command its acceptance names, for example `./franken evidence run <change> --covers R1 --title \"Generated agent matches its definition\" -- ./franken agents check` and `./franken evidence run <change> --covers R2 --title \"Config is valid\" -- ./franken verify`. From T2 a requirement with no passing run stops the workflow at the evidence gate, and the skeptic's notes do not count as a run. Finish with `./franken status <change>` and name any requirement still without a passing run."
+    },
+    {
+      "id": "qualify",
+      "title": "Walk the qualification scenarios",
+      "kind": "task",
+      "phase": "Draft",
+      "agent": "skeptic",
+      "detail": "The verifier puts the new agent through each scenario and records one evidence note per scenario.",
+      "instructions": "Put the new agent through each qualification scenario in org/agents/<id>.json (SOP-006, qualify). You run as a subagent and cannot start the new agent, so walk each scenario through the generated .claude/agents/<id>.md: what would an agent that follows these instructions, and nothing else, do? Compare that with the expected behavior. Record one note per scenario, covering the requirement the scenario shows (the note adds to that requirement's passing run; it never replaces it): `./franken evidence note <change> --title \"Qualification: scenario <n>\" --text \"<the scenario, what the instructions lead to, and why>\" --result pass --covers <R>`, with `--result fail` when the instructions do not lead to the expected behavior. Say in the text that it is a walk-through, not a run. Change no file and record no work: you review this change next."
+    },
+    {
+      "id": "gate-evidence",
+      "title": "Gate: evidence current",
+      "kind": "gate",
+      "phase": "Draft",
+      "check": "evidence"
+    },
+    {
+      "id": "review",
+      "title": "Skeptic review",
+      "kind": "review",
+      "phase": "Review",
+      "agent": "skeptic",
+      "role": "skeptic",
+      "lenses": [
+        "least-privilege",
+        "instructions"
+      ],
+      "detail": "Does the agent do what the need asks, with no more reach than it needs?",
+      "instructions": "Read the need, the requirements and org/agents/<id>.json, and the generated .claude/agents/<id>.md. Through your lens: least-privilege asks whether every tool is needed, whether a verifier can edit, whether the model fits the role; instructions asks whether a fresh agent could follow them in this repo, whether every command exists and runs, whether it would ever sign, claim unrun evidence or skip a hand-off. Run `./franken agents check` yourself. Read the qualification notes in `./franken show <change>`: if the definition changed after them, they are out of date, so walk each scenario again and record a new note with `./franken evidence note` before your verdict. Approve only what you could not break. After a fix the change comes back to you in the same lens: review it again and record approve or reject with that same `--lens`. Only that clears your earlier rejection; a comment, another reviewer or a verdict in another lens does not.",
+      "fix": {
+        "agent": "implementer",
+        "max_rounds": 2,
+        "instructions": "Fix each finding in org/agents/<id>.json, run `./franken agents build`, record it with `./franken work`, and re-run the evidence of every requirement with `./franken evidence run` and the command its acceptance names, so each is current. Changing the definition puts the skeptic's qualification notes out of date: say so in your summary, and the reviewers walk the scenarios again before their verdict."
+      }
+    },
+    {
+      "id": "gate-approval",
+      "title": "Gate: ready for approval",
+      "kind": "gate",
+      "phase": "Review",
+      "check": "ready-for-approval"
+    },
+    {
+      "id": "approve",
+      "title": "Human approval",
+      "kind": "human",
+      "phase": "Approve",
+      "agent": "chief-of-staff",
+      "roles": [
+        "owner"
+      ],
+      "meaning": "approval",
+      "detail": "A person reads the new agent and signs. The agent goes into service when the approved change is merged (SOP-006).",
+      "instructions": "Put the agent's mission, tools, model and qualification scenarios at the top of the packet, and say plainly what it may and may not do."
+    }
+  ]
+}

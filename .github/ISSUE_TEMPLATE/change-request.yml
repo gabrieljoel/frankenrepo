@@ -1,0 +1,65 @@
+name: Change request
+description: Ask for a change. It becomes a change record before anyone works on it.
+title: "Change: "
+labels: ["change-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Say what should change and why. Someone who triages this opens the change record with
+        `./franken open --title "<what>" --reason "<why>" --scope <path> --external-ref <this issue's URL>`
+        and links it here. Work starts only once the record is defined as far as the project's tier demands.
+  - type: textarea
+    id: what
+    attributes:
+      label: What should change
+      description: The outcome you want, in a sentence or two. This becomes the title of the change record.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: The reason or the problem it solves. This becomes the reason on the record.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of change
+      options:
+        - code
+        - docs
+        - agent
+        - workflow
+        - governance
+        - content
+        - decision
+        - infra
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: Files or folders it touches
+      description: Paths or globs, as narrow as you can, for example code/src/lights.mjs
+      placeholder: code/src/**
+  - type: textarea
+    id: words
+    attributes:
+      label: Your words
+      description: |
+        If a person asked for this, paste what they said, word for word. It goes into the human record as
+        written, and requirements will cite it.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How we will know it is done
+      description: What a test, a run or a reviewer should be able to see.
+  - type: checkboxes
+    id: understood
+    attributes:
+      label: Before you submit
+      options:
+        - label: I understand that agents prepare the change and a human signs for it.
+          required: true
